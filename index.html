@@ -270,6 +270,20 @@ footer p{margin:0 0 8px}
 .window.hero .digits{font-size:clamp(28px,calc((100vw - 212px)/3.4),84px)}
 .window.hero .ampm{gap:6px;padding-bottom:3px}
 .window.hero .ampm span{font-size:10px;gap:4px}
+.checkhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.checkhead .leds{margin:0;gap:4px 10px;flex-wrap:nowrap}
+.checkhead .leds li{font-size:10px;letter-spacing:.06em;gap:5px;white-space:nowrap}
+.checkhead .leds .dot{width:7px;height:7px}
+#quiz .counter{padding:5px 10px;margin-bottom:10px;gap:10px}
+#quiz .counter .digits{font-size:24px}
+#quiz .counter .label{margin:0 auto 0 0;font-size:10.5px;letter-spacing:.12em}
+#quiz .q{font-size:20px;min-height:0;margin-bottom:12px}
+#quiz .keys{gap:6px}
+#quiz .key{min-height:44px;padding:7px 12px;font-size:16px;box-shadow:3px 3px 0 #000}
+#quiz .upnext{display:none}
+#quiz .hint{margin-top:10px;font-size:13px}
+#quiz .counter .label{white-space:nowrap}
+#quiz .meter i{width:13px}
 </style>
 </head>
 <body>
@@ -287,17 +301,16 @@ footer p{margin:0 0 8px}
 
 <h1>Only function <em>after midnight?</em></h1>
 <p class="sub">Some brains need intensity to work.<br>This check takes 3 minutes to help you understand yourself better. See how it runs.</p>
-<ul class="leds"><li><span class="dot"></span>Anonymous</li><li><span class="dot"></span>Nothing saved</li><li><span class="dot"></span>Not a diagnosis</li></ul>
 
 <section id="check">
-<p class="tag" id="check-title" style="margin-bottom:14px">SELF-CHECK · 5 QUESTIONS</p>
+<div class="checkhead"><p class="tag" id="check-title">SELF-CHECK · 5 QUESTIONS</p><ul class="leds"><li><span class="dot"></span>Anonymous</li><li><span class="dot"></span>Nothing saved</li><li><span class="dot"></span>Not a diagnosis</li></ul></div>
 
 <div class="deck" id="quiz">
   <div class="counter">
     <div class="digits" aria-hidden="true"><span class="ghost">88</span><span class="lit" id="num">01</span></div>
+    <p class="label" id="step"></p>
     <div class="meter" id="meter" aria-hidden="true"></div>
   </div>
-  <p class="label" id="step" style="margin-bottom:8px"></p>
   <p class="q" id="question" aria-live="polite"></p>
   <div class="keys" id="opts"></div>
   <p class="upnext" id="upnext"></p>
@@ -333,7 +346,7 @@ footer p{margin:0 0 8px}
 </section>
 
 <section>
-<p class="tag">WHY THIS SCENE</p>
+<p class="tag">WHY THIS SCENE MIGHT SUIT YOU</p>
 <p class="punch">Your brain isn’t broken.<br><em>It keeps different hours.</em></p>
 <ul class="why">
 <li><b>Novelty</b>No two nights the same.</li>
@@ -473,7 +486,7 @@ Family history of ADHD or mental health conditions:</div>
     var nx=$("upnext");nx.innerHTML="";var nb=document.createElement("b");
     if(i+1<list.length){nb.textContent="Next";nx.appendChild(nb);nx.appendChild(document.createTextNode(list[i+1]));}
     else{nb.textContent=part===1?"Next: your score":"Next: your result";nx.appendChild(nb);}
-    $("qnote").textContent=part===1?"Our own five. No wrong answers. Nothing medical.":"Think about how you have felt and conducted yourself over the past 6 months.";
+    $("qnote").textContent=part===1?"Our own five. Nothing medical.":"Think about how you have felt and conducted yourself over the past 6 months.";
     var box=$("opts");box.innerHTML="";
     opts.forEach(function(label,idx){
       var b=document.createElement("button");b.type="button";b.className="key";
