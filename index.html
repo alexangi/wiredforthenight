@@ -198,6 +198,12 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
 @media (max-width:430px){.doors table{font-size:14px}.doors td,.doors th{padding-left:5px;padding-right:5px}.doors td:nth-child(2),.doors th:nth-child(2){width:54%}}
 @media (max-width:350px){.digits{font-size:24px}.logo{font-size:26px}.q{font-size:19px}.doors{padding:4px 12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.late{font-size:14px;line-height:1.5;color:var(--muted);margin:-8px 0 18px}
+.late .linkbtn{color:#D9D6CE;text-decoration:underline;text-underline-offset:3px;padding:8px 0;font-size:14px}
+#later-status{display:block}
+.booked{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.booked p{margin:0 0 10px}
+.booked .note{margin:8px 0 0;text-align:left}
 </style>
 </head>
 <body>
@@ -213,6 +219,7 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
 <p class="eyebrow tagline">ADHD awareness for the people<br>who run and live for the night.</p>
 <h1>Only function <em>after midnight?</em></h1>
 <p class="sub">Some brains need intensity to work.<br>This check takes 3 minutes to help you understand yourself better. See how it runs.</p>
+<p class="late">Had a few? It’ll still be here tomorrow. <button class="linkbtn" id="later" type="button" data-ev="remind-check">Remind me at 2 PM</button><span id="later-status" role="status"></span></p>
 
 <section id="check">
 <div class="card" id="quiz">
@@ -241,13 +248,13 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
   <p class="body" id="result-body"></p>
   <p class="body" id="result-next" style="color:var(--text);font-weight:600"></p>
   <div class="stackbtn">
-    <a class="btn" href="#next">See the next steps</a>
+    <a class="btn" href="#next" data-ev="next-steps">See the next steps</a>
     <button class="btn ghost" id="restart" type="button">Start again</button>
   </div>
-  <p class="note">Rough night? <a href="#help">Text or call someone now</a>.</p>
-  <p class="note" style="margin-top:6px">Scored on your phone. Now deleted. Nothing sent.</p>
+  <p class="note">Rough night? <a href="#help" data-ev="help-from-result">Text or call someone now</a>.</p>
+  <p class="note" style="margin-top:6px">Scored on your phone. Now deleted. Never sent.</p>
 </div>
-<ul class="trust"><li>Anonymous</li><li>Nothing saved</li><li>Not a diagnosis</li></ul>
+<ul class="trust"><li>Anonymous</li><li>Answers stay on your phone</li><li>Not a diagnosis</li></ul>
 <p class="credit" id="asrs-credit" hidden>The six questions are the Adult ADHD Self-Report Scale (ASRS v1.1) Screener, shown word for word. Kessler RC et al., Psychological Medicine 2005; 35(2): 245–256. Copyright © New York University and President and Fellows of Harvard College. All rights reserved. <a href="https://www.hcp.med.harvard.edu/ncs/asrs.php">Official source</a>.</p>
 </section>
 
@@ -283,7 +290,7 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
 <section id="next" class="band s-next">
 <p class="eyebrow">The first appointment</p>
 <h2>The hard part is booking it</h2>
-<p class="sub" style="margin-bottom:16px">One conversation. Not a diagnosis. Not pills.<br>You can stop after one visit.</p>
+<p class="sub" style="margin-bottom:16px">One conversation. No pressure. No pills unless you want them.<br>You can stop after one visit.</p>
 <div class="card doors">
 <table>
 <tr><th></th><th>Public</th><th>Private</th></tr>
@@ -292,36 +299,41 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
 <tr><td>Wait</td><td>About a month.</td><td>1 to 4 weeks.</td></tr>
 </table>
 </div>
-<p class="note">2026 estimates. Subsidies are for citizens and PRs.</p>
+<p class="note">2026 estimates. Subsidies are for citizens and PRs. On a work pass? Check what your medical cover pays first.</p>
 
 <div class="card book" id="book">
   <h3>Book it in 5 minutes</h3>
   <div class="seg" role="tablist" aria-label="Which route">
     <button type="button" role="tab" aria-selected="true" data-tab="pub">Public</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="pri">Private</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="pri" data-ev="tab-private">Private</button>
   </div>
   <ol class="steps" id="tab-pub">
     <li><b>Get a GP slot.</b> In the HealthHub app: Appointments, then Book Polyclinic Appointment. Or call a CHAS GP near you.
-      <div class="mini"><a class="btn ghost" href="https://www.healthhub.sg/download-app" rel="noopener">HealthHub app</a><a class="btn ghost" href="https://www.chas.sg/Clinic-Locator" rel="noopener">Find a CHAS GP</a></div></li>
+      <div class="mini"><a class="btn ghost" href="https://www.healthhub.sg/download-app" data-ev="link-healthhub" rel="noopener">HealthHub app</a><a class="btn ghost" href="https://www.chas.sg/Clinic-Locator" data-ev="link-chas" rel="noopener">Find a CHAS GP</a></div></li>
     <li><b>Say this to the GP.</b>
       <p class="say" id="say-gp">I think I might have ADHD. It affects my work and my daily life. Can I get a referral for an adult ADHD assessment?</p>
-      <button class="btn ghost copy" type="button" data-copy="say-gp">Copy</button></li>
+      <button class="btn ghost copy" type="button" data-copy="say-gp" data-ev="copy-gp">Copy</button></li>
     <li><b>Take the referral.</b> The hospital sends you a date. That’s it. You’re booked.</li>
   </ol>
   <ol class="steps" id="tab-pri" hidden>
     <li><b>Find two clinics.</b> Search “psychiatrist adult ADHD assessment Singapore”. Pick two. Don’t compare ten.</li>
     <li><b>Send both this message.</b>
       <p class="say" id="say-pri">Hi, I’d like to book a first appointment for an adult ADHD assessment. What is your earliest slot, and what does the first consultation cost? Thank you.</p>
-      <button class="btn ghost copy" type="button" data-copy="say-pri">Copy</button></li>
+      <button class="btn ghost copy" type="button" data-copy="say-pri" data-ev="copy-private">Copy</button></li>
     <li><b>Take the first slot that answers.</b> Put it in your calendar straight away.</li>
   </ol>
   <div class="buddy">
     <p><b>Keep putting it off? Don’t book alone.</b></p>
     <p style="color:#E4DFD3;margin-top:4px">Send this to a colleague, a friend or a family member.</p>
     <p class="say" id="say-buddy">Can you sit with me for 10 minutes while I book a doctor’s appointment? I keep putting it off.</p>
-    <div class="mini"><button class="btn ghost copy" type="button" data-copy="say-buddy">Copy</button><a class="btn ghost" id="wa-buddy" href="https://wa.me/?text=Can%20you%20sit%20with%20me%20for%2010%20minutes%20while%20I%20book%20a%20doctor%E2%80%99s%20appointment%3F%20I%20keep%20putting%20it%20off." rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Send on WhatsApp</a></div>
-    <button class="btn" id="remind" type="button">Remind me tomorrow, 2 PM</button>
+    <div class="mini"><button class="btn ghost copy" type="button" data-copy="say-buddy" data-ev="copy-buddy">Copy</button><a class="btn ghost" id="wa-buddy" data-ev="wa-buddy" href="https://wa.me/?text=Can%20you%20sit%20with%20me%20for%2010%20minutes%20while%20I%20book%20a%20doctor%E2%80%99s%20appointment%3F%20I%20keep%20putting%20it%20off." rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Send on WhatsApp</a></div>
+    <button class="btn" id="remind" type="button" data-ev="remind-book">Remind me tomorrow, 2 PM</button>
     <p class="note" id="book-status" role="status">Adds a reminder to your own calendar. Nothing is sent to us.</p>
+  </div>
+  <div class="booked" id="booked-box" hidden>
+    <p><b>Booked it?</b> Tap once. No name, no trace. It tells us this works.</p>
+    <button class="btn ghost" id="booked" type="button" data-ev="booked">I booked it</button>
+    <p class="note" id="booked-status" role="status"></p>
   </div>
 </div>
 </section>
@@ -330,11 +342,11 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
 <p class="eyebrow">The fears, answered</p>
 <h2>Questions people are afraid to ask</h2>
 <div class="fears">
-<details><summary>What is ADHD, actually?</summary><p>Attention deficit hyperactivity disorder. The name misleads: it’s less a lack of attention than trouble regulating it.</p><p>The leading explanation: dopamine, the brain’s signal for interest and reward, runs low. So the brain keeps hunting for stimulation and struggles to rest.</p><p>About 3 in 100 adults have it, up to 7 by wider counts. Most have never been diagnosed. Nobody has counted in Singapore.</p></details>
+<details><summary>What is ADHD, actually?</summary><p>Attention deficit hyperactivity disorder. The name misleads: it’s less a lack of attention than trouble regulating it.</p><p>One leading explanation involves dopamine, the brain’s signal for interest and reward. It may be why the brain keeps hunting for stimulation and struggles to rest.</p><p>About 3 in 100 adults have it, up to 7 by wider counts. Many have never been diagnosed. Nobody has counted in Singapore.</p></details>
 <details><summary>Who do I even see?</summary><p>A psychiatrist. They can diagnose and prescribe.</p><p>A GP is the door to the subsidised route.</p><p>A psychologist can assess and help, but can’t prescribe.</p></details>
 <details><summary>I can’t afford it.</summary><p>The public door costs a fraction of the private one.</p><p>Private: from a few hundred dollars for a consultation, up to S$3,500 with full testing. Ask what’s included before you book.</p><p>Medication prices vary. Public pharmacies are cheaper. Ask the monthly price first.</p><p>Money tight? Ask the hospital for a medical social worker, they are here to help.</p></details>
 <details><summary>Will they just put me on pills?</summary><p>No. The first visits are talking and history.</p><p>Medication is one option among several, and it’s your call.</p></details>
-<details><summary>What does the medication even do?</summary><p>Different medication for different jobs.</p><p>ADHD medication: most of it raises dopamine and noradrenaline, two brain messengers behind focus and hitting the brakes. People often describe the noise turning down.</p><p>Antidepressants: they work on mood and anxiety, which often come along with ADHD.</p><p>Some people need one, some both, some different ones, some neither. None of it makes you someone else.</p></details>
+<details><summary>What does the medication even do?</summary><p>Different medication for different jobs.</p><p>ADHD medication: most of it raises dopamine and noradrenaline, two brain messengers behind focus and hitting the brakes.</p><p>Antidepressants: they work on mood and anxiety, which often come along with ADHD.</p><p>Some people need one, some both, some different ones, some neither. None of it makes you someone else.</p></details>
 <details><summary>Every day? For life?</summary><p>Not automatically.</p><p>Your doctor sets how you take it, and guidelines call for a review at least once a year, including whether you still need it.</p><p>Starting is finding help now. It isn’t signing up for life.</p></details>
 <details><summary>What do I tell the doctor?</summary>
 <div class="sheet" id="sheet">Why I’m here: I’d like to be assessed for adult ADHD.
@@ -345,12 +357,12 @@ Sleep pattern and work hours:
 Mood, anxiety, or anything else going on:
 Alcohol, medication and anything else you use (it changes what the doctor can safely do for you):
 Family history of ADHD or mental health conditions:</div>
-<button class="btn ghost" id="copy" type="button">Copy the sheet</button>
+<button class="btn ghost" id="copy" type="button" data-ev="copy-sheet">Copy the sheet</button>
 <p id="copied" role="status"></p>
 </details>
 </div>
 
-<p class="note">Only a doctor can diagnose or treat. Drinking more than you’d like? NAMS, <a href="tel:67326837">6732 6837</a>.</p>
+<p class="note">Only a doctor can diagnose or treat. Drinking more than you’d like? NAMS, <a href="tel:67326837" data-ev="help-nams">6732 6837</a>.</p>
 <p class="stories"><b>Stories.</b> Episode 1: Alex, DJ. Coming soon on <a href="https://www.instagram.com/wiredforthenight_sg">@wiredforthenight_sg</a></p>
 </section>
 
@@ -358,26 +370,45 @@ Family history of ADHD or mental health conditions:</div>
 <p class="eyebrow">Need to talk now?</p>
 <h2>Text someone. Day or night.</h2>
 <div class="texts">
-  <a class="btn" href="https://wa.me/6566691771" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Text mindline on WhatsApp</a>
-  <a class="btn" href="https://wa.me/6591511767" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Text Samaritans on WhatsApp</a>
+  <a class="btn" href="https://wa.me/6566691771" data-ev="help-mindline-text" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Text mindline on WhatsApp</a>
+  <a class="btn" href="https://wa.me/6591511767" data-ev="help-sos-text" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Text Samaritans on WhatsApp</a>
 </div>
 <p class="note">Both answer 24 hours. Rather talk?</p>
 <div class="card help">
-  <a class="line" href="tel:1767"><b>1767</b><span>Samaritans, 24 hours</span></a>
-  <a class="line" href="tel:1771"><b>1771</b><span>mindline, 24 hours</span></a>
-  <a class="line" href="tel:995"><b>995</b><span>Someone in danger</span></a>
+  <a class="line" href="tel:1767" data-ev="help-1767"><b>1767</b><span>Samaritans, 24 hours</span></a>
+  <a class="line" href="tel:1771" data-ev="help-1771"><b>1771</b><span>mindline, 24 hours</span></a>
+  <a class="line" href="tel:995" data-ev="help-995"><b>995</b><span>Someone in danger</span></a>
 </div>
 </section>
 
 <footer>
-<p><b>What this is.</b> An awareness project for the F&amp;B and nightlife peeps. General wellbeing and education only. Not intended for the detection, diagnosis, monitoring, management or treatment of any medical condition. Not medical advice.</p>
-<p><b>Privacy.</b> No name, email or phone asked. Answers stay on your phone, never stored or sent. No cookies. Nothing loaded from other companies. GitHub Pages hosts it and, like any host, sees your IP address.</p>
+<p><b>What this is.</b> An awareness project for the F&amp;B and nightlife peeps. General wellbeing and education only. Not intended for the detection, diagnosis, monitoring, management or treatment of any medical condition. Should not be treated as medical advice. Please consult a physician for any medical advice required. For adults.</p>
+<p><b>Privacy.</b> No name, email or phone asked. Your answers and your result stay on your phone, never stored or sent. No cookies. <span id="priv-count">Nothing loaded from other companies.</span> GitHub Pages hosts it and, like any host, sees your IP address.</p>
 <p><b>Who.</b> Alex Maha, a DJ in Singapore. His own money. No clinic pays to be here. <a href="https://www.instagram.com/wiredforthenight_sg">@wiredforthenight_sg</a></p>
+<p><b>Contact.</b> A correction, a takedown, a privacy question: message <a href="https://www.instagram.com/wiredforthenight_sg" data-ev="contact">@wiredforthenight_sg</a> on Instagram. Not watched at night. In a bad place right now? <a href="#help">Text someone here</a>.</p>
 </footer>
 </div>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
+  // Anonymous counter. Off while GC is empty. Set GC to the GoatCounter site code to switch it on.
+  // Sends an event name only: never an answer, a score or a result. No cookies, nothing stored on the phone.
+  var GC="";
+  var sent={};
+  function count(name,page){
+    if(!GC||navigator.webdriver||!/^https?:$/.test(location.protocol)||/^(localhost|127\.)/.test(location.hostname))return;
+    if(!page){if(sent[name])return;sent[name]=1;}
+    var u="https://"+GC+".goatcounter.com/count?p="+encodeURIComponent(name)+(page?"":"&e=true")+"&t="+encodeURIComponent(page?"Page":name)+"&rnd="+Math.random().toString(36).slice(2,7);
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return;}catch(e){}
+    var im=new Image();im.referrerPolicy="no-referrer";im.src=u;
+  }
+  if(GC){
+    var src=(location.search.match(/[?&]s=([a-z0-9]{1,12})(&|$)/)||[])[1];
+    count(location.pathname.replace(/\/+$/,"")+"/"+(src?"?s="+src:""),true);
+    $("priv-count").textContent="We count taps, not people: page opened, check finished, a booking step tapped. The counter is GoatCounter, open source, run from Europe. It notes country and browser type, and doesn’t keep your IP address.";
+    $("booked-box").hidden=false;
+  }
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ev]");if(t)count(t.getAttribute("data-ev"));});
   function tick(){
     var d=new Date(),h=d.getHours(),m=d.getMinutes(),h12=h%12||12;
     $("time").innerHTML=(h12<10?"!":"")+h12+'<span class="blink">:</span>'+(m<10?"0":"")+m;
@@ -425,7 +456,7 @@ Family history of ADHD or mental health conditions:</div>
     busy=false;
   }
   function pick(idx,btn){
-    if(busy)return;busy=true;
+    if(busy)return;busy=true;count("check-start");
     var on=$("opts").querySelector(".on");if(on)on.classList.remove("on");btn.classList.add("on");
     var list=part===1?scene:asrs;
     $("bar").style.width=(100*(i+1)/list.length)+"%";
@@ -439,7 +470,7 @@ Family history of ADHD or mental health conditions:</div>
   }
   function showScore(){
     var me=0;for(var k=0;k<5;k++){if(sceneAns[k]>=3)me++;}
-    $("quiz").hidden=true;$("bridge").hidden=false;
+    $("quiz").hidden=true;$("bridge").hidden=false;count("check-part1-done");
     var tiers=[
       ["Not really you","Not much of this is you.","Stay anyway. Someone you work with would say “often” to all five."],
       ["Partly you","Some of this is you.","You know the feeling, even if it doesn’t run your life."],
@@ -453,7 +484,7 @@ Family history of ADHD or mental health conditions:</div>
     $("bridge-title").textContent=tiers[1];$("bridge-body").textContent=tiers[2];toTop();
   }
   function finish(){
-    var match=score(answers)>=4; answers=[];sceneAns=[];
+    var match=score(answers)>=4; answers=[];sceneAns=[];count("check-finish");
     $("quiz").hidden=true;$("asrs-credit").hidden=false;$("result").hidden=false;toTop();
     if(match){
       $("result-title").textContent="Your answers line up with patterns that are common in adults with ADHD.";
@@ -483,14 +514,17 @@ Family history of ADHD or mental health conditions:</div>
     var done=function(ok){var o=b.textContent;b.textContent=ok?"Copied":"Press and hold the text";setTimeout(function(){b.textContent=o;},1600);};
     navigator.clipboard.writeText($(b.dataset.copy).textContent).then(function(){done(true);},function(){done(false);});
   });});
-  $("remind").addEventListener("click",function(){
-    var d=new Date();d.setDate(d.getDate()+1);d.setHours(14,0,0,0);
+  function remind(title,hash,status){
+    var d=new Date();if(d.getHours()>=5)d.setDate(d.getDate()+1);d.setHours(14,0,0,0);
     var p=function(n){return (n<10?"0":"")+n;},f=function(x){return x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+"T"+p(x.getHours())+p(x.getMinutes())+"00";};
     var e=new Date(d.getTime()+15*60000);
-    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wiredforthenight.sg//EN","BEGIN:VEVENT","UID:"+d.getTime()+"@wiredforthenight.sg","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(e),"SUMMARY:Book the doctor. 5 minutes.","DESCRIPTION:Steps and the words to say: https://wiredforthenight.sg/#book","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Book the doctor. 5 minutes.","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
-    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="book-the-doctor.ics";document.body.appendChild(a);a.click();a.remove();
-    $("book-status").textContent="Reminder file downloaded. Open it to add it to your calendar.";
-  });
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wiredforthenight.sg//EN","BEGIN:VEVENT","UID:"+d.getTime()+"@wiredforthenight.sg","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(e),"SUMMARY:"+title,"DESCRIPTION:https://wiredforthenight.sg/"+hash,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="wired-reminder.ics";document.body.appendChild(a);a.click();a.remove();
+    status.textContent="Reminder file downloaded. Open it to add it to your calendar.";
+  }
+  $("remind").addEventListener("click",function(){remind("Book the doctor. 5 minutes.","#book",$("book-status"));});
+  $("later").addEventListener("click",function(){remind("The 3-minute check. Wired for the Night.","#check",$("later-status"));});
+  $("booked").addEventListener("click",function(){this.disabled=true;$("booked-status").textContent="Counted. That was the hard part.";});
   render();
 })();
 </script>
