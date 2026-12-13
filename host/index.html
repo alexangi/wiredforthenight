@@ -245,7 +245,7 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
 <div class="card rise" id="result" hidden>
   <span class="chip">Your result · Not a diagnosis</span>
   <p class="verdict" id="result-title"></p>
-  <p class="body" id="result-body"></p>
+  <p class="body" id="result-body" style="white-space:pre-line"></p>
   <p class="body" id="result-next" style="color:var(--text);font-weight:600"></p>
   <div class="stackbtn">
     <a class="btn" href="#next" data-ev="next-steps">See the next steps</a>
@@ -488,7 +488,7 @@ Family history of ADHD or mental health conditions:</div>
     $("quiz").hidden=true;$("asrs-credit").hidden=false;$("result").hidden=false;toTop();
     if(match){
       $("result-title").textContent="Your answers line up with patterns that are common in adults with ADHD.";
-      $("result-body").textContent="Not a diagnosis. Short sleep, anxiety, low mood, alcohol and other substances give the same answers. A doctor can tell which. One clue: were you like this as a kid?";
+      $("result-body").textContent="Not a diagnosis. Short sleep, anxiety, low mood, alcohol and other substances give the same answers. A doctor can tell which.\nOne clue: were you like this as a kid?";
       $("result-next").textContent="You’re not broken. If it’s hard, that’s real. Get help with it.";
     } else {
       $("result-title").textContent="Your answers don’t strongly match those patterns.";
