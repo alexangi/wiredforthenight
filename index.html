@@ -284,6 +284,11 @@ footer p{margin:0 0 8px}
 #quiz .hint{margin-top:10px;font-size:13px}
 #quiz .counter .label{white-space:nowrap}
 #quiz .meter i{width:13px}
+.onion{border:0;border-radius:3px;background:var(--paper);padding:12px 12px 12px;box-shadow:5px 5px 0 #000}
+.onion .onion{background:#EC9A8E;margin-top:12px;box-shadow:none;border:0}
+.onion .onion .onion{background:var(--led);border:0}
+.onion p{color:var(--ink);font-size:17px;font-weight:600;line-height:1.3;margin:3px 0 0}
+.onion .label,.onion .onion .onion .label{font-family:var(--type);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0}
 </style>
 </head>
 <body>
@@ -382,8 +387,8 @@ footer p{margin:0 0 8px}
 <div class="panel doors">
 <table>
 <tr><th></th><th>Public</th><th>Private</th></tr>
-<tr><td>Start</td><td>Polyclinic or CHAS GP. Ask for a referral.</td><td>Book a psychiatrist direct.</td></tr>
-<tr><td>Cost</td><td>GP under S$20. Specialist about S$45.</td><td>From about S$250 a visit.</td></tr>
+<tr><td>Start</td><td>Polyclinic or CHAS GP.<br>Ask for a referral.</td><td>Book a psychiatrist direct.</td></tr>
+<tr><td>Cost</td><td>GP under S$20.<br>Specialist about S$45.</td><td>From about S$250 a visit.</td></tr>
 <tr><td>Wait</td><td>About a month.</td><td>1 to 4 weeks.</td></tr>
 </table>
 </div>
