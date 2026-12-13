@@ -5,357 +5,253 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wired for the Night</title>
 <meta name="description" content="A three-minute anonymous self-check and real stories for the people who run Singapore's nightlife and F&amp;B. Awareness, not diagnosis.">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#0D0E11">
 <style>
 @font-face{font-family:"Seg7";src:url(fonts/DSEG7Classic-Bold.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Public Sans";font-weight:400;src:url(fonts/public-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Public Sans";font-weight:600;src:url(fonts/public-sans-latin-600-normal.woff2) format("woff2");font-display:swap}
-:root{
-  /* Layout: one phone-width bedside clock radio. Black plastic case, a red LED window, grey silkscreen labels, chunky keys. */
-  --case:#0C0C0D; --panel:#17171A; --ridge:#2C2C31; --print:#A9A69E; --text:#ECE9E2;
-  --led:#FF3A2F; --led-off:#3A0E0B; --go:#7DFF5A; --key:#D9D5C9; --key-ink:#151517;
-  --seg:"Seg7",monospace; --body:"Public Sans",Arial,Helvetica,sans-serif;
-  color-scheme:dark;
-}
+@font-face{font-family:"Type";src:url(fonts/special-elite-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--bg:#0D0E11;--surface:#16181D;--raised:#1E2127;--line:#2A2D35;--text:#F3F0EA;--muted:#A6A39B;--red:#FF4B3E;--red-off:#3A1310;--cream:#EDE8DC;--ink:#111214;
+--body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--disp:"Anton",Impact,"Arial Narrow",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html,body{margin:0;background:var(--case);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
-a{color:var(--text)}
-.unit{max-width:480px;margin:0 auto;padding:0 18px}
-.label{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--print);margin:0}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 12px}
-.power{display:flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 8px var(--go);flex:none}
-.dot.red{background:var(--led);box-shadow:0 0 8px var(--led)}
-.dot.off{background:#2b2b2f;box-shadow:none}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--text);text-underline-offset:3px}
+p{margin:0}
+.wrap{max-width:480px;margin:0 auto;padding:0 20px 40px}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px;border-radius:6px}
 
-/* LED window */
-.window{background:#050505;border-radius:12px;border:1px solid #000;box-shadow:inset 0 0 0 1px #1d1d20,inset 0 10px 24px rgba(0,0,0,.9),0 1px 0 var(--ridge);padding:14px 16px 16px;position:relative;overflow:hidden}
-.window::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%);pointer-events:none}
-.window-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.clock{display:flex;align-items:flex-end;justify-content:center;gap:12px}
-.digits{position:relative;font-family:var(--seg);font-size:clamp(64px,22vw,104px);line-height:1;white-space:nowrap}
-.digits .ghost{color:var(--led-off)}
-.digits .lit{position:absolute;left:0;top:0;color:var(--led);text-shadow:0 0 14px rgba(255,58,47,.6),0 0 2px rgba(255,58,47,.9)}
-.blink{animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:.18}}
-.ampm{display:grid;gap:10px;padding-bottom:8px}
-.ampm span{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--print)}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 22px}
+.logo{margin:0;display:inline-flex;flex-direction:column;align-items:center;font:400 30px/0.94 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.logo b{font:600 10px/1 var(--body);letter-spacing:.22em;background:var(--red);color:var(--ink);padding:4px 7px 3px 9px;margin:3px 0 4px;border-radius:2px}
+.clock{display:flex;align-items:flex-end;gap:6px;background:#08090B;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.digits{position:relative;font-family:"Seg7",monospace;font-size:30px;line-height:1;white-space:nowrap}
+.digits .ghost{color:var(--red-off)}
+.digits .lit{position:absolute;left:0;top:0;color:var(--red);text-shadow:0 0 10px rgba(255,75,62,.45)}
+.blink{animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.ampm{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--muted);padding-bottom:1px}
 
-h1,h2,h3{font-family:var(--body);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
-h1{font-size:clamp(30px,8.6vw,40px);margin:26px 0 12px;letter-spacing:-.01em}
-h2{font-size:26px;margin:8px 0 16px;letter-spacing:-.01em}
-h3{font-size:19px;margin:0 0 6px}
-.sub{color:#C9C6BE;margin:0 0 22px}
+/* hero */
+h1{font:400 clamp(44px,13.2vw,62px)/0.98 var(--disp);text-transform:uppercase;margin:0 0 14px;letter-spacing:.005em}
+h1 em{font-style:normal;color:var(--red);display:block}
+.sub{color:#D9D6CE;margin:0 0 20px}
 
-/* keys */
-.snooze{display:block;width:100%;font-family:var(--body);font-weight:600;font-size:18px;text-align:center;text-decoration:none;color:var(--key-ink);background:linear-gradient(#E6E2D6,#C6C2B6);border:0;border-radius:12px;padding:18px 16px;box-shadow:inset 0 1px 0 #fff,0 5px 0 #6F6C63,0 10px 18px rgba(0,0,0,.6);cursor:pointer}
-.snooze:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #6F6C63}
-.snooze small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#55524B;margin-bottom:2px}
-.key{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;font-family:var(--body);font-size:17px;font-weight:600;text-align:left;color:var(--text);background:linear-gradient(#2A2A2F,#1E1E22);border:1px solid #38383E;border-radius:10px;padding:12px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 0 #000;cursor:pointer}
-.key .dot{background:#2b2b2f;box-shadow:none}
-.key:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 0 #000}
-.key:active .dot,.key:hover .dot{background:var(--led);box-shadow:0 0 8px var(--led)}
-.key.small{min-height:46px;font-size:15px;width:auto;display:inline-flex;text-decoration:none}
-.snooze:focus-visible,.key:focus-visible,a:focus-visible{outline:3px solid var(--go);outline-offset:3px}
-.leds{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:20px 0 0;padding:0}
-.leds li{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--print)}
+.eyebrow.tagline{font-family:"Type","Courier New",monospace;color:#EDE8DC;letter-spacing:.02em;text-transform:none;font-size:16px;line-height:1.35;font-weight:400;margin-bottom:12px}
+/* shared */
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h2{font-size:23px;font-weight:600;line-height:1.22;margin:0 0 14px;letter-spacing:-.005em}
+h2 em{font-style:normal;color:var(--red)}
+section{padding:44px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--cream);color:var(--ink);font:600 17px var(--body);text-decoration:none;cursor:pointer;padding:12px 16px;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);min-height:46px;font-size:16px}
+.linkbtn{background:none;border:0;color:var(--muted);font:600 14px var(--body);padding:8px 0;cursor:pointer}
 
-.window.mini .digits{font-size:54px}
-.say{font-size:20px;font-weight:600;line-height:1.3;color:var(--text);margin:0}
-.grille{height:34px;margin:34px 0 0;background-image:radial-gradient(circle,#000 2.2px,transparent 2.6px);background-size:11px 11px;background-position:center;border-top:1px solid var(--ridge);border-bottom:1px solid var(--ridge);opacity:.9}
-section{padding:30px 0 8px}
-.tag{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--led);text-shadow:0 0 10px rgba(255,58,47,.45);margin:0}
+/* check */
+#check{padding-top:0;scroll-margin-top:12px}
+.checkhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.checkhead .eyebrow{margin:0;color:var(--text)}
+.checkhead span{font-size:13px;color:var(--muted);white-space:nowrap}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:4px;transition:width .35s ease}
+.q{font-size:21px;font-weight:600;line-height:1.28;margin:0 0 16px;min-height:2.56em}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--raised);color:var(--text);font:600 16px var(--body);text-align:left;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.opt::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #555A66;transition:all .15s}
+.opt:hover{border-color:#4A4F5B}
+.opt:active{transform:scale(.985)}
+.opt.on{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.opt.on::before{border-color:var(--ink);background:radial-gradient(var(--ink) 0 45%,transparent 50%)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;min-height:34px}
+.qfoot .note{margin:0;font-size:13px;text-align:right;flex:1}
+.swap{animation:swap .22s ease both}
+@keyframes swap{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.rise{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.trust li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#6FD48A;margin-right:6px;vertical-align:2px}
 
-/* quiz */
-.deck{background:var(--panel);border:1px solid var(--ridge);border-radius:14px;padding:16px;box-shadow:0 1px 0 #000}
-.counter{display:flex;justify-content:space-between;align-items:center;background:#050505;border-radius:10px;padding:10px 14px;box-shadow:inset 0 0 0 1px #1d1d20;margin-bottom:16px}
-.counter .digits{font-size:34px}
-.meter{display:flex;gap:5px}
-.meter i{width:16px;height:10px;border-radius:2px;background:var(--led-off)}
-.counter.score{align-items:center;padding:14px}
-.counter.score .digits{font-size:54px}
-.digits.green .ghost{color:#12300b}
-.digits.green .lit{color:var(--go);text-shadow:0 0 14px rgba(125,255,90,.55)}
-.meter.big{margin:0 0 14px}
-.meter.big i{flex:1;height:14px;background:#12300b}
-.meter.big i.on{background:var(--go);box-shadow:0 0 10px rgba(125,255,90,.6);animation:pop .35s both}
-.meter.big i:nth-child(2){animation-delay:.12s}.meter.big i:nth-child(3){animation-delay:.24s}.meter.big i:nth-child(4){animation-delay:.36s}.meter.big i:nth-child(5){animation-delay:.48s}
-@keyframes pop{from{opacity:.15}to{opacity:1}}
-.meter i.on{background:var(--led);box-shadow:0 0 8px rgba(255,58,47,.7)}
-.q{font-size:21px;font-weight:600;line-height:1.3;margin:0 0 16px}
-.q{min-height:3.9em}
-.keys{display:grid;gap:10px}
-.deck .upnext{font-size:13.5px;color:#77746d;margin:18px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.upnext b{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--print);margin-right:8px}
-#check{scroll-margin-top:8px}
-.hint{font-size:14px;color:var(--print);margin:12px 0 0}
-.deck>.hint{margin:10px 0 0}
-.deck p{margin:0 0 12px}
-.verdict{font-size:22px;font-weight:600;line-height:1.25;margin:10px 0 12px}
-.stamp{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--go);border:1px solid #2f5a26;border-radius:6px;padding:5px 9px}
-.row{display:grid;gap:10px;margin-top:16px}
-.credit{font-size:12.5px;line-height:1.5;color:#8F8C85;margin:14px 2px 0}
+.score{display:flex;align-items:baseline;gap:10px;margin:2px 0 12px}
+.score b{font:400 64px/1 var(--disp);color:var(--text)}
+.score span{font-size:16px;color:var(--muted)}
+.dots{display:flex;gap:6px;margin-bottom:16px}
+.dots i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.dots i.on{background:var(--red);animation:rise .35s ease both}
+.dots i:nth-child(2){animation-delay:.08s}.dots i:nth-child(3){animation-delay:.16s}.dots i:nth-child(4){animation-delay:.24s}.dots i:nth-child(5){animation-delay:.32s}
+.verdict{font-size:22px;font-weight:600;line-height:1.25;margin:0 0 10px}
+.card .body{color:#D9D6CE;margin:0 0 12px}
+.chip{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;margin-bottom:14px}
+.stackbtn{display:grid;gap:8px;margin-top:16px}
+.credit{font-size:12.5px;line-height:1.5;color:#8A877F;margin:14px 2px 0}
+.credit a{color:#B4B1A9}
 
-/* content blocks */
-.bands{display:grid;gap:0;border-top:1px solid var(--ridge)}
-.band{padding:16px 0;border-bottom:1px solid var(--ridge)}
-.band .tag{font-size:14px;margin-bottom:6px}
-.band p{margin:0;color:#C9C6BE}
-.onion{border:1px solid #5a5a60;border-radius:16px;padding:14px}
-.onion .onion{margin-top:12px;border-color:#8a3a34}
-.onion .onion .onion{border-color:var(--led);background:rgba(255,58,47,.07)}
-.onion p{margin:6px 0 0;color:#D6D3CB}
-.panel{background:var(--panel);border:1px solid var(--ridge);border-radius:14px;padding:16px}
-.panel p{margin:0 0 10px;color:#C9C6BE}
-.panel p:last-child{margin-bottom:0}
-.stack{display:grid;gap:12px}
-.sheet{white-space:pre-wrap;font-family:var(--body);font-size:14.5px;line-height:1.6;background:#050505;border-radius:10px;padding:14px;color:#BDBAB2;margin:12px 0;box-shadow:inset 0 0 0 1px #1d1d20}
-.help{background:#050505;border-radius:14px;padding:18px 16px;box-shadow:inset 0 0 0 1px #2a1210}
-.line{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid #1d1d20;text-decoration:none}
-.line:first-of-type{border-top:0}
-.line .digits{font-size:40px;min-width:128px}
-.line span.who{font-size:15px;color:#D6D3CB;line-height:1.35}
-footer{padding:28px 0 56px;font-size:13.5px;color:#9B988F}
-footer p{margin:0 0 12px}
-footer b{color:#C9C6BE}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.blink,.meter.big i.on{animation:none}html{scroll-behavior:auto}.snooze:active,.key:active{transform:none}}
+/* why */
+.why{list-style:none;margin:0;padding:0}
+.why li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.why li:last-child{border-bottom:1px solid var(--line)}
+.why b{flex:none;width:84px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-/* ---- Flyer / zine skin: photocopy grain, tape, stamps, marker, worn clock ---- */
-@font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Type";src:url(fonts/special-elite-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Marker";src:url(fonts/permanent-marker-latin-400-normal.woff2) format("woff2");font-display:swap}
-:root{--disp:"Anton",Impact,"Arial Narrow",sans-serif;--type:"Type","Courier New",monospace;--mark:"Marker","Comic Sans MS",cursive;--paper:#D8D2C2;--ink:#121212}
-body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body{background:#0A0A0A radial-gradient(120% 60% at 50% 0,#191514 0,#0A0A0A 70%) no-repeat}
-.label,.leds li,.ampm span,.upnext b,.credit,footer{font-family:var(--type);font-weight:400}
-.label,.leds li{letter-spacing:.12em;font-size:12px}
-.top .label:first-child{font-family:var(--disp);font-size:20px;letter-spacing:.04em;color:var(--text)}
-h1,h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1}
-h1{font-size:clamp(46px,14vw,64px);margin:30px 0 14px;transform:rotate(-1.5deg);transform-origin:left}
-h1 em{font-style:normal;color:var(--led);text-shadow:0 0 18px rgba(255,58,47,.35)}
-h2{font-size:34px;margin:12px 0 18px}
-h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:23px;letter-spacing:.02em}
-.sub{font-size:18px;color:#DDD9CF}
-.tag{display:inline-block;font-family:var(--type);font-weight:400;font-size:13px;letter-spacing:.14em;background:var(--led);color:#0A0A0A;text-shadow:none;padding:5px 9px 2px;transform:rotate(-1.6deg)}
-.band .tag{font-size:13px;margin-bottom:8px}
-.scrawl{font-family:var(--mark);font-size:21px;line-height:1.15;color:var(--paper);margin:12px 0 0;transform:rotate(-3deg);transform-origin:left}
-.punch{font-family:var(--head,Anton),sans-serif;text-transform:uppercase;font-size:30px;line-height:1.08;letter-spacing:.01em;color:#fff;margin:22px 0 0}
-.punch em{font-style:normal;color:var(--led)}
-.scrawl.r{text-align:right;transform:rotate(2deg);transform-origin:right;color:var(--led)}
-/* worn clock */
-.window{border-radius:3px;border:2px solid #000;padding:14px 16px 18px}
-.window::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 37px,rgba(255,255,255,.045) 37px 38px,rgba(255,255,255,0) 38px 91px),repeating-linear-gradient(70deg,rgba(255,255,255,0) 0 63px,rgba(255,255,255,.03) 63px 64px)}
-.digits .lit{animation:flicker 9s linear infinite}
-@keyframes flicker{0%,91%,93%,96%,100%{opacity:1}92%{opacity:.45}94.5%{opacity:.7}}
-.tape{position:relative}
-.tape::after{content:"";position:absolute;top:-13px;left:50%;width:96px;height:27px;margin-left:-48px;background:rgba(216,206,160,.62);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.5);z-index:2}
-.tape.l::after{left:18%;transform:rotate(4deg)}
-.tape.r::after{left:auto;right:16%;margin-left:0;transform:rotate(4deg)}
-/* keys */
-.snooze{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:25px;letter-spacing:.03em;border-radius:3px;background:var(--paper);box-shadow:6px 6px 0 var(--led);padding:16px;transform:rotate(-.6deg)}
-.snooze:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--led)}
-.snooze small{font-family:var(--mark);text-transform:none;letter-spacing:0;font-size:16px;color:#8E1C14;margin-bottom:0}
-.key{border-radius:3px;border:2px solid #4a4a4f;background:#18181A;box-shadow:4px 4px 0 #000}
-.key:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
-.key.small{font-size:15px}
-/* quiz box */
-.deck{border-radius:3px;border:2px solid #E9E5D9;background:#111113;box-shadow:7px 7px 0 var(--led)}
-.counter{border-radius:2px}
-.q{font-size:23px;line-height:1.25}
-.hint{font-family:var(--type);font-size:14.5px;line-height:1.5}
-.deck .upnext{font-family:var(--type)}
-.verdict{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1.05;letter-spacing:.01em}
-.stamp{font-family:var(--disp);font-weight:400;font-size:17px;letter-spacing:.08em;color:var(--led);border:3px double var(--led);border-radius:2px;padding:5px 10px 3px;transform:rotate(-4deg);opacity:.92;margin:2px 0 8px}
-.stamp .dot{display:none}
-/* paper cut-outs */
-.panel,.cut{background:var(--paper);color:var(--ink);border:0;border-radius:2px;padding:20px 16px 16px;position:relative;box-shadow:5px 5px 0 #57524a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.stack{gap:26px}
-.stack .panel:nth-child(odd){transform:rotate(-.7deg)}
-.stack .panel:nth-child(even){transform:rotate(.6deg)}
-.panel p,.cut p{color:#1c1c1c}
-.panel h3,.cut h3{color:var(--ink)}
-.panel a,.cut a{color:var(--ink)}
-.panel .label,.cut .label{color:#5a554a}
-.panel .key,.cut .key{color:var(--text)}
-.panel .hint{color:#3c3930}
-.sheet{font-family:var(--type);font-size:14.5px;background:transparent;color:var(--ink);border:2px dashed #3c3930;border-radius:0;box-shadow:none}
-.say{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:27px;line-height:1.08}
-.cut .say{color:var(--ink)}
-.bands{border-top:2px solid #E9E5D9}
-.band{border-bottom:2px solid #3a3a3d}
-.band p{font-size:19px;color:var(--text)}
-.onion{border:2px solid var(--paper);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:16px 16px 18px}
-.onion .onion{border-color:#b0584f;margin-top:14px}
-.onion .onion .onion{border-color:var(--led);background:rgba(255,58,47,.1)}
-.onion .label{font-family:var(--mark);font-size:17px;letter-spacing:0;text-transform:none;color:var(--paper)}
-.onion .onion .onion .label{color:var(--led)}
-.help{border-radius:3px;box-shadow:inset 0 0 0 2px var(--led)}
-.grille{border:0;height:22px;background-image:repeating-linear-gradient(-45deg,var(--paper) 0 12px,#0A0A0A 12px 24px);background-size:auto;opacity:.85;margin-top:44px}
-section{padding:38px 0 8px}
-footer{font-size:13px;line-height:1.6}
-@media (prefers-reduced-motion:reduce){.digits .lit{animation:none}}
+/* layers */
+.layer{border-radius:18px;padding:14px;background:var(--surface);border:1px solid var(--line)}
+.layer .layer{margin-top:12px;background:var(--raised);border-color:#353944;border-radius:14px}
+.layer .layer .layer{background:#2A1A19;border-color:var(--red);border-radius:12px}
+.layer .eyebrow{margin:0 0 3px;font-size:11.5px}
+.layer .layer .layer .eyebrow{color:#FF9087}
+.layer p:not(.eyebrow){font-weight:600}
 
-/* compact pass */
-section{padding:24px 0 4px}
-h1{font-size:clamp(42px,13vw,58px);margin:20px 0 10px}
-h2{font-size:28px;margin:10px 0 12px}
-.sub{font-size:17px;margin:0 0 16px}
-.leds{margin:4px 0 0}
-.scrawl{font-size:19px}
-.deck{padding:14px}
-.counter{margin-bottom:12px;padding:8px 12px}
-.q{font-size:21px;min-height:3.75em;margin-bottom:12px}
-.key{min-height:50px;padding:10px 14px}
-.keys{gap:8px}
-.deck .upnext{margin-top:12px}
-.verdict{font-size:26px;margin:8px 0 10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;border-top:2px solid #E9E5D9}
-.grid2 .band{padding:12px 0}
-.band p{font-size:16px;line-height:1.35}
-.band .tag{font-size:12px;margin-bottom:6px}
-.say{font-size:24px}
-.panel,.cut{padding:16px 14px 14px}
-.stack{gap:20px}
-.onion{padding:12px 14px 14px}
-.onion .onion{margin-top:10px}
-.onion p{margin:2px 0 0}
-details.panel summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
-details.panel summary::-webkit-details-marker{display:none}
-details.panel summary h3{margin:0}
-details.panel[open] summary .label{display:none}
-.help{padding:8px 16px}
-.line{padding:9px 0}
-.line .digits{font-size:34px;min-width:110px}
-.row.two{grid-template-columns:1fr 1fr}
-.row.two .key{width:100%;font-size:14px;padding:10px}
-.grille{margin-top:28px}
-footer{padding:20px 0 40px;font-size:12.5px}
-footer p{margin:0 0 8px}
+/* doors */
+.doors{padding:6px 14px 8px}
+.doors table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}
+.doors th{text-align:left;font-size:16px;font-weight:600;padding:12px 8px 10px}
+.doors td{vertical-align:top;padding:11px 8px;border-top:1px solid var(--line);color:#E4E1D9}
+.doors td:nth-child(2),.doors th:nth-child(2){width:52%}
+.doors td:first-child,.doors th:first-child{width:46px;padding-left:0;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.doors td:first-child{padding-top:13px}
 
-.logo{margin:0;display:inline-flex;flex-direction:column;align-items:center;font:400 40px/0.92 var(--disp);text-transform:uppercase;color:var(--text);transform:rotate(-3deg)}
-.logo b{font:400 14px/1 var(--type);letter-spacing:.16em;background:var(--led);color:#0A0A0A;padding:5px 8px 1px 10px;margin:3px 0 5px;transform:rotate(-2.5deg);box-shadow:2px 2px 0 #000}
-.top{padding:18px 0 14px;align-items:flex-start}
-
-.fh{margin:26px 0 8px;font-size:23px}
-.fears{border-top:2px solid #E9E5D9}
-.fears details{border-bottom:2px solid #3a3a3d}
-.fears summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;font-weight:600;font-size:17px}
+/* faq */
+.fears{border-top:1px solid var(--line)}
+.fears details{border-bottom:1px solid var(--line)}
+.fears summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;font-weight:600;font-size:17px}
 .fears summary::-webkit-details-marker{display:none}
-.fears summary::after{content:"+";font-family:var(--disp);font-size:24px;line-height:1;color:var(--led);flex:none}
-.fears details[open] summary::after{content:"\2013"}
-.fears p{margin:0 0 7px;color:#D6D3CB;font-size:16px}
-.fears p:last-child{margin-bottom:16px}
-.fears summary:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.fears summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
+.fears details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.fears p{margin:0 0 8px;color:#D9D6CE;font-size:16px}
+.fears details>p:last-child{margin-bottom:16px}
+.fears details[open]>*:not(summary){animation:rise .25s ease both}
+.sheet{white-space:pre-line;background:var(--surface);border:1px dashed #454A56;border-radius:12px;padding:14px;font-size:15px;line-height:1.5;color:#E4E1D9;margin:0 0 10px}
+.fears .btn{margin-bottom:8px}
+.fears #copied{margin:0 0 14px;font-size:14px;color:var(--muted);min-height:0}
+.stories{margin-top:18px;font-size:15.5px;color:#D9D6CE}
+.stories b{color:var(--text)}
 
-.punch{margin:12px 0 14px}
-.why{list-style:none;margin:0;padding:0;border-top:2px solid #3a3a3d}
-.why li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:2px solid #3a3a3d;font-size:16px}
-.why b{flex:none;width:86px;font-family:var(--type);font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--led)}
-.doors{padding:6px 12px 8px}
-.doors table{width:100%;border-collapse:collapse;color:var(--ink);font-size:15px;line-height:1.3}
-.doors th{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:21px;text-align:left;padding:8px 6px 6px}
-.doors td{vertical-align:top;padding:8px 6px;border-top:1.5px solid rgba(18,18,18,.35)}
-.doors td:first-child,.doors th:first-child{width:48px;padding-left:0;font-family:var(--type);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.fears .sheet{margin:0 0 10px;background:var(--paper);color:var(--ink);padding:12px}
-.fears .key{margin-bottom:12px}
-.stories{margin:18px 0 0;padding:12px 0;border-top:2px solid #E9E5D9;border-bottom:2px solid #E9E5D9;font-size:16px}
-.stories b{font-family:var(--disp);font-weight:400;text-transform:uppercase;color:var(--led);margin-right:6px}
-.stories a{color:#fff}
-.top{align-items:center;gap:16px;padding:18px 0 16px}
-.top .logo{flex:none}
-.window.hero{flex:1;min-width:0;padding:12px 10px 12px}
-.window.hero .clock{gap:8px}
-.window.hero .digits{font-size:clamp(28px,calc((100vw - 212px)/3.4),84px)}
-.window.hero .ampm{gap:6px;padding-bottom:3px}
-.window.hero .ampm span{font-size:10px;gap:4px}
-.checkhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
-.checkhead .leds{margin:0;gap:4px 10px;flex-wrap:nowrap}
-.checkhead .leds li{font-size:10px;letter-spacing:.06em;gap:5px;white-space:nowrap}
-.checkhead .leds .dot{width:7px;height:7px}
-#quiz .counter{padding:5px 10px;margin-bottom:10px;gap:10px}
-#quiz .counter .digits{font-size:24px}
-#quiz .counter .label{margin:0 auto 0 0;font-size:10.5px;letter-spacing:.12em}
-#quiz .q{font-size:20px;min-height:0;margin-bottom:12px}
-#quiz .keys{gap:6px}
-#quiz .key{min-height:44px;padding:7px 12px;font-size:16px;box-shadow:3px 3px 0 #000}
-#quiz .upnext{display:none}
-#quiz .hint{margin-top:10px;font-size:13px}
-#quiz .counter .label{white-space:nowrap}
-#quiz .meter i{width:13px}
-.onion{border:0;border-radius:3px;background:var(--paper);padding:12px 12px 12px;box-shadow:5px 5px 0 #000}
-.onion .onion{background:#EC9A8E;margin-top:12px;box-shadow:none;border:0}
-.onion .onion .onion{background:var(--led);border:0}
-.onion p{color:var(--ink);font-size:17px;font-weight:600;line-height:1.3;margin:3px 0 0}
-.onion .label,.onion .onion .onion .label{font-family:var(--type);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0}
-#check{padding-top:6px}
-#check-title{font-size:18px;padding:7px 12px 3px}
-.checkhead{gap:8px 14px;margin-bottom:12px}
+/* help */
+.help{padding:4px 16px}
+.line{display:flex;align-items:center;gap:14px;padding:14px 0;text-decoration:none;border-top:1px solid var(--line)}
+.line:first-child{border-top:0}
+.line b{font-size:26px;font-weight:600;letter-spacing:.02em;min-width:74px;font-variant-numeric:tabular-nums}
+.line span{flex:1;color:#D9D6CE;font-size:16px}
+.line::after{content:"Call";font-size:13px;font-weight:600;color:var(--ink);background:var(--cream);border-radius:999px;padding:5px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.55;color:var(--muted)}
+footer p{margin:0 0 10px}
+footer b{color:#D9D6CE}
+footer a{color:#D9D6CE}
+
+/* section identities */
+body{overflow-x:hidden}
+section{padding:40px 0 0}
+section:not(#check) h2{font-size:27px;line-height:1.15;letter-spacing:-.01em}
+section:not(#check)>.eyebrow{display:flex;align-items:center;gap:8px;color:var(--text)}
+section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--red)}
+.band{margin-top:44px;padding:36px 0 40px;background:var(--bandbg);box-shadow:0 0 0 100vmax var(--bandbg);clip-path:inset(0 -100vmax)}
+.band+section:not(.band){padding-top:44px}
+.band+.band{margin-top:0}
+.s-onion{--bandbg:#15171C}
+.s-onion .layer{background:#1D2027}
+.s-onion .layer .layer{background:#272B34}
+.s-onion .layer .layer .layer{background:#3A1D1B}
+.s-next{--bandbg:#262420}
+.s-next .card{background:#312E28;border-color:#4A463D}
+.s-next .doors td{border-color:#4A463D;color:#EDE8DC}
+.s-next .doors th{color:#EDE8DC}
+.s-next .doors td:first-child,.s-next .doors th:first-child{color:#B5AE9E}
+.s-next .note{color:#B5AE9E}
+.s-help{--bandbg:#231312}
+.s-help .card{background:#2E1917;border-color:#4D2A26}
+.s-help .line{border-color:#4D2A26}
+.s-help .note{color:#C9B9B5}
+.s-help .btn.ghost{border-color:#5A322D}
+.s-help+footer{margin-top:0;border-top:0;padding-top:28px}
+.s-why h2 em{display:block}
+
+/* book */
+.book{margin-top:20px;padding:18px 16px}
+.book h3{margin:0 0 12px;font-size:21px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#1B1A17;border-radius:12px;padding:4px;margin-bottom:6px}
+.seg button{border:0;border-radius:9px;background:transparent;color:#B5AE9E;font:600 15px var(--body);min-height:40px;cursor:pointer;transition:background .15s,color .15s}
+.seg button[aria-selected="true"]{background:var(--cream);color:var(--ink)}
+.steps{list-style:none;counter-reset:st;margin:0;padding:0}
+.steps:not([hidden]){animation:rise .25s ease both}
+.steps li{counter-increment:st;position:relative;padding:14px 0 14px 40px;border-bottom:1px solid #4A463D;color:#E4DFD3;font-size:16px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:13px;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--text)}
+.say{background:#1B1A17;border-radius:10px;padding:12px;margin:10px 0 8px;font-size:15.5px;line-height:1.45;color:var(--text)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.book .btn.ghost{min-height:42px;font-size:15px;border-color:#5A5548;padding:8px 10px;text-align:center}
+.book .copy{width:auto;display:inline-flex;padding:8px 18px}
+.mini .copy{width:100%}
+.buddy{padding-top:16px}
+.buddy .btn:not(.ghost){margin-top:10px}
+.texts{display:grid;gap:10px}
+.s-help .note{margin:16px 0 10px}
+.s-help .line b{font-size:21px;min-width:62px}
+.s-help .line{padding:11px 0}
+.s-help .line::after{background:transparent;color:var(--text);border:1px solid #5A322D}
+@media (max-width:430px){.doors table{font-size:14px}.doors td,.doors th{padding-left:5px;padding-right:5px}.doors td:nth-child(2),.doors th:nth-child(2){width:54%}}
+@media (max-width:350px){.digits{font-size:24px}.logo{font-size:26px}.q{font-size:19px}.doors{padding:4px 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="unit">
-
-<div class="top">
+<div class="wrap">
+<header class="top">
   <p class="logo" aria-label="Wired for the Night"><span>Wired</span><b>FOR THE</b><span>Night</span></p>
-  <div class="window hero" aria-label="Clock display showing the time right now">
-    <div class="clock">
-      <div class="digits" aria-hidden="true"><span class="ghost">88:88</span><span class="lit" id="time">!2<span class="blink">:</span>00</span></div>
-      <div class="ampm" aria-hidden="true"><span><i class="dot red" id="am"></i>AM</span><span><i class="dot off" id="pm"></i>PM</span></div>
-    </div>
+  <div class="clock" aria-label="The time right now">
+    <div class="digits" aria-hidden="true"><span class="ghost">88:88</span><span class="lit" id="time">!2<span class="blink">:</span>00</span></div>
+    <span class="ampm" id="ampm" aria-hidden="true">AM</span>
   </div>
-</div>
+</header>
 
+<p class="eyebrow tagline">ADHD awareness for the people<br>who run the night.</p>
 <h1>Only function <em>after midnight?</em></h1>
 <p class="sub">Some brains need intensity to work.<br>This check takes 3 minutes to help you understand yourself better. See how it runs.</p>
 
 <section id="check">
-<div class="checkhead"><p class="tag" id="check-title">SELF-CHECK · 5 QUESTIONS</p><ul class="leds"><li><span class="dot"></span>Anonymous</li><li><span class="dot"></span>Nothing saved</li><li><span class="dot"></span>Not a diagnosis</li></ul></div>
-
-<div class="deck" id="quiz">
-  <div class="counter">
-    <div class="digits" aria-hidden="true"><span class="ghost">88</span><span class="lit" id="num">01</span></div>
-    <p class="label" id="step"></p>
-    <div class="meter" id="meter" aria-hidden="true"></div>
+<div class="card" id="quiz">
+  <div class="checkhead"><p class="eyebrow" id="check-title">Self-check · 5 questions</p><span id="step"></span></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div id="qwrap">
+    <p class="q" id="question" aria-live="polite"></p>
+    <div class="opts" id="opts"></div>
   </div>
-  <p class="q" id="question" aria-live="polite"></p>
-  <div class="keys" id="opts"></div>
-  <p class="upnext" id="upnext"></p>
-  <p class="hint" id="qnote"></p>
+  <div class="qfoot"><button class="linkbtn" id="back" type="button" hidden>‹ Back</button><p class="note" id="qnote"></p></div>
 </div>
 
-<div class="deck" id="bridge" hidden>
-  <div class="counter score">
-    <div><p class="label">Scene match</p><p class="label" id="score-word" style="color:var(--go);margin-top:6px"></p></div>
-    <div class="digits green" aria-hidden="true"><span class="ghost">8-8</span><span class="lit" id="score-digits">5-5</span></div>
-  </div>
-  <div class="meter big" id="score-meter" aria-hidden="true"></div>
+<div class="card rise" id="bridge" hidden>
+  <p class="eyebrow">Scene match</p>
+  <div class="score"><b id="score-digits">5</b><span>of 5 · <span id="score-word"></span></span></div>
+  <div class="dots" id="score-meter" aria-hidden="true"></div>
   <p class="verdict" id="bridge-title"></p>
-  <p id="bridge-body"></p>
-  <p class="hint" style="margin:0 0 4px">Recognition only. Nothing medical. Next: six questions doctors use worldwide.</p>
-  <div class="row"><button class="snooze" id="go-asrs" type="button">Go to the six questions</button></div>
+  <p class="body" id="bridge-body"></p>
+  <p class="note" style="margin:0 0 16px">Recognition only. Nothing medical. Next: six questions doctors use worldwide.</p>
+  <button class="btn" id="go-asrs" type="button">Go to the six questions</button>
 </div>
 
-<div class="deck" id="result" hidden>
-  <span class="stamp"><span class="dot"></span>Not a diagnosis</span>
+<div class="card rise" id="result" hidden>
+  <span class="chip">Your result · Not a diagnosis</span>
   <p class="verdict" id="result-title"></p>
-  <p id="result-body"></p>
-  <p id="result-next"></p>
-  <div class="row">
-    <a class="snooze" href="#next">See the next steps</a>
-    <button class="key" id="restart" type="button"><span class="dot"></span>Start again</button>
+  <p class="body" id="result-body"></p>
+  <p class="body" id="result-next" style="color:var(--text);font-weight:600"></p>
+  <div class="stackbtn">
+    <a class="btn" href="#next">See the next steps</a>
+    <button class="btn ghost" id="restart" type="button">Start again</button>
   </div>
-  <p class="hint">Rough night? <a href="#help">Text or call someone now</a>.</p>
-  <p class="hint">Scored on your phone. Now deleted. Nothing sent.</p>
+  <p class="note">Rough night? <a href="#help">Text or call someone now</a>.</p>
+  <p class="note" style="margin-top:6px">Scored on your phone. Now deleted. Nothing sent.</p>
 </div>
-
+<ul class="trust"><li>Anonymous</li><li>Nothing saved</li><li>Not a diagnosis</li></ul>
 <p class="credit" id="asrs-credit" hidden>The six questions are the Adult ADHD Self-Report Scale (ASRS v1.1) Screener, shown word for word. Kessler RC et al., Psychological Medicine 2005; 35(2): 245–256. Copyright © New York University and President and Fellows of Harvard College. All rights reserved. <a href="https://www.hcp.med.harvard.edu/ncs/asrs.php">Official source</a>.</p>
 </section>
 
-<section>
-<p class="tag">WHY THIS SCENE MIGHT SUIT YOU</p>
-<p class="punch">Your brain isn’t broken.<br><em>It keeps different hours.</em></p>
+<section class="s-why">
+<p class="eyebrow">Why this scene might suit you</p>
+<h2>Your brain isn’t broken.<br><em>It keeps different hours.</em></h2>
 <ul class="why">
 <li><b>Novelty</b>No two nights the same.</li>
 <li><b>Urgency</b>Deadlines in seconds.</li>
@@ -364,40 +260,72 @@ footer p{margin:0 0 8px}
 </ul>
 </section>
 
-<section>
-<p class="tag">PEELING THE ONION</p>
+<section class="band s-onion">
+<p class="eyebrow">Peeling the onion</p>
 <h2>It rarely travels alone</h2>
-<div class="onion">
-  <p class="label">The conditions on top</p>
+<div class="layer">
+  <p class="eyebrow">The conditions on top</p>
   <p>Anxiety. Depression. Drinking to switch off.</p>
-  <div class="onion">
-    <p class="label">Underneath</p>
+  <div class="layer">
+    <p class="eyebrow">Underneath</p>
     <p>Years of masking.</p>
-    <div class="onion">
-      <p class="label">The core</p>
+    <div class="layer">
+      <p class="eyebrow">The core</p>
       <p>The wiring. Potentially the ADHD nobody spotted.</p>
     </div>
   </div>
 </div>
-<p class="hint">Common, not a rule. Stress, bad sleep or a hard past can look like ADHD too.</p>
+<p class="note">Common, not a rule. Stress, bad sleep or a hard past can look like ADHD too.</p>
 </section>
 
-
-<section id="next">
-<p class="tag">THE FIRST APPOINTMENT</p>
+<section id="next" class="band s-next">
+<p class="eyebrow">The first appointment</p>
 <h2>The hard part is booking it</h2>
-<p class="sub" style="margin-bottom:14px">One conversation. Not a diagnosis. Not pills.<br>You can stop after one visit.</p>
-<div class="panel doors">
+<p class="sub" style="margin-bottom:16px">One conversation. Not a diagnosis. Not pills.<br>You can stop after one visit.</p>
+<div class="card doors">
 <table>
 <tr><th></th><th>Public</th><th>Private</th></tr>
-<tr><td>Start</td><td>Polyclinic or CHAS GP.<br>Ask for a referral.</td><td>Book a psychiatrist direct.</td></tr>
-<tr><td>Cost</td><td>GP under S$20.<br>Specialist about S$45.</td><td>From about S$250 a visit.</td></tr>
+<tr><td>Start</td><td>Polyclinic or CHAS&nbsp;GP.<br>Ask for a referral.</td><td>Book a psychiatrist&nbsp;direct.</td></tr>
+<tr><td>Cost</td><td>GP under S$20.<br>Specialist about&nbsp;S$45.</td><td>From about S$250 a&nbsp;visit.</td></tr>
 <tr><td>Wait</td><td>About a month.</td><td>1 to 4 weeks.</td></tr>
 </table>
 </div>
-<p class="hint">2026 estimates. Subsidies are for citizens and PRs.</p>
+<p class="note">2026 estimates. Subsidies are for citizens and PRs.</p>
 
-<h3 class="fh">The fears, answered</h3>
+<div class="card book" id="book">
+  <h3>Book it in 5 minutes</h3>
+  <div class="seg" role="tablist" aria-label="Which route">
+    <button type="button" role="tab" aria-selected="true" data-tab="pub">Public</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="pri">Private</button>
+  </div>
+  <ol class="steps" id="tab-pub">
+    <li><b>Get a GP slot.</b> In the HealthHub app: Appointments, then Book Polyclinic Appointment. Or call a CHAS GP near you.
+      <div class="mini"><a class="btn ghost" href="https://www.healthhub.sg/download-app" rel="noopener">HealthHub app</a><a class="btn ghost" href="https://www.chas.sg/Clinic-Locator" rel="noopener">Find a CHAS GP</a></div></li>
+    <li><b>Say this to the GP.</b>
+      <p class="say" id="say-gp">I think I might have ADHD. It affects my work and my daily life. Can I get a referral for an adult ADHD assessment?</p>
+      <button class="btn ghost copy" type="button" data-copy="say-gp">Copy</button></li>
+    <li><b>Take the referral.</b> The hospital sends you a date. That’s it. You’re booked.</li>
+  </ol>
+  <ol class="steps" id="tab-pri" hidden>
+    <li><b>Find two clinics.</b> Search “psychiatrist adult ADHD assessment Singapore”. Pick two. Don’t compare ten.</li>
+    <li><b>Send both this message.</b>
+      <p class="say" id="say-pri">Hi, I’d like to book a first appointment for an adult ADHD assessment. What is your earliest slot, and what does the first consultation cost? Thank you.</p>
+      <button class="btn ghost copy" type="button" data-copy="say-pri">Copy</button></li>
+    <li><b>Take the first slot that answers.</b> Put it in your calendar straight away.</li>
+  </ol>
+  <div class="buddy">
+    <p><b>Keep putting it off? Don’t book alone.</b></p>
+    <p class="say" id="say-buddy">Can you sit with me for 10 minutes while I book a doctor’s appointment? I keep putting it off.</p>
+    <div class="mini"><button class="btn ghost copy" type="button" data-copy="say-buddy">Copy</button><a class="btn ghost" id="wa-buddy" href="https://wa.me/?text=Can%20you%20sit%20with%20me%20for%2010%20minutes%20while%20I%20book%20a%20doctor%E2%80%99s%20appointment%3F%20I%20keep%20putting%20it%20off." rel="noopener">Send on WhatsApp</a></div>
+    <button class="btn" id="remind" type="button">Remind me tomorrow, 2 PM</button>
+    <p class="note" id="book-status" role="status">Adds a reminder to your own calendar. Nothing is sent to us.</p>
+  </div>
+</div>
+</section>
+
+<section class="s-fears">
+<p class="eyebrow">The fears, answered</p>
+<h2>Questions people are afraid to ask</h2>
 <div class="fears">
 <details><summary>What is ADHD, actually?</summary><p>Attention deficit hyperactivity disorder. The name misleads: it’s less a lack of attention than trouble regulating it.</p><p>The leading explanation: dopamine, the brain’s signal for interest and reward, runs low. So the brain keeps hunting for stimulation and struggles to rest.</p><p>About 3 in 100 adults have it, up to 7 by wider counts. Most have never been diagnosed. Nobody has counted in Singapore.</p></details>
 <details><summary>Who do I even see?</summary><p>A psychiatrist. They can diagnose and prescribe.</p><p>A GP is the door to the subsidised route.</p><p>A psychologist can assess and help, but can’t prescribe.</p></details>
@@ -414,30 +342,29 @@ Sleep pattern and work hours:
 Mood, anxiety, or anything else going on:
 Alcohol, medication and anything else you use (it changes what the doctor can safely do for you):
 Family history of ADHD or mental health conditions:</div>
-<button class="key" id="copy" type="button"><span class="dot"></span>Copy the sheet</button>
-<p class="hint" id="copied" role="status"></p>
+<button class="btn ghost" id="copy" type="button">Copy the sheet</button>
+<p id="copied" role="status"></p>
 </details>
 </div>
-<p class="hint">Only a doctor can diagnose or treat. Drinking more than you’d like? NAMS, <a href="tel:67326837">6732 6837</a>.</p>
-<p class="stories"><b>Stories</b> Episode 1: Alex, DJ. Coming soon on <a href="https://www.instagram.com/wiredforthenight_sg">@wiredforthenight_sg</a></p>
+
+<p class="note">Only a doctor can diagnose or treat. Drinking more than you’d like? NAMS, <a href="tel:67326837">6732 6837</a>.</p>
+<p class="stories"><b>Stories.</b> Episode 1: Alex, DJ. Coming soon on <a href="https://www.instagram.com/wiredforthenight_sg">@wiredforthenight_sg</a></p>
 </section>
 
-<section id="help">
-<p class="tag">NEED TO TALK NOW?</p>
-<h2>Someone picks up. Day or night.</h2>
-<div class="help">
-  <a class="line" href="tel:1767"><span class="digits"><span class="ghost" aria-hidden="true">8888</span><span class="lit">1767</span></span><span class="who">Samaritans, 24 hours</span></a>
-  <a class="line" href="tel:1771"><span class="digits"><span class="ghost" aria-hidden="true">8888</span><span class="lit">1771</span></span><span class="who">mindline, 24 hours</span></a>
-  <a class="line" href="tel:995"><span class="digits"><span class="ghost" aria-hidden="true">8888</span><span class="lit">!995</span></span><span class="who">Someone in danger</span></a>
+<section id="help" class="band s-help">
+<p class="eyebrow">Need to talk now?</p>
+<h2>Text someone. Day or night.</h2>
+<div class="texts">
+  <a class="btn" href="https://wa.me/6566691771" rel="noopener">Text mindline on WhatsApp</a>
+  <a class="btn" href="https://wa.me/6591511767" rel="noopener">Text Samaritans on WhatsApp</a>
 </div>
-<p class="hint">Can’t talk? Text. Any hour.</p>
-<div class="row two">
-  <a class="key small" href="https://wa.me/6566691771"><span class="dot"></span>WhatsApp mindline</a>
-  <a class="key small" href="https://wa.me/6591511767"><span class="dot"></span>WhatsApp SOS</a>
+<p class="note">Both answer 24 hours. Rather talk?</p>
+<div class="card help">
+  <a class="line" href="tel:1767"><b>1767</b><span>Samaritans, 24 hours</span></a>
+  <a class="line" href="tel:1771"><b>1771</b><span>mindline, 24 hours</span></a>
+  <a class="line" href="tel:995"><b>995</b><span>Someone in danger</span></a>
 </div>
 </section>
-
-<div class="grille" aria-hidden="true"></div>
 
 <footer>
 <p><b>What this is.</b> An awareness project for the F&amp;B and nightlife peeps. General wellbeing and education only. Not intended for the detection, diagnosis, monitoring, management or treatment of any medical condition. Not medical advice.</p>
@@ -445,20 +372,15 @@ Family history of ADHD or mental health conditions:</div>
 <p><b>Who.</b> Alex Maha, a DJ in Singapore. His own money. No clinic pays to be here. <a href="https://www.instagram.com/wiredforthenight_sg">@wiredforthenight_sg</a></p>
 </footer>
 </div>
-
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
-
-  // Clock: shows the visitor's real time, 12-hour, like a bedside clock radio.
   function tick(){
-    var d=new Date(),h=d.getHours(),m=d.getMinutes(),pm=h>=12,h12=h%12||12;
+    var d=new Date(),h=d.getHours(),m=d.getMinutes(),h12=h%12||12;
     $("time").innerHTML=(h12<10?"!":"")+h12+'<span class="blink">:</span>'+(m<10?"0":"")+m;
-    $("am").className="dot "+(pm?"off":"red");$("pm").className="dot "+(pm?"red":"off");
+    $("ampm").textContent=h>=12?"PM":"AM";
   }
   tick();setInterval(tick,15000);
-
-  // Our own five. Written in the style of the screener but NOT part of it.
   var scene=[
     "How often do you leave a message unanswered for more than a few days?",
     "How often do you lose hours to something that interests you, and forget to eat or sleep?",
@@ -481,52 +403,55 @@ Family history of ADHD or mental health conditions:</div>
   var threshold=[2,2,2,3,3,3];
   function score(answers){var n=0;for(var i=0;i<6;i++){if(answers[i]>=threshold[i])n++;}return n;}
 
-  var part=1,i=0,me=0,answers=[];
+  var part=1,i=0,sceneAns=[],answers=[],busy=false;
   function toTop(){var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;$("check").scrollIntoView({behavior:r?"auto":"smooth",block:"start"});}
   function render(){
-    var list=part===1?scene:asrs, opts=part===1?sceneOpts:asrsOpts;
-    $("check-title").textContent=part===1?"SELF-CHECK · 5 QUESTIONS":"PART 2 · THE 6 DOCTORS USE";
-    $("step").textContent="Question "+(i+1)+" of "+list.length;
-    $("num").textContent="0"+(i+1);
-    var m=$("meter");m.innerHTML="";
-    for(var k=0;k<list.length;k++){var seg=document.createElement("i");if(k<=i)seg.className="on";m.appendChild(seg);}
+    var list=part===1?scene:asrs, opts=part===1?sceneOpts:asrsOpts, prev=part===1?sceneAns[i]:answers[i];
+    $("check-title").textContent=part===1?"Self-check · 5 questions":"Part 2 · The 6 doctors use";
+    $("step").textContent=(i+1)+" of "+list.length;
+    $("bar").style.width=(100*(i+(prev!==undefined?1:0))/list.length)+"%";
     $("question").textContent=list[i];
-    var nx=$("upnext");nx.innerHTML="";var nb=document.createElement("b");
-    if(i+1<list.length){nb.textContent="Next";nx.appendChild(nb);nx.appendChild(document.createTextNode(list[i+1]));}
-    else{nb.textContent=part===1?"Next: your score":"Next: your result";nx.appendChild(nb);}
     $("qnote").textContent=part===1?"Our own five. Nothing medical.":"Think about how you have felt and conducted yourself over the past 6 months.";
+    $("back").hidden=(i===0);
     var box=$("opts");box.innerHTML="";
     opts.forEach(function(label,idx){
-      var b=document.createElement("button");b.type="button";b.className="key";
-      var d=document.createElement("span");d.className="dot";b.appendChild(d);b.appendChild(document.createTextNode(label));
-      b.addEventListener("click",function(){pick(idx);});box.appendChild(b);
+      var b=document.createElement("button");b.type="button";b.className="opt"+(prev===idx?" on":"");b.textContent=label;
+      b.addEventListener("click",function(){pick(idx,b);});box.appendChild(b);
     });
+    var w=$("qwrap");w.classList.remove("swap");void w.offsetWidth;w.classList.add("swap");
+    busy=false;
   }
-  function pick(idx){
-    if(part===1){ if(idx>=3)me++; i++;
-      if(i<scene.length){render();} else {
-        $("quiz").hidden=true;$("bridge").hidden=false;
-        var tiers=[
-          ["Not really you","Not much of this is you.","Stay anyway. Someone you work with would say “often” to all five."],
-          ["Partly you","Some of this is you.","You know the feeling, even if it doesn’t run your life."],
-          ["Partly you","Some of this is you.","You know the feeling, even if it doesn’t run your life."],
-          ["Mostly you","A lot of this is you.","Plenty of good people in this scene answer the same."],
-          ["Mostly you","A lot of this is you.","Plenty of good people in this scene answer the same."],
-          ["All five","Five out of five.","You’re in good company."]
-        ][me];
-        $("score-digits").textContent=me+"-5";$("score-word").textContent=tiers[0];
-        var sm=$("score-meter");sm.innerHTML="";for(var k=0;k<5;k++){var s=document.createElement("i");if(k<me)s.className="on";sm.appendChild(s);}
-        $("check-title").textContent="YOUR SCORE";toTop();
-        $("bridge-title").textContent=tiers[1];$("bridge-body").textContent=tiers[2];
-      }
-    } else { answers[i]=idx; i++;
-      if(i<asrs.length){render();} else {finish();}
-    }
+  function pick(idx,btn){
+    if(busy)return;busy=true;
+    var on=$("opts").querySelector(".on");if(on)on.classList.remove("on");btn.classList.add("on");
+    var list=part===1?scene:asrs;
+    $("bar").style.width=(100*(i+1)/list.length)+"%";
+    if(part===1)sceneAns[i]=idx;else answers[i]=idx;
+    setTimeout(function(){
+      i++;
+      if(i<list.length){render();}
+      else if(part===1){showScore();}
+      else{finish();}
+    },230);
+  }
+  function showScore(){
+    var me=0;for(var k=0;k<5;k++){if(sceneAns[k]>=3)me++;}
+    $("quiz").hidden=true;$("bridge").hidden=false;
+    var tiers=[
+      ["Not really you","Not much of this is you.","Stay anyway. Someone you work with would say “often” to all five."],
+      ["Partly you","Some of this is you.","You know the feeling, even if it doesn’t run your life."],
+      ["Partly you","Some of this is you.","You know the feeling, even if it doesn’t run your life."],
+      ["Mostly you","A lot of this is you.","Plenty of good people in this scene answer the same."],
+      ["Mostly you","A lot of this is you.","Plenty of good people in this scene answer the same."],
+      ["All five","Five out of five.","You’re in good company."]
+    ][me];
+    $("score-digits").textContent=me;$("score-word").textContent=tiers[0];
+    var sm=$("score-meter");sm.innerHTML="";for(var k=0;k<5;k++){var s=document.createElement("i");if(k<me)s.className="on";sm.appendChild(s);}
+    $("bridge-title").textContent=tiers[1];$("bridge-body").textContent=tiers[2];toTop();
   }
   function finish(){
-    var match=score(answers)>=4; answers=[];
-    $("quiz").hidden=true;$("asrs-credit").hidden=false;$("result").hidden=false;
-    $("check-title").textContent="YOUR RESULT";toTop();
+    var match=score(answers)>=4; answers=[];sceneAns=[];
+    $("quiz").hidden=true;$("asrs-credit").hidden=false;$("result").hidden=false;toTop();
     if(match){
       $("result-title").textContent="Your answers line up with patterns that are common in adults with ADHD.";
       $("result-body").textContent="Not a diagnosis. Short sleep, anxiety, low mood, alcohol and other substances give the same answers. A doctor can tell which. One clue: were you like this as a kid?";
@@ -537,11 +462,31 @@ Family history of ADHD or mental health conditions:</div>
       $("result-next").textContent="Stay for the stories.";
     }
   }
+  $("back").addEventListener("click",function(){if(i>0&&!busy){i--;render();}});
   $("go-asrs").addEventListener("click",function(){part=2;i=0;$("bridge").hidden=true;$("quiz").hidden=false;$("asrs-credit").hidden=false;render();toTop();});
-  $("restart").addEventListener("click",function(){part=1;i=0;me=0;answers=[];$("result").hidden=true;$("asrs-credit").hidden=true;$("quiz").hidden=false;render();});
+  $("restart").addEventListener("click",function(){part=1;i=0;answers=[];sceneAns=[];$("result").hidden=true;$("asrs-credit").hidden=true;$("quiz").hidden=false;render();toTop();});
   $("copy").addEventListener("click",function(){
     var t=$("sheet").textContent;
     navigator.clipboard.writeText(t).then(function(){$("copied").textContent="Copied. Paste it into your notes app.";},function(){$("copied").textContent="Copy didn’t work here. Press and hold the text to select it.";});
+  });
+
+  // booking helper
+  var tabs=document.querySelectorAll(".seg button");
+  tabs.forEach(function(t){t.addEventListener("click",function(){
+    tabs.forEach(function(x){x.setAttribute("aria-selected",x===t?"true":"false");});
+    $("tab-pub").hidden=t.dataset.tab!=="pub";$("tab-pri").hidden=t.dataset.tab!=="pri";
+  });});
+  document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+    var done=function(ok){var o=b.textContent;b.textContent=ok?"Copied":"Press and hold the text";setTimeout(function(){b.textContent=o;},1600);};
+    navigator.clipboard.writeText($(b.dataset.copy).textContent).then(function(){done(true);},function(){done(false);});
+  });});
+  $("remind").addEventListener("click",function(){
+    var d=new Date();d.setDate(d.getDate()+1);d.setHours(14,0,0,0);
+    var p=function(n){return (n<10?"0":"")+n;},f=function(x){return x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+"T"+p(x.getHours())+p(x.getMinutes())+"00";};
+    var e=new Date(d.getTime()+15*60000);
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wiredforthenight.sg//EN","BEGIN:VEVENT","UID:"+d.getTime()+"@wiredforthenight.sg","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(e),"SUMMARY:Book the doctor. 5 minutes.","DESCRIPTION:Steps and the words to say: https://wiredforthenight.sg/#book","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Book the doctor. 5 minutes.","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="book-the-doctor.ics";document.body.appendChild(a);a.click();a.remove();
+    $("book-status").textContent="Reminder file downloaded. Open it to add it to your calendar.";
   });
   render();
 })();
