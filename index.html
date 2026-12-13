@@ -141,6 +141,8 @@ h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:23
 .tag{display:inline-block;font-family:var(--type);font-weight:400;font-size:13px;letter-spacing:.14em;background:var(--led);color:#0A0A0A;text-shadow:none;padding:5px 9px 2px;transform:rotate(-1.6deg)}
 .band .tag{font-size:13px;margin-bottom:8px}
 .scrawl{font-family:var(--mark);font-size:21px;line-height:1.15;color:var(--paper);margin:12px 0 0;transform:rotate(-3deg);transform-origin:left}
+.punch{font-family:var(--head,Anton),sans-serif;text-transform:uppercase;font-size:30px;line-height:1.08;letter-spacing:.01em;color:#fff;margin:22px 0 0}
+.punch em{font-style:normal;color:var(--led)}
 .scrawl.r{text-align:right;transform:rotate(2deg);transform-origin:right;color:var(--led)}
 /* worn clock */
 .window{border-radius:3px;border:2px solid #000;padding:14px 16px 18px}
@@ -150,6 +152,7 @@ h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:23
 .tape{position:relative}
 .tape::after{content:"";position:absolute;top:-13px;left:50%;width:96px;height:27px;margin-left:-48px;background:rgba(216,206,160,.62);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.5);z-index:2}
 .tape.l::after{left:18%;transform:rotate(4deg)}
+.tape.r::after{left:auto;right:16%;margin-left:0;transform:rotate(4deg)}
 /* keys */
 .snooze{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:25px;letter-spacing:.03em;border-radius:3px;background:var(--paper);box-shadow:6px 6px 0 var(--led);padding:16px;transform:rotate(-.6deg)}
 .snooze:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--led)}
@@ -234,6 +237,39 @@ footer p{margin:0 0 8px}
 .logo{margin:0;display:inline-flex;flex-direction:column;align-items:center;font:400 40px/0.92 var(--disp);text-transform:uppercase;color:var(--text);transform:rotate(-3deg)}
 .logo b{font:400 14px/1 var(--type);letter-spacing:.16em;background:var(--led);color:#0A0A0A;padding:5px 8px 1px 10px;margin:3px 0 5px;transform:rotate(-2.5deg);box-shadow:2px 2px 0 #000}
 .top{padding:18px 0 14px;align-items:flex-start}
+
+.fh{margin:26px 0 8px;font-size:23px}
+.fears{border-top:2px solid #E9E5D9}
+.fears details{border-bottom:2px solid #3a3a3d}
+.fears summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;font-weight:600;font-size:17px}
+.fears summary::-webkit-details-marker{display:none}
+.fears summary::after{content:"+";font-family:var(--disp);font-size:24px;line-height:1;color:var(--led);flex:none}
+.fears details[open] summary::after{content:"\2013"}
+.fears p{margin:0 0 7px;color:#D6D3CB;font-size:16px}
+.fears p:last-child{margin-bottom:16px}
+.fears summary:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+
+.punch{margin:12px 0 14px}
+.why{list-style:none;margin:0;padding:0;border-top:2px solid #3a3a3d}
+.why li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:2px solid #3a3a3d;font-size:16px}
+.why b{flex:none;width:86px;font-family:var(--type);font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--led)}
+.doors{padding:6px 12px 8px}
+.doors table{width:100%;border-collapse:collapse;color:var(--ink);font-size:15px;line-height:1.3}
+.doors th{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:21px;text-align:left;padding:8px 6px 6px}
+.doors td{vertical-align:top;padding:8px 6px;border-top:1.5px solid rgba(18,18,18,.35)}
+.doors td:first-child,.doors th:first-child{width:48px;padding-left:0;font-family:var(--type);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.fears .sheet{margin:0 0 10px;background:var(--paper);color:var(--ink);padding:12px}
+.fears .key{margin-bottom:12px}
+.stories{margin:18px 0 0;padding:12px 0;border-top:2px solid #E9E5D9;border-bottom:2px solid #E9E5D9;font-size:16px}
+.stories b{font-family:var(--disp);font-weight:400;text-transform:uppercase;color:var(--led);margin-right:6px}
+.stories a{color:#fff}
+.top{align-items:center;gap:16px;padding:18px 0 16px}
+.top .logo{flex:none}
+.window.hero{flex:1;min-width:0;padding:12px 10px 12px}
+.window.hero .clock{gap:8px}
+.window.hero .digits{font-size:clamp(28px,calc((100vw - 212px)/3.4),84px)}
+.window.hero .ampm{gap:6px;padding-bottom:3px}
+.window.hero .ampm span{font-size:10px;gap:4px}
 </style>
 </head>
 <body>
@@ -241,24 +277,20 @@ footer p{margin:0 0 8px}
 
 <div class="top">
   <p class="logo" aria-label="Wired for the Night"><span>Wired</span><b>FOR THE</b><span>Night</span></p>
-  <p class="label power"><span class="dot"></span>SG</p>
-</div>
-
-<div class="window" aria-label="Clock display showing the time right now">
-  <div class="window-top"><p class="label">Right now</p><p class="label power"><span class="dot red"></span>Alarm</p></div>
-  <div class="clock">
-    <div class="digits" aria-hidden="true"><span class="ghost">88:88</span><span class="lit" id="time">!2<span class="blink">:</span>00</span></div>
-    <div class="ampm" aria-hidden="true"><span><i class="dot red" id="am"></i>AM</span><span><i class="dot off" id="pm"></i>PM</span></div>
+  <div class="window hero" aria-label="Clock display showing the time right now">
+    <div class="clock">
+      <div class="digits" aria-hidden="true"><span class="ghost">88:88</span><span class="lit" id="time">!2<span class="blink">:</span>00</span></div>
+      <div class="ampm" aria-hidden="true"><span><i class="dot red" id="am"></i>AM</span><span><i class="dot off" id="pm"></i>PM</span></div>
+    </div>
   </div>
 </div>
 
 <h1>Only function <em>after midnight?</em></h1>
-<p class="sub">Some brains need intensity to work. This check takes 3 minutes. See how it runs.</p>
+<p class="sub">Some brains need intensity to work.<br>This check takes 3 minutes to help you understand yourself better.<br>See how it runs.</p>
 <ul class="leds"><li><span class="dot"></span>Anonymous</li><li><span class="dot"></span>Nothing saved</li><li><span class="dot"></span>Not a diagnosis</li></ul>
 
 <section id="check">
-<p class="tag">SELF-CHECK</p>
-<h2 id="check-title">Part 1. Five quick ones</h2>
+<p class="tag" id="check-title" style="margin-bottom:14px">SELF-CHECK · 5 QUESTIONS</p>
 
 <div class="deck" id="quiz">
   <div class="counter">
@@ -301,57 +333,58 @@ footer p{margin:0 0 8px}
 </section>
 
 <section>
-<div class="cut tape" style="transform:rotate(.8deg)"><p class="say">Too fast. Too slow. Too much. Not enough.</p></div>
-<p class="scrawl">maybe your clock isn’t broken.<br>just set to another time.</p>
-</section>
-
-<section>
 <p class="tag">WHY THIS SCENE</p>
-<h2>The job fits the brain</h2>
-<div class="grid2">
-<div class="band"><p class="tag">NOVELTY</p><p>No two nights the same.</p></div>
-<div class="band"><p class="tag">URGENCY</p><p>Deadlines in seconds.</p></div>
-<div class="band"><p class="tag">LATE</p><p>Body clock runs late. So does the roster.</p></div>
-<div class="band"><p class="tag">FEEDBACK</p><p>The room answers now.</p></div>
-</div>
-<p class="hint">Brilliant after midnight. Wrecked by admin at noon. Same wiring.</p>
+<p class="punch">Your brain isn’t broken.<br><em>It keeps different hours.</em></p>
+<ul class="why">
+<li><b>Novelty</b>No two nights the same.</li>
+<li><b>Urgency</b>Deadlines in seconds.</li>
+<li><b>Late</b>Your body clock. And the roster.</li>
+<li><b>Feedback</b>The room answers now.</li>
+</ul>
 </section>
 
 <section>
 <p class="tag">PEELING THE ONION</p>
 <h2>It rarely travels alone</h2>
 <div class="onion">
-  <p class="label">What people see</p>
-  <p>Anxiety. Low mood. Drinking to switch off.</p>
+  <p class="label">The conditions on top</p>
+  <p>Anxiety. Depression. Drinking to switch off.</p>
   <div class="onion">
     <p class="label">Underneath</p>
     <p>Years of masking.</p>
     <div class="onion">
       <p class="label">The core</p>
-      <p>The wiring. ADHD or autism nobody spotted.</p>
+      <p>The wiring. ADHD nobody spotted.</p>
     </div>
   </div>
 </div>
-<p class="hint">Common. Not a rule. Sometimes it’s the reverse: stress, bad sleep or a hard past can look like ADHD.</p>
+<p class="hint">Common, not a rule. Stress, bad sleep or a hard past can look like ADHD too.</p>
 </section>
 
-<section>
-<p class="tag">STORIES</p>
-<div class="panel tape" style="transform:rotate(-.6deg);margin-top:18px">
-  <h3>Episode 1: Alex, DJ</h3>
-  <p>Coming soon. Shot at the club, on a real night.</p>
-  <a class="key small" href="https://www.instagram.com/wiredforthenight_sg"><span class="dot"></span>@wiredforthenight_sg</a>
-</div>
-</section>
 
 <section id="next">
-<p class="tag">NEXT STEPS</p>
-<h2>Want to take it further?</h2>
-<div class="stack">
-<div class="panel tape"><h3>Public</h3><p>Polyclinic or CHAS GP. Ask for a referral to IMH or NUH. Cheaper. Slower.</p></div>
-<div class="panel tape l"><h3>Private</h3><p>Book a psychiatrist direct. No referral. Costs more. Ask the price first.</p></div>
-<details class="panel tape">
-<summary><h3>What to tell the doctor</h3><span class="label">Tap to open</span></summary>
+<p class="tag">THE FIRST APPOINTMENT</p>
+<h2>The hard part is booking it</h2>
+<p class="sub" style="margin-bottom:14px">One conversation. Not a diagnosis. Not pills.<br>You can stop after one visit.</p>
+<div class="panel doors">
+<table>
+<tr><th></th><th>Public</th><th>Private</th></tr>
+<tr><td>Start</td><td>Polyclinic or CHAS GP. Ask for a referral.</td><td>Book a psychiatrist direct.</td></tr>
+<tr><td>Cost</td><td>GP under S$20. Specialist about S$45.</td><td>From about S$250 a visit.</td></tr>
+<tr><td>Wait</td><td>About a month.</td><td>1 to 4 weeks.</td></tr>
+</table>
+</div>
+<p class="hint">2026 estimates. Subsidies are for citizens and PRs.</p>
+
+<h3 class="fh">The fears, answered</h3>
+<div class="fears">
+<details><summary>What is ADHD, actually?</summary><p>Attention deficit hyperactivity disorder. The name misleads: it’s less a lack of attention than trouble regulating it.</p><p>The leading explanation: dopamine, the brain’s signal for interest and reward, runs low. So the brain keeps hunting for stimulation and struggles to rest.</p><p>About 3 in 100 adults have it, up to 7 by wider counts. Most have never been diagnosed. Nobody has counted in Singapore.</p></details>
+<details><summary>Who do I even see?</summary><p>A psychiatrist. They can diagnose and prescribe.</p><p>A GP is the door to the subsidised route.</p><p>A psychologist can assess and help, but can’t prescribe.</p></details>
+<details><summary>I can’t afford it.</summary><p>The public door costs a fraction of the private one.</p><p>A full private assessment with tests can run S$1,800 to S$3,500. Ask what’s included before you book.</p><p>Medication prices vary. Public pharmacies are cheaper. Ask the monthly price first.</p><p>Money tight? Ask the hospital for a medical social worker.</p></details>
+<details><summary>Will they just put me on pills?</summary><p>No. The first visits are talking and history.</p><p>Medication is one option among several, and it’s your call.</p></details>
+<details><summary>What does the medication even do?</summary><p>Different medication for different jobs.</p><p>ADHD medication: most of it raises dopamine and noradrenaline, two brain messengers behind focus and hitting the brakes. People often describe the noise turning down.</p><p>Antidepressants: they work on mood and anxiety, which often come along with ADHD.</p><p>Some people need one, some both, some neither. None of it makes you someone else.</p></details>
+<details><summary>Every day? For life?</summary><p>Not automatically.</p><p>Your doctor sets how you take it, and guidelines call for a review at least once a year, including whether you still need it.</p><p>Starting is finding help now. It isn’t signing up for life.</p></details>
+<details><summary>What do I tell the doctor?</summary>
 <div class="sheet" id="sheet">Why I’m here: I’d like to be assessed for adult ADHD.
 What I struggle with now (work, money, sleep, relationships):
 Examples from the last 6 months:
@@ -364,7 +397,8 @@ Family history of ADHD or mental health conditions:</div>
 <p class="hint" id="copied" role="status"></p>
 </details>
 </div>
-<p class="hint">Only a doctor can diagnose ADHD. More to read: Unlocking ADHD and SPARK. Drinking more than you’d like? NAMS, <a href="tel:67326837">6732 6837</a>, every day.</p>
+<p class="hint">Only a doctor can diagnose or treat. Drinking more than you’d like? NAMS, <a href="tel:67326837">6732 6837</a>.</p>
+<p class="stories"><b>Stories</b> Episode 1: Alex, DJ. Coming soon on <a href="https://www.instagram.com/wiredforthenight_sg">@wiredforthenight_sg</a></p>
 </section>
 
 <section id="help">
@@ -403,14 +437,15 @@ Family history of ADHD or mental health conditions:</div>
   }
   tick();setInterval(tick,15000);
 
+  // Our own five. Written in the style of the screener but NOT part of it.
   var scene=[
-    "Is a day with nothing planned harder than it should be?",
-    "Is there a message you’ve been meaning to answer for weeks?",
-    "Is there a project you were obsessed with a month ago and haven’t opened since?",
-    "Do you feel most like yourself when everyone else is asleep?",
-    "Ever been told you’re too much, and gone home feeling not enough?"
+    "How often do you leave a message unanswered for more than a few days?",
+    "How often do you lose hours to something that interests you, and forget to eat or sleep?",
+    "How often do you drop a project you were obsessed with a few weeks earlier?",
+    "How often do you do your best work after everyone else has gone to sleep?",
+    "How often do you need music, noise or a screen running to get anything done?"
   ];
-  var sceneOpts=["That’s me","Sometimes","Not really"];
+  var sceneOpts=["Never","Rarely","Sometimes","Often","Very often"];
   // ASRS v1.1 Screener, verbatim. Do not edit wording, options or scoring.
   var asrs=[
     "How often do you have trouble wrapping up the final details of a project, once the challenging parts have been done?",
@@ -429,7 +464,7 @@ Family history of ADHD or mental health conditions:</div>
   function toTop(){var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;$("check").scrollIntoView({behavior:r?"auto":"smooth",block:"start"});}
   function render(){
     var list=part===1?scene:asrs, opts=part===1?sceneOpts:asrsOpts;
-    $("check-title").textContent=part===1?"Part 1. Five quick ones":"Part 2. The six doctors use";
+    $("check-title").textContent=part===1?"SELF-CHECK · 5 QUESTIONS":"PART 2 · THE 6 DOCTORS USE";
     $("step").textContent="Question "+(i+1)+" of "+list.length;
     $("num").textContent="0"+(i+1);
     var m=$("meter");m.innerHTML="";
@@ -438,7 +473,7 @@ Family history of ADHD or mental health conditions:</div>
     var nx=$("upnext");nx.innerHTML="";var nb=document.createElement("b");
     if(i+1<list.length){nb.textContent="Next";nx.appendChild(nb);nx.appendChild(document.createTextNode(list[i+1]));}
     else{nb.textContent=part===1?"Next: your score":"Next: your result";nx.appendChild(nb);}
-    $("qnote").textContent=part===1?"No wrong answers. Nothing medical.":"Think about how you have felt and conducted yourself over the past 6 months.";
+    $("qnote").textContent=part===1?"Our own five. No wrong answers. Nothing medical.":"Think about how you have felt and conducted yourself over the past 6 months.";
     var box=$("opts");box.innerHTML="";
     opts.forEach(function(label,idx){
       var b=document.createElement("button");b.type="button";b.className="key";
@@ -447,11 +482,11 @@ Family history of ADHD or mental health conditions:</div>
     });
   }
   function pick(idx){
-    if(part===1){ if(idx===0)me++; i++;
+    if(part===1){ if(idx>=3)me++; i++;
       if(i<scene.length){render();} else {
         $("quiz").hidden=true;$("bridge").hidden=false;
         var tiers=[
-          ["Not really you","Not much of this is you.","Stay anyway. Someone you work with would say yes to all five."],
+          ["Not really you","Not much of this is you.","Stay anyway. Someone you work with would say “often” to all five."],
           ["Partly you","Some of this is you.","You know the feeling, even if it doesn’t run your life."],
           ["Partly you","Some of this is you.","You know the feeling, even if it doesn’t run your life."],
           ["Mostly you","A lot of this is you.","Plenty of good people in this scene answer the same."],
@@ -460,7 +495,7 @@ Family history of ADHD or mental health conditions:</div>
         ][me];
         $("score-digits").textContent=me+"-5";$("score-word").textContent=tiers[0];
         var sm=$("score-meter");sm.innerHTML="";for(var k=0;k<5;k++){var s=document.createElement("i");if(k<me)s.className="on";sm.appendChild(s);}
-        $("check-title").textContent="Your score";toTop();
+        $("check-title").textContent="YOUR SCORE";toTop();
         $("bridge-title").textContent=tiers[1];$("bridge-body").textContent=tiers[2];
       }
     } else { answers[i]=idx; i++;
@@ -470,7 +505,7 @@ Family history of ADHD or mental health conditions:</div>
   function finish(){
     var match=score(answers)>=4; answers=[];
     $("quiz").hidden=true;$("asrs-credit").hidden=false;$("result").hidden=false;
-    $("check-title").textContent="Your result";toTop();
+    $("check-title").textContent="YOUR RESULT";toTop();
     if(match){
       $("result-title").textContent="Your answers line up with patterns that are common in adults with ADHD.";
       $("result-body").textContent="Not a diagnosis. Short sleep, anxiety, low mood, alcohol and other substances give the same answers. A doctor can tell which. One clue: were you like this as a kid?";
