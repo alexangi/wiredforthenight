@@ -204,6 +204,15 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
 .booked{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .booked p{margin:0 0 10px}
 .booked .note{margin:8px 0 0;text-align:left}
+#check{scroll-margin-top:16px}
+#quiz{position:relative;margin-top:26px;padding-top:26px;background:#1B1E25;border:1.5px solid var(--red);box-shadow:0 0 0 5px rgba(255,75,62,.10),0 22px 44px -20px rgba(255,75,62,.45)}
+.starthere{position:absolute;top:-14px;left:16px;margin:0;padding:6px 12px;border-radius:999px;background:var(--red);color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+#quiz .q{font-size:22px}
+.late.below{margin:14px 0 0;text-align:center}
+.sticky{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,90px);opacity:0;pointer-events:none;z-index:50;display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--red);color:var(--ink);font:600 16px var(--body);text-decoration:none;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 0 4px rgba(13,14,17,.85);transition:transform .25s ease,opacity .25s ease}
+.sticky.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.sticky i{width:9px;height:9px;border-radius:50%;background:var(--ink);flex:none}
+body{padding-bottom:76px}
 </style>
 </head>
 <body>
@@ -219,10 +228,10 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
 <p class="eyebrow tagline">ADHD awareness for the people<br>who run and live for the night.</p>
 <h1>Only function <em>after midnight?</em></h1>
 <p class="sub">Some brains need intensity to work.<br>This check takes 3 minutes to help you understand yourself better. See how it runs.</p>
-<p class="late">Had a few? It’ll still be here tomorrow. <button class="linkbtn" id="later" type="button" data-ev="remind-check">Remind me at 2 PM</button><span id="later-status" role="status"></span></p>
 
 <section id="check">
 <div class="card" id="quiz">
+  <p class="starthere">Start here · 3 minutes</p>
   <div class="checkhead"><p class="eyebrow" id="check-title">Self-check · 5 questions</p><span id="step"></span></div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <div id="qwrap">
@@ -255,6 +264,7 @@ section:not(#check)>.eyebrow::before{content:"";width:18px;height:3px;border-rad
   <p class="note" style="margin-top:6px">Scored on your phone. Now deleted. Never sent.</p>
 </div>
 <ul class="trust"><li>Anonymous</li><li>Answers stay on your phone</li><li>Not a diagnosis</li></ul>
+<p class="late below">Had a few? It’ll still be here tomorrow. <button class="linkbtn" id="later" type="button" data-ev="remind-check">Remind me at 2 PM</button><span id="later-status" role="status"></span></p>
 <p class="credit" id="asrs-credit" hidden>The six questions are the Adult ADHD Self-Report Scale (ASRS v1.1) Screener, shown word for word. Kessler RC et al., Psychological Medicine 2005; 35(2): 245–256. Copyright © New York University and President and Fellows of Harvard College. All rights reserved. <a href="https://www.hcp.med.harvard.edu/ncs/asrs.php">Official source</a>.</p>
 </section>
 
@@ -527,6 +537,12 @@ Family history of ADHD or mental health conditions:</div>
   $("booked").addEventListener("click",function(){this.disabled=true;$("booked-status").textContent="Counted. That was the hard part.";});
   render();
 })();
+</script>
+<a class="sticky" id="sticky" href="#check" data-ev="sticky-check"><i aria-hidden="true"></i>Take the 3-minute check</a>
+<script>
+(function(){var s=document.getElementById('sticky'),c=document.getElementById('check'),res=document.getElementById('result');
+if(!s||!c||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){var out=!e[0].isIntersecting;var done=res&&!res.hidden;s.classList.toggle('show',out&&!done);s.tabIndex=(out&&!done)?0:-1}).observe(c);})();
 </script>
 </body>
 </html>
