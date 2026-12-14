@@ -102,6 +102,11 @@ section{padding:44px 0 0}
 .why b{flex:none;width:84px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* conversation */
+.choices{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:2px}
+.choice{max-width:88%;min-height:44px;display:flex;align-items:center;padding:9px 15px;border:1.5px solid #FF6A5E;border-radius:18px 18px 4px 18px;color:#fff;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;transition:background .15s,opacity .2s,transform .1s}
+.choice:active{transform:scale(.97)}
+.choice.picked{background:#D63426;border-color:#D63426}
+.choices.done .choice:not(.picked){opacity:.4}
 .s-why{padding:10px 0 26px}
 .msgs{display:flex;flex-direction:column;gap:8px}
 .ask{align-self:flex-end;max-width:85%;background:#D63426;color:#fff;border-radius:18px 18px 4px 18px;padding:9px 14px;font-size:16px;line-height:1.35;text-wrap:pretty}
@@ -284,6 +289,13 @@ body{padding-bottom:76px}
 <p class="ask">why does the night suit me so much?</p>
 <p class="ans hot">Your brain isn’t broken. It keeps different hours.</p>
 <p class="ans">Novelty, urgency, late hours, and a room that answers right now.</p>
+<p class="ans hot" style="margin-top:6px">What do you need right now?</p>
+<div class="choices" role="group" aria-label="Pick one">
+<a class="choice" href="#check" data-ev="menu-check">Check how my brain runs · 3 min</a>
+<a class="choice" href="#ask" data-ev="menu-ask">Answer more of my questions</a>
+<a class="choice" href="#next" data-ev="menu-book">Help me book a doctor</a>
+<a class="choice" href="#help" data-ev="menu-help">I need to talk to someone now</a>
+</div>
 </div>
 </section>
 
@@ -495,6 +507,13 @@ Family history of ADHD or mental health conditions:</div>
     $("booked-box").hidden=false;
   }
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ev]");if(t)count(t.getAttribute("data-ev"));});
+  // first chat: pick what you want to know
+  [].forEach.call(document.querySelectorAll(".choice"),function(c){
+    c.addEventListener("click",function(){
+      var box=c.parentNode;[].forEach.call(box.children,function(o){o.classList.remove("picked");});
+      c.classList.add("picked");box.classList.add("done");
+    });
+  });
   // questions as a chat: tap a question, its answer opens underneath
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var qs=[].slice.call(document.querySelectorAll(".qask"));
@@ -637,7 +656,10 @@ Family history of ADHD or mental health conditions:</div>
 <script>
 (function(){var s=document.getElementById('sticky'),c=document.getElementById('check'),res=document.getElementById('result');
 if(!s||!c||!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(e){var out=!e[0].isIntersecting;var done=res&&!res.hidden;s.classList.toggle('show',out&&!done);s.tabIndex=(out&&!done)?0:-1}).observe(c);})();
+var ch=document.querySelector('.choices'),vis={check:true,menu:false};
+function upd(){var done=res&&!res.hidden;var on=!vis.check&&!vis.menu&&!done;s.classList.toggle('show',on);s.tabIndex=on?0:-1;}
+new IntersectionObserver(function(e){vis.check=e[0].isIntersecting;upd();}).observe(c);
+if(ch)new IntersectionObserver(function(e){vis.menu=e[0].isIntersecting;upd();},{rootMargin:'0px 0px 120px 0px'}).observe(ch);})();
 </script>
 </body>
 </html>
