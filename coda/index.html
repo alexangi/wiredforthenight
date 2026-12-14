@@ -298,6 +298,14 @@ body{padding-bottom:76px}
 .redmenu .choice:active{background:rgba(0,0,0,.12)}
 .picked-reply{animation:rise .25s ease both}
 .change{align-self:flex-end;font-size:13px;color:#FF8A80;margin:-1px 2px 4px}
+/* human pass: no shouty labels, no badges, chat timestamps */
+.eyebrow{text-transform:none;letter-spacing:0;font-size:13px}
+section:not(#check)>.eyebrow.ts{display:block;width:max-content;margin:0 auto 14px;padding:3px 10px;border-radius:8px;background:#1A1C21;color:var(--muted);font-size:12px;font-weight:400}
+section:not(#check)>.eyebrow.ts::before{display:none}
+#quiz{box-shadow:none;border:1px solid #3A3D45;padding-top:18px;margin-top:14px}
+.chip,.why b,.doors td:first-child,.doors th:first-child{text-transform:none;letter-spacing:0}
+.doors td:first-child,.doors th:first-child{font-size:13px}
+.trustline{margin:10px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -316,6 +324,7 @@ body{padding-bottom:76px}
 
 <h1><span class="l1">Answers to the questions</span> <em>you never ask.</em></h1>
 <div class="chat" role="img" aria-label="Late-night questions: why can I focus at night but not during 9 to 5? Why do I start 10 things and finish none? Answer: You're not weird. You might just be wired for the night.">
+  <p class="ts" aria-hidden="true">Today 00:47</p>
   <p class="qb" aria-hidden="true">why can I focus at night but not during 9 to 5?</p>
   <p class="qb" aria-hidden="true">why do I start 10 things and finish none?</p>
   <p class="ab" aria-hidden="true">You're not weird.<br>You might just be<br>wired for the night.</p>
@@ -325,7 +334,7 @@ body{padding-bottom:76px}
 <div class="msgs">
 <p class="ask">why does the night suit me so much?</p>
 <p class="ans hot">Your brain isn’t broken. It keeps different hours.</p>
-<p class="ans">Novelty, urgency, late hours, and a room that answers right now.<span class="gap"></span><b>What do you need right now?</b></p>
+<p class="ans">When there’s a rush on and a room reacting to you, it finally switches on.<span class="gap"></span><b>What do you need right now?</b></p>
 <div class="redmenu" id="menu">
 <ol class="choices" aria-label="Pick one">
 <li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>5 questions to help me understand my brain</a></li>
@@ -341,8 +350,7 @@ body{padding-bottom:76px}
 
 <section id="check" class="branch" data-b="check">
 <div class="card" id="quiz">
-  <p class="starthere">Start here · 3 minutes</p>
-  <div class="checkhead"><p class="eyebrow" id="check-title">Self-check · 5 questions</p><span id="step"></span></div>
+  <div class="checkhead"><p class="eyebrow" id="check-title">5 quick questions, about 3 minutes</p><span id="step"></span></div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <div id="qwrap">
     <p class="q" id="question" aria-live="polite"></p>
@@ -352,7 +360,7 @@ body{padding-bottom:76px}
 </div>
 
 <div class="card rise" id="bridge" hidden>
-  <p class="eyebrow">Scene match</p>
+  <p class="eyebrow">Your score</p>
   <div class="score"><b id="score-digits">5</b><span>of 5 · <span id="score-word"></span></span></div>
   <div class="dots" id="score-meter" aria-hidden="true"></div>
   <p class="verdict" id="bridge-title"></p>
@@ -363,7 +371,7 @@ body{padding-bottom:76px}
 </div>
 
 <div class="card rise" id="result" hidden>
-  <span class="chip">Your result · Not a diagnosis</span>
+  <span class="chip">Your result (not a diagnosis)</span>
   <p class="verdict" id="result-title"></p>
   <p class="body" id="result-body" style="white-space:pre-line"></p>
   <p class="clue" id="result-clue" hidden>One clue: were you like this as a kid?</p>
@@ -373,7 +381,7 @@ body{padding-bottom:76px}
     <button class="btn ghost" id="restart" type="button">Start again</button>
   </div>
   <p class="note">Rough night? <a href="#help" data-ev="help-from-result">Text or call someone now</a>.</p>
-  <p class="note" style="margin-top:6px">Scored on your phone. Now deleted. Never sent.</p>
+  <p class="note" style="margin-top:6px">Your answers never left your phone.</p>
 </div>
 <div class="msgs" id="after-result" hidden style="margin-top:16px">
 <p class="ans"><b>What next?</b></p>
@@ -387,7 +395,7 @@ body{padding-bottom:76px}
 <p class="ask picked-reply" hidden></p>
 <a class="change" href="#after-result" hidden>Change</a>
 </div>
-<ul class="trust"><li>Anonymous</li><li>Answers stay on your phone</li><li>Not a diagnosis</li></ul>
+<p class="trustline">No sign-up, no name. Your answers stay on your phone. Not a diagnosis.</p>
 <p class="late below">Had a few? It’ll still be here tomorrow. <button class="linkbtn" id="later" type="button" data-ev="remind-check">Remind me at 2 PM</button><span id="later-status" role="status"></span></p>
 <p class="credit" id="asrs-credit" hidden>The six questions are the Adult ADHD Self-Report Scale (ASRS v1.1) Screener, shown word for word. Kessler RC et al., Psychological Medicine 2005; 35(2): 245–256. Copyright © New York University and President and Fellows of Harvard College. All rights reserved. <a href="https://www.hcp.med.harvard.edu/ncs/asrs.php">Official source</a>.</p>
 </section>
@@ -395,35 +403,35 @@ body{padding-bottom:76px}
 
 
 <section class="band s-onion branch" data-b="ask">
-<p class="eyebrow">Peeling the onion</p>
+<p class="eyebrow ts">00:51</p>
 <div class="msgs">
 <p class="ask">is it just ADHD, or something else?</p>
-<p class="ans hot">It rarely travels alone.</p>
+<p class="ans hot">Often it’s not just one thing.</p>
 <div class="attach">
 <div class="layer">
-  <p class="eyebrow">The conditions on top</p>
+  <p class="eyebrow">On top</p>
   <p>Anxiety. Depression. Drinking to switch off.</p>
   <div class="layer">
     <p class="eyebrow">Underneath</p>
     <p>Years of masking.</p>
     <div class="layer">
-      <p class="eyebrow">The core</p>
+      <p class="eyebrow">Right at the core</p>
       <p>The wiring. Potentially the ADHD nobody spotted.</p>
     </div>
   </div>
 </div>
 </div>
-<p class="ans">Common, not a rule. Stress, bad sleep or a hard past can look like ADHD too.</p>
+<p class="ans">That’s a common pattern, not a rule. Stress, bad sleep or a rough past can look a lot like ADHD too.</p>
 </div>
 </section>
 
 <section id="next" class="band s-next branch" data-b="book">
-<p class="eyebrow">The first appointment</p>
+<p class="eyebrow ts">00:56</p>
 <div class="msgs">
 <p class="ask">ok. how do I actually see someone?</p>
-<p class="ans hot">The hard part is booking it. Let’s do it together.</p>
-<p class="ans">One conversation. No pressure. No pills unless you want them. You can stop after one visit.</p>
-<p class="ans">Two doors. Here’s how they compare:</p>
+<p class="ans hot">Honestly, the hardest bit is booking it. So let’s book it now.</p>
+<p class="ans">The first visit is mostly talking. Nobody forces pills on you, and you can stop after one visit if it’s not for you.</p>
+<p class="ans">There’s a public way and a private way. Roughly:</p>
 </div>
 <div class="card doors attach-card">
 <table>
@@ -435,7 +443,7 @@ body{padding-bottom:76px}
 </div>
 <p class="note">2026 estimates. Subsidies are for citizens and PRs. On a work pass? Check what your medical cover pays first.</p>
 
-<div class="msgs" style="margin-top:18px"><p class="ask">I’ll do it later…</p><p class="ans">Do it now, it takes 5 minutes. Pick a door:</p></div>
+<div class="msgs" style="margin-top:18px"><p class="ask">I’ll do it later...</p><p class="ans">Do it now, it takes about 5 minutes. Which way?</p></div>
 <div class="card book" id="book">
   <h3>Book it in 5 minutes</h3>
   <div class="seg" role="tablist" aria-label="Which route">
@@ -458,7 +466,7 @@ body{padding-bottom:76px}
     <li><b>Take the first slot that answers.</b> Put it in your calendar straight away.</li>
   </ol>
   <div class="buddy">
-    <p><b>Keep putting it off? Don’t book alone.</b></p>
+    <p><b>Keep putting it off? Get someone to sit with you.</b></p>
     <p style="color:#E4DFD3;margin-top:4px">Send this to a colleague, a friend or a family member.</p>
     <p class="say" id="say-buddy">Can you sit with me for 10 minutes while I book a doctor’s appointment? I keep putting it off.</p>
     <div class="mini"><button class="btn ghost copy" type="button" data-copy="say-buddy" data-ev="copy-buddy">Copy</button><a class="btn ghost" id="wa-buddy" data-ev="wa-buddy" href="https://wa.me/?text=Can%20you%20sit%20with%20me%20for%2010%20minutes%20while%20I%20book%20a%20doctor%E2%80%99s%20appointment%3F%20I%20keep%20putting%20it%20off." rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Send on WhatsApp</a></div>
@@ -466,7 +474,7 @@ body{padding-bottom:76px}
     <p class="note" id="book-status" role="status">Adds a reminder to your own calendar. Nothing is sent to us.</p>
   </div>
   <div class="booked" id="booked-box" hidden>
-    <p><b>Booked it?</b> Tap once. No name, no trace. It tells us this works.</p>
+    <p><b>Booked it?</b> Tap here so we know this helps. Nothing about you is sent.</p>
     <button class="btn ghost" id="booked" type="button" data-ev="booked">I booked it</button>
     <p class="note" id="booked-status" role="status"></p>
   </div>
@@ -475,10 +483,10 @@ body{padding-bottom:76px}
 
 
 <section class="s-fears branch" id="ask" data-b="ask">
-<p class="eyebrow">Questions you never ask</p>
+<p class="eyebrow ts">01:02</p>
 <div class="qlist">
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-adhd" data-ev="ask-adhd">What is ADHD, actually?</button>
-<div class="qans" id="a-adhd"><p class="ans first">Attention deficit hyperactivity disorder. The name misleads: it’s less a lack of attention than trouble regulating it.</p><p class="ans">One leading explanation involves dopamine, the brain’s signal for interest and reward. It may be why the brain keeps hunting for stimulation and struggles to rest.</p><p class="ans">About 3 in 100 adults have it, up to 7 by wider counts. Many have never been diagnosed. Nobody has counted in Singapore.</p></div></div>
+<div class="qans" id="a-adhd"><p class="ans first">Attention deficit hyperactivity disorder. Bad name, honestly. You can pay attention, you just can’t always pick what to.</p><p class="ans">One leading explanation involves dopamine, the brain’s signal for interest and reward. It may be why the brain keeps hunting for stimulation and struggles to rest.</p><p class="ans">About 3 in 100 adults have it, up to 7 by wider counts. Many have never been diagnosed. Nobody has counted in Singapore.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-who" data-ev="ask-who">Who do I even see?</button>
 <div class="qans" id="a-who"><p class="ans first">A psychiatrist. They can diagnose and prescribe.</p><p class="ans">A GP is the door to the subsidised route.</p><p class="ans">A psychologist can assess and help, but can’t prescribe.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-afford" data-ev="ask-afford">I can’t afford it.</button>
@@ -513,11 +521,11 @@ Family history of ADHD or mental health conditions:</div>
 </section>
 
 <section id="help" class="band s-help branch" data-b="help">
-<p class="eyebrow">Need to talk now?</p>
+<p class="eyebrow ts">01:09</p>
 <div class="msgs" style="margin-bottom:16px">
 <p class="ask">I’m not ok right now.</p>
-<p class="ans hot">Text someone. Day or night.</p>
-<p class="ans">Real people answer, 24 hours. You don’t need the right words.</p>
+<p class="ans hot">Text someone, any time of night.</p>
+<p class="ans">Real people reply, 24/7. Just send hi, they’ll take it from there.</p>
 </div>
 <div class="texts">
   <a class="btn" href="https://wa.me/6566691771" data-ev="help-mindline-text" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Text mindline on WhatsApp</a>
@@ -642,7 +650,7 @@ Family history of ADHD or mental health conditions:</div>
   function toTop(){var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;$("check").scrollIntoView({behavior:r?"auto":"smooth",block:"start"});}
   function render(){
     var list=part===1?scene:asrs, opts=part===1?sceneOpts:asrsOpts, prev=part===1?sceneAns[i]:answers[i];
-    $("check-title").textContent=part===1?"Self-check · 5 questions":"Part 2 · The 6 doctors use";
+    $("check-title").textContent=part===1?"5 quick questions, about 3 minutes":"The 6 questions doctors use";
     $("step").textContent=(i+1)+" of "+list.length;
     $("bar").style.width=(100*(i+(prev!==undefined?1:0))/list.length)+"%";
     $("question").textContent=list[i];
