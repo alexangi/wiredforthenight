@@ -35,8 +35,13 @@ p{margin:0}
 .ampm{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--muted);padding-bottom:1px}
 
 /* hero */
-h1{font:400 clamp(44px,13.2vw,62px)/0.98 var(--disp);text-transform:uppercase;margin:0 0 14px;letter-spacing:.005em}
+h1{font:400 clamp(38px,11vw,54px)/0.98 var(--disp);text-transform:uppercase;margin:0 0 14px;letter-spacing:.005em}
 h1 em{font-style:normal;color:var(--red);display:block}
+.chat{display:flex;flex-direction:column;gap:8px;margin:4px 0 22px}
+.chat p{margin:0}
+.chat .ts{text-align:center;font-size:12px;color:var(--muted)}
+.chat .qb{align-self:flex-start;max-width:82%;background:var(--raised);border-radius:18px 18px 18px 4px;padding:9px 14px;font-size:16px;line-height:1.3;text-wrap:balance}
+.chat .ab{align-self:flex-end;max-width:86%;background:var(--red);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 16px;font-size:19px;font-weight:600;line-height:1.22;margin-top:4px}
 .sub{color:#D9D6CE;margin:0 0 20px}
 
 .eyebrow.tagline{font-family:"Type","Courier New",monospace;color:#EDE8DC;letter-spacing:.02em;text-transform:none;font-size:16px;line-height:1.35;font-weight:400;margin-bottom:12px}
@@ -241,7 +246,12 @@ body{padding-bottom:76px}
   </div>
 </header>
 
-<h1>Only function <em>after midnight?</em></h1>
+<div class="chat" role="img" aria-label="Late-night questions: why can I focus at 3am but not at 3pm? Why do I start 10 things and finish none? Answer: You're not weird. You might be wired for the night.">
+  <p class="qb" aria-hidden="true">why can I focus at 3am but not at 3pm</p>
+  <p class="qb" aria-hidden="true">why do I start 10 things and finish none</p>
+  <p class="ab" aria-hidden="true">You're not weird.<br>You might be wired<br>for the night.</p>
+</div>
+<h1>Answers to the questions <em>you never ask.</em></h1>
 <p class="sub">Some brains need intensity to work.<br>Take this quick check to understand yourself better.</p>
 
 <section id="check">
