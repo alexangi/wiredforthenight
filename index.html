@@ -104,22 +104,25 @@ section{padding:44px 0 0}
 /* conversation */
 .msgs{display:flex;flex-direction:column;gap:8px}
 .ask{align-self:flex-start;max-width:85%;background:var(--raised);border-radius:18px 18px 18px 4px;padding:9px 14px;font-size:16px;line-height:1.35;text-wrap:pretty}
-.ans,.tpl>p{align-self:flex-end;max-width:88%;background:#2B1714;border:1px solid #4D2A26;border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:16px;line-height:1.45;color:#F3EDE6;margin:0;text-wrap:pretty}
+.ans{align-self:flex-end;max-width:88%;background:#2B1714;border:1px solid #4D2A26;border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:16px;line-height:1.45;color:#F3EDE6;margin:0;text-wrap:pretty}
 .ans.hot,.ans.first{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;font-size:19px;line-height:1.22}
 .attach{align-self:stretch;margin:2px 0}
 .attach-card{margin-top:10px}
-.tpl{display:none;flex-direction:column;gap:8px}
-.fthread{margin-top:8px}
-.fthread>*{animation:rise .3s ease both}
+.qlist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.qa{display:flex;flex-direction:column;gap:8px}
+.qask{align-self:flex-start;max-width:88%;display:flex;align-items:center;gap:10px;min-height:44px;background:var(--raised);border:1px solid transparent;border-radius:18px 18px 18px 4px;padding:9px 14px;color:var(--text);font:600 16px/1.35 var(--body);text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.qask::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-3px 2px 0 0;transition:transform .2s}
+.qask[aria-expanded="true"]{border-color:#3A3E48;background:#262931}
+.qask[aria-expanded="true"]::after{transform:rotate(-135deg);margin-top:3px}
+.qans{display:none;flex-direction:column;gap:8px}
+.qans.open{display:flex}
+.qans.open>*{animation:rise .3s ease both}
+.qans.open>*:nth-child(2){animation-delay:.25s}.qans.open>*:nth-child(3){animation-delay:.5s}.qans.open>*:nth-child(4){animation-delay:.75s}
 .typing{align-self:flex-end;display:flex;gap:5px;background:#2B1714;border:1px solid #4D2A26;border-radius:18px 18px 4px 18px;padding:14px 16px}
 .typing i{width:7px;height:7px;border-radius:50%;background:#E4B9B3;animation:dot 1s infinite ease-in-out}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chips::before{content:"Tap a question";flex-basis:100%;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.qchip{min-height:44px;padding:9px 15px;border-radius:22px;border:1px solid #3A3E48;background:var(--raised);color:var(--text);font:600 15px var(--body);text-align:left;cursor:pointer;transition:opacity .2s,transform .1s}
-.qchip:active{transform:scale(.97)}
-.qchip.used{opacity:.45}
+@media (prefers-reduced-motion:reduce){.qans.open>*{animation:none}}
 .s-fears .sheet{margin-bottom:10px}
 .s-fears .more{margin-top:28px}
 .s-fears #copied{font-size:14px;color:var(--muted);margin:6px 0 0}
@@ -411,23 +414,21 @@ body{padding-bottom:76px}
 <div class="msgs">
 <p class="ans hot">Ask anything. Nobody sees what you tap.</p>
 </div>
-<div class="fthread msgs" id="fthread" role="log" aria-live="polite"></div>
-<div class="chips" id="chips">
-<button class="qchip" type="button" data-a="a-adhd" data-ev="ask-adhd">What is ADHD, actually?</button>
-<button class="qchip" type="button" data-a="a-who" data-ev="ask-who">Who do I even see?</button>
-<button class="qchip" type="button" data-a="a-afford" data-ev="ask-afford">I can’t afford it.</button>
-<button class="qchip" type="button" data-a="a-pills" data-ev="ask-pills">Will they just put me on pills?</button>
-<button class="qchip" type="button" data-a="a-meds" data-ev="ask-meds">What does the medication even do?</button>
-<button class="qchip" type="button" data-a="a-life" data-ev="ask-life">Every day? For life?</button>
-<button class="qchip" type="button" data-a="a-doctor" data-ev="ask-doctor">What do I tell the doctor?</button>
-</div>
-<div class="tpl" id="a-adhd"><p>Attention deficit hyperactivity disorder. The name misleads: it’s less a lack of attention than trouble regulating it.</p><p>One leading explanation involves dopamine, the brain’s signal for interest and reward. It may be why the brain keeps hunting for stimulation and struggles to rest.</p><p>About 3 in 100 adults have it, up to 7 by wider counts. Many have never been diagnosed. Nobody has counted in Singapore.</p></div>
-<div class="tpl" id="a-who"><p>A psychiatrist. They can diagnose and prescribe.</p><p>A GP is the door to the subsidised route.</p><p>A psychologist can assess and help, but can’t prescribe.</p></div>
-<div class="tpl" id="a-afford"><p>The public door costs a fraction of the private one.</p><p>Private: from a few hundred dollars for a consultation, up to S$3,500 with full testing. Ask what’s included before you book.</p><p>Medication prices vary. Public pharmacies are cheaper. Ask the monthly price first.</p><p>Money tight? Ask the hospital for a medical social worker, they are here to help.</p></div>
-<div class="tpl" id="a-pills"><p>No. The first visits are talking and history.</p><p>Medication is one option among several, and it’s your call.</p></div>
-<div class="tpl" id="a-meds"><p>Different medication for different jobs.</p><p>ADHD medication: most of it raises dopamine and noradrenaline, two brain messengers behind focus and hitting the brakes.</p><p>Antidepressants: they work on mood and anxiety, which often come along with ADHD.</p><p>Some people need one, some both, some different ones, some neither. None of it makes you someone else.</p></div>
-<div class="tpl" id="a-life"><p>Not automatically.</p><p>Your doctor sets how you take it, and guidelines call for a review at least once a year, including whether you still need it.</p><p>Starting is finding help now. It isn’t signing up for life.</p></div>
-<div class="tpl" id="a-doctor"><p>Bring this. Fill it in on your phone the night before.</p>
+<div class="qlist">
+<div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-adhd" data-ev="ask-adhd">What is ADHD, actually?</button>
+<div class="qans" id="a-adhd"><p class="ans first">Attention deficit hyperactivity disorder. The name misleads: it’s less a lack of attention than trouble regulating it.</p><p class="ans">One leading explanation involves dopamine, the brain’s signal for interest and reward. It may be why the brain keeps hunting for stimulation and struggles to rest.</p><p class="ans">About 3 in 100 adults have it, up to 7 by wider counts. Many have never been diagnosed. Nobody has counted in Singapore.</p></div></div>
+<div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-who" data-ev="ask-who">Who do I even see?</button>
+<div class="qans" id="a-who"><p class="ans first">A psychiatrist. They can diagnose and prescribe.</p><p class="ans">A GP is the door to the subsidised route.</p><p class="ans">A psychologist can assess and help, but can’t prescribe.</p></div></div>
+<div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-afford" data-ev="ask-afford">I can’t afford it.</button>
+<div class="qans" id="a-afford"><p class="ans first">The public door costs a fraction of the private one.</p><p class="ans">Private: from a few hundred dollars for a consultation, up to S$3,500 with full testing. Ask what’s included before you book.</p><p class="ans">Medication prices vary. Public pharmacies are cheaper. Ask the monthly price first.</p><p class="ans">Money tight? Ask the hospital for a medical social worker, they are here to help.</p></div></div>
+<div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-pills" data-ev="ask-pills">Will they just put me on pills?</button>
+<div class="qans" id="a-pills"><p class="ans first">No. The first visits are talking and history.</p><p class="ans">Medication is one option among several, and it’s your call.</p></div></div>
+<div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-meds" data-ev="ask-meds">What does the medication even do?</button>
+<div class="qans" id="a-meds"><p class="ans first">Different medication for different jobs.</p><p class="ans">ADHD medication: most of it raises dopamine and noradrenaline, two brain messengers behind focus and hitting the brakes.</p><p class="ans">Antidepressants: they work on mood and anxiety, which often come along with ADHD.</p><p class="ans">Some people need one, some both, some different ones, some neither. None of it makes you someone else.</p></div></div>
+<div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-life" data-ev="ask-life">Every day? For life?</button>
+<div class="qans" id="a-life"><p class="ans first">Not automatically.</p><p class="ans">Your doctor sets how you take it, and guidelines call for a review at least once a year, including whether you still need it.</p><p class="ans">Starting is finding help now. It isn’t signing up for life.</p></div></div>
+<div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-doctor" data-ev="ask-doctor">What do I tell the doctor?</button>
+<div class="qans" id="a-doctor"><p class="ans first">Bring this. Fill it in on your phone the night before.</p>
 <div class="attach"><div class="sheet" id="sheet">Why I’m here: I’d like to be assessed for adult ADHD.
 What I struggle with now (work, money, sleep, relationships):
 Examples from the last 6 months:
@@ -437,8 +438,9 @@ Mood, anxiety, or anything else going on:
 Alcohol, medication and anything else you use (it changes what the doctor can safely do for you):
 Family history of ADHD or mental health conditions:</div>
 <button class="btn ghost" id="copy" type="button" data-ev="copy-sheet">Copy the sheet</button>
-<p id="copied" role="status"></p></div></div>
-<noscript><style>.tpl{display:flex!important}.chips{display:none}</style></noscript>
+<p id="copied" role="status"></p></div></div></div>
+</div>
+<noscript><style>.qans{display:flex!important}</style></noscript>
 <div class="more">
 <p><b>You’re not the only one.</b></p>
 <a href="https://www.unlockingadhd.org.sg/category/for-adults/" rel="noopener" data-ev="link-unlocking"><b>Unlocking ADHD</b><span>Singapore ADHD charity. Guides, peer groups.</span></a>
@@ -495,28 +497,23 @@ Family history of ADHD or mental health conditions:</div>
     $("booked-box").hidden=false;
   }
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ev]");if(t)count(t.getAttribute("data-ev"));});
-  // questions as a chat
-  var th=$("fthread"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,busy=false;
-  [].forEach.call(document.querySelectorAll(".qchip"),function(c){
-    c.addEventListener("click",function(){
-      var tpl=$(c.getAttribute("data-a"));
-      if(c.classList.contains("used")){var f=tpl.getAttribute("data-first");if(f&&$(f))$(f).scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});return;}
-      if(busy)return;busy=true;
-      c.classList.add("used");c.setAttribute("aria-pressed","true");
-      var q=document.createElement("p");q.className="ask";q.textContent=c.textContent;th.appendChild(q);
-      var parts=[].slice.call(tpl.children);
-      var ty=document.createElement("div");ty.className="typing";ty.setAttribute("aria-hidden","true");ty.innerHTML="<i></i><i></i><i></i>";
-      th.appendChild(ty);
-      q.scrollIntoView({behavior:rm?"auto":"smooth",block:"nearest"});
-      var i=0;
-      function next(){
-        if(i>=parts.length){ty.remove();busy=false;return;}
-        var el=parts[i];if(i===0&&el.tagName==="P"){el.classList.add("first");el.id="f-"+c.getAttribute("data-a");tpl.setAttribute("data-first",el.id);}
-        if(el.tagName==="P")el.classList.add("ans");
-        th.insertBefore(el,ty);i++;
-        setTimeout(next,rm?0:Math.min(900,250+el.textContent.length*6));
+  // questions as a chat: tap a question, its answer opens underneath
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var qs=[].slice.call(document.querySelectorAll(".qask"));
+  qs.forEach(function(b){
+    b.addEventListener("click",function(){
+      var a=$(b.getAttribute("aria-controls")),open=b.getAttribute("aria-expanded")==="true";
+      qs.forEach(function(o){if(o!==b){o.setAttribute("aria-expanded","false");$(o.getAttribute("aria-controls")).classList.remove("open");}});
+      if(open){b.setAttribute("aria-expanded","false");a.classList.remove("open");return;}
+      b.setAttribute("aria-expanded","true");
+      if(rm||a.getAttribute("data-seen")){a.classList.add("open");}
+      else{
+        a.setAttribute("data-seen","1");
+        var ty=document.createElement("div");ty.className="typing";ty.setAttribute("aria-hidden","true");ty.innerHTML="<i></i><i></i><i></i>";
+        b.parentNode.insertBefore(ty,a);
+        setTimeout(function(){ty.remove();if(b.getAttribute("aria-expanded")==="true")a.classList.add("open");},600);
       }
-      setTimeout(next,rm?0:650);
+      setTimeout(function(){var r=b.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.5)b.scrollIntoView({behavior:rm?"auto":"smooth",block:"start"});},rm?0:30);
     });
   });
   function tick(){
