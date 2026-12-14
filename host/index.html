@@ -35,7 +35,8 @@ p{margin:0}
 .ampm{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--muted);padding-bottom:1px}
 
 /* hero */
-h1{font:400 clamp(38px,11vw,54px)/0.98 var(--disp);text-transform:uppercase;margin:0 0 14px;letter-spacing:.005em}
+[hidden]{display:none!important}
+h1{font:400 clamp(38px,11vw,54px)/0.98 var(--disp);text-transform:uppercase;margin:6px 0 18px;letter-spacing:.005em}
 h1 em{font-style:normal;color:var(--red);display:block}
 .chat{display:flex;flex-direction:column;gap:8px;margin:4px 0 22px}
 .chat p{margin:0}
@@ -285,12 +286,12 @@ body{padding-bottom:76px}
 </header>
 <a class="talknow" href="#help" data-ev="talknow">Not ok right now? <b>Talk to someone</b></a>
 
+<h1>Answers to the questions <em>you never ask.</em></h1>
 <div class="chat" role="img" aria-label="Late-night questions: why can I focus at night but not during 9 to 5? Why do I start 10 things and finish none? Answer: You're not weird. You might just be wired for the night.">
   <p class="qb" aria-hidden="true">why can I focus at night but not during 9 to 5?</p>
   <p class="qb" aria-hidden="true">why do I start 10 things and finish none?</p>
   <p class="ab" aria-hidden="true">You're not weird.<br>You might just be<br>wired for the night.</p>
 </div>
-<h1>Answers to the questions <em>you never ask.</em></h1>
 
 <section class="s-why">
 <div class="msgs">
@@ -300,7 +301,7 @@ body{padding-bottom:76px}
 <div class="ans menu" id="menu" style="margin-top:6px">
 <p class="mt">What do you need right now?</p>
 <ol class="choices" aria-label="Pick one">
-<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>Check my brain · 3 min</a></li>
+<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>5 questions to help me understand my brain</a></li>
 <li><a class="choice" data-open="ask" href="#ask" data-ev="menu-ask"><b>2</b>Answer more of my questions</a></li>
 <li><a class="choice" data-open="book" href="#next" data-ev="menu-book"><b>3</b>Help me book a doctor</a></li>
 <li><a class="choice" data-open="help" href="#help" data-ev="menu-help"><b>4</b>I need to talk to someone now</a></li>
