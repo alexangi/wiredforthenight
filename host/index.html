@@ -102,6 +102,10 @@ section{padding:44px 0 0}
 .why b{flex:none;width:84px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* conversation */
+.talknow{display:block;text-align:right;margin:-12px 0 14px;font-size:14px;color:var(--muted);text-decoration:none}
+.talknow b{color:#FF8A80;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.js .branch.shut{display:none}
+@media (min-width:900px){.wrap{max-width:560px}}
 .menu{padding:12px 6px 6px 14px;max-width:92%}
 .menu .mt{font-weight:600;font-size:19px;line-height:1.22;margin:0 8px 6px 0}
 .choices{list-style:none;margin:0;padding:0}
@@ -279,6 +283,7 @@ body{padding-bottom:76px}
     <span class="ampm" id="ampm" aria-hidden="true">AM</span>
   </div>
 </header>
+<a class="talknow" href="#help" data-ev="talknow">Not ok right now? <b>Talk to someone</b></a>
 
 <div class="chat" role="img" aria-label="Late-night questions: why can I focus at night but not during 9 to 5? Why do I start 10 things and finish none? Answer: You're not weird. You might just be wired for the night.">
   <p class="qb" aria-hidden="true">why can I focus at night but not during 9 to 5?</p>
@@ -292,20 +297,20 @@ body{padding-bottom:76px}
 <p class="ask">why does the night suit me so much?</p>
 <p class="ans hot">Your brain isn’t broken. It keeps different hours.</p>
 <p class="ans">Novelty, urgency, late hours, and a room that answers right now.</p>
-<div class="ans menu" style="margin-top:6px">
+<div class="ans menu" id="menu" style="margin-top:6px">
 <p class="mt">What do you need right now?</p>
 <ol class="choices" aria-label="Pick one">
-<li><a class="choice" href="#check" data-ev="menu-check"><b>1</b>Check how my brain runs · 3 min</a></li>
-<li><a class="choice" href="#ask" data-ev="menu-ask"><b>2</b>Answer more of my questions</a></li>
-<li><a class="choice" href="#next" data-ev="menu-book"><b>3</b>Help me book a doctor</a></li>
-<li><a class="choice" href="#help" data-ev="menu-help"><b>4</b>I need to talk to someone now</a></li>
+<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>Check my brain · 3 min</a></li>
+<li><a class="choice" data-open="ask" href="#ask" data-ev="menu-ask"><b>2</b>Answer more of my questions</a></li>
+<li><a class="choice" data-open="book" href="#next" data-ev="menu-book"><b>3</b>Help me book a doctor</a></li>
+<li><a class="choice" data-open="help" href="#help" data-ev="menu-help"><b>4</b>I need to talk to someone now</a></li>
 </ol>
 </div>
 <p class="ask picked-reply" id="picked" hidden></p>
 </div>
 </section>
 
-<section id="check">
+<section id="check" class="branch" data-b="check">
 <div class="card" id="quiz">
   <p class="starthere">Start here · 3 minutes</p>
   <div class="checkhead"><p class="eyebrow" id="check-title">Self-check · 5 questions</p><span id="step"></span></div>
@@ -341,6 +346,16 @@ body{padding-bottom:76px}
   <p class="note">Rough night? <a href="#help" data-ev="help-from-result">Text or call someone now</a>.</p>
   <p class="note" style="margin-top:6px">Scored on your phone. Now deleted. Never sent.</p>
 </div>
+<div class="msgs" id="after-result" hidden style="margin-top:16px">
+<div class="ans menu">
+<p class="mt">What next?</p>
+<ol class="choices" aria-label="Pick one">
+<li><a class="choice" data-open="book" href="#next" data-ev="after-book"><b>1</b>Help me book a doctor</a></li>
+<li><a class="choice" data-open="ask" href="#ask" data-ev="after-ask"><b>2</b>Answer more of my questions</a></li>
+<li><a class="choice" data-open="help" href="#help" data-ev="after-help"><b>3</b>I need to talk to someone now</a></li>
+</ol>
+</div>
+</div>
 <ul class="trust"><li>Anonymous</li><li>Answers stay on your phone</li><li>Not a diagnosis</li></ul>
 <p class="late below">Had a few? It’ll still be here tomorrow. <button class="linkbtn" id="later" type="button" data-ev="remind-check">Remind me at 2 PM</button><span id="later-status" role="status"></span></p>
 <p class="credit" id="asrs-credit" hidden>The six questions are the Adult ADHD Self-Report Scale (ASRS v1.1) Screener, shown word for word. Kessler RC et al., Psychological Medicine 2005; 35(2): 245–256. Copyright © New York University and President and Fellows of Harvard College. All rights reserved. <a href="https://www.hcp.med.harvard.edu/ncs/asrs.php">Official source</a>.</p>
@@ -348,7 +363,7 @@ body{padding-bottom:76px}
 
 
 
-<section class="band s-onion">
+<section class="band s-onion branch" data-b="ask">
 <p class="eyebrow">Peeling the onion</p>
 <div class="msgs">
 <p class="ask">is it just ADHD, or something else?</p>
@@ -371,7 +386,7 @@ body{padding-bottom:76px}
 </div>
 </section>
 
-<section id="next" class="band s-next">
+<section id="next" class="band s-next branch" data-b="book">
 <p class="eyebrow">The first appointment</p>
 <div class="msgs">
 <p class="ask">ok. how do I actually see someone?</p>
@@ -428,7 +443,7 @@ body{padding-bottom:76px}
 </section>
 
 
-<section class="s-fears" id="ask">
+<section class="s-fears branch" id="ask" data-b="ask">
 <p class="eyebrow">Questions you never ask</p>
 <div class="qlist">
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-adhd" data-ev="ask-adhd">What is ADHD, actually?</button>
@@ -466,7 +481,7 @@ Family history of ADHD or mental health conditions:</div>
 <p class="stories"><b>Stories.</b> Episode 1: Alex, DJ. Coming soon on <a href="https://www.instagram.com/wiredforthenight_sg">@wiredforthenight_sg</a></p>
 </section>
 
-<section id="help" class="band s-help">
+<section id="help" class="band s-help branch" data-b="help">
 <p class="eyebrow">Need to talk now?</p>
 <div class="msgs" style="margin-bottom:16px">
 <p class="ask">I’m not ok right now.</p>
@@ -513,16 +528,36 @@ Family history of ADHD or mental health conditions:</div>
     $("booked-box").hidden=false;
   }
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ev]");if(t)count(t.getAttribute("data-ev"));});
-  // first chat: a numbered menu, the pick shows as your reply
+  // the menu is the hub: each choice opens its part of the chat
+  document.documentElement.classList.add("js");
+  var branches=[].slice.call(document.querySelectorAll(".branch"));
+  branches.forEach(function(b){b.classList.add("shut");});
+  function openB(k,scrollTo){
+    branches.forEach(function(b){if(b.getAttribute("data-b")===k)b.classList.remove("shut");});
+    var t=scrollTo&&document.querySelector(scrollTo);
+    if(t)setTimeout(function(){t.scrollIntoView({behavior:rm?"auto":"smooth",block:"start"});},30);
+  }
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   [].forEach.call(document.querySelectorAll(".choice"),function(c){
-    c.addEventListener("click",function(){
+    c.addEventListener("click",function(e){
+      e.preventDefault();
       var box=c.closest(".choices");[].forEach.call(box.querySelectorAll(".choice"),function(o){o.classList.remove("picked");});
       c.classList.add("picked");box.classList.add("done");
-      var r=$("picked");r.textContent=c.textContent.replace(/^(\d)/,"$1. ");r.hidden=false;
+      if(box.closest("#menu")){var r=$("picked");r.textContent=c.textContent.replace(/^(\d)/,"$1. ");r.hidden=false;}
+      var k=c.getAttribute("data-open");var first=document.querySelector('.branch[data-b="'+k+'"]');
+      openB(k,"#"+(first.id||c.getAttribute("href").slice(1)));
     });
   });
+  // any other in-page link to a closed part opens it
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.classList.contains("choice"))return;
+    var id=a.getAttribute("href").slice(1);if(!id)return;var t=document.getElementById(id);if(!t)return;
+    var br=t.closest(".branch");if(br&&br.classList.contains("shut")){e.preventDefault();openB(br.getAttribute("data-b"),"#"+id);}
+    if(id==="menu"){e.preventDefault();var bx=$("menu").querySelector(".choices");bx.classList.remove("done");[].forEach.call(bx.querySelectorAll(".choice"),function(o){o.classList.remove("picked");});$("menu").scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});}
+  });
+  // when a result shows, offer the next step in the chat
+  if(window.MutationObserver)new MutationObserver(function(){$("after-result").hidden=$("result").hidden;}).observe($("result"),{attributes:true,attributeFilter:["hidden"]});
   // questions as a chat: tap a question, its answer opens underneath
-  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var qs=[].slice.call(document.querySelectorAll(".qask"));
   qs.forEach(function(b){
     b.addEventListener("click",function(){
@@ -659,14 +694,11 @@ Family history of ADHD or mental health conditions:</div>
   render();
 })();
 </script>
-<a class="sticky" id="sticky" href="#check" data-ev="sticky-check"><i aria-hidden="true"></i>Take the 3-minute check</a>
+<a class="sticky" id="sticky" href="#menu" data-ev="sticky-menu"><i aria-hidden="true"></i>What do you need?</a>
 <script>
-(function(){var s=document.getElementById('sticky'),c=document.getElementById('check'),res=document.getElementById('result');
-if(!s||!c||!('IntersectionObserver' in window))return;
-var ch=document.querySelector('.choices'),vis={check:true,menu:false};
-function upd(){var done=res&&!res.hidden;var on=!vis.check&&!vis.menu&&!done;s.classList.toggle('show',on);s.tabIndex=on?0:-1;}
-new IntersectionObserver(function(e){vis.check=e[0].isIntersecting;upd();}).observe(c);
-if(ch)new IntersectionObserver(function(e){vis.menu=e[0].isIntersecting;upd();},{rootMargin:'0px 0px 120px 0px'}).observe(ch);})();
+(function(){var s=document.getElementById('sticky'),m=document.getElementById('menu');
+if(!s||!m||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){var on=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;s.classList.toggle('show',on);s.tabIndex=on?0:-1;}).observe(m);})();
 </script>
 </body>
 </html>
