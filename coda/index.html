@@ -38,6 +38,8 @@ p{margin:0}
 [hidden]{display:none!important}
 h1{font:400 clamp(38px,11vw,54px)/0.98 var(--disp);text-transform:uppercase;margin:6px 0 18px;letter-spacing:.005em}
 h1 em{font-style:normal;color:var(--red);display:block}
+.l1{display:block;white-space:nowrap}
+h1:has(.l1){font-size:clamp(26px,8.4vw,46px);line-height:1}
 .chat{display:flex;flex-direction:column;gap:8px;margin:4px 0 22px}
 .chat p{margin:0}
 .chat .ts{text-align:center;font-size:12px;color:var(--muted)}
@@ -286,7 +288,7 @@ body{padding-bottom:76px}
 </header>
 <a class="talknow" href="#help" data-ev="talknow">Not ok right now? <b>Talk to someone</b></a>
 
-<h1>Answers to the questions <em>you never ask.</em></h1>
+<h1><span class="l1">Answers to the questions</span> <em>you never ask.</em></h1>
 <div class="chat" role="img" aria-label="Late-night questions: why can I focus at night but not during 9 to 5? Why do I start 10 things and finish none? Answer: You're not weird. You might just be wired for the night.">
   <p class="qb" aria-hidden="true">why can I focus at night but not during 9 to 5?</p>
   <p class="qb" aria-hidden="true">why do I start 10 things and finish none?</p>
