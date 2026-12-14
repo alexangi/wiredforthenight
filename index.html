@@ -40,8 +40,8 @@ h1 em{font-style:normal;color:var(--red);display:block}
 .chat{display:flex;flex-direction:column;gap:8px;margin:4px 0 22px}
 .chat p{margin:0}
 .chat .ts{text-align:center;font-size:12px;color:var(--muted)}
-.chat .qb{align-self:flex-end;max-width:70%;background:var(--raised);border-radius:18px 18px 4px 18px;padding:9px 14px;font-size:16px;line-height:1.3;text-wrap:balance}
-.chat .ab{align-self:flex-start;max-width:86%;background:var(--red);color:#fff;border-radius:18px 18px 18px 4px;padding:11px 16px;font-size:19px;font-weight:600;line-height:1.22;margin-top:4px}
+.chat .qb{align-self:flex-end;max-width:70%;background:#D63426;color:#fff;border-radius:18px 18px 4px 18px;padding:9px 14px;font-size:16px;line-height:1.3;text-wrap:balance}
+.chat .ab{align-self:flex-start;max-width:86%;background:var(--raised);color:var(--text);border-radius:18px 18px 18px 4px;padding:11px 16px;font-size:19px;font-weight:600;line-height:1.22;margin-top:4px}
 .sub{color:#D9D6CE;margin:0 0 20px}
 
 .eyebrow.tagline{font-family:"Type","Courier New",monospace;color:#EDE8DC;letter-spacing:.02em;text-transform:none;font-size:16px;line-height:1.35;font-weight:400;margin-bottom:12px}
@@ -103,23 +103,23 @@ section{padding:44px 0 0}
 
 /* conversation */
 .msgs{display:flex;flex-direction:column;gap:8px}
-.ask{align-self:flex-end;max-width:85%;background:var(--raised);border-radius:18px 18px 4px 18px;padding:9px 14px;font-size:16px;line-height:1.35;text-wrap:pretty}
-.ans{align-self:flex-start;max-width:88%;background:#2B1714;border:1px solid #4D2A26;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:16px;line-height:1.45;color:#F3EDE6;margin:0;text-wrap:pretty}
-.ans.hot,.ans.first{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;font-size:19px;line-height:1.22}
+.ask{align-self:flex-end;max-width:85%;background:#D63426;color:#fff;border-radius:18px 18px 4px 18px;padding:9px 14px;font-size:16px;line-height:1.35;text-wrap:pretty}
+.ans{align-self:flex-start;max-width:88%;background:var(--raised);border:1px solid transparent;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:16px;line-height:1.45;color:var(--text);margin:0;text-wrap:pretty}
+.ans.hot,.ans.first{font-weight:600;font-size:19px;line-height:1.22}
 .attach{align-self:stretch;margin:2px 0}
 .attach-card{margin-top:10px}
 .qlist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .qa{display:flex;flex-direction:column;gap:8px}
-.qask{align-self:flex-end;max-width:88%;display:flex;align-items:center;gap:10px;min-height:44px;background:var(--raised);border:1px solid transparent;border-radius:18px 18px 4px 18px;padding:9px 14px;color:var(--text);font:600 16px/1.35 var(--body);text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
-.qask::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-3px 2px 0 0;transition:transform .2s}
-.qask[aria-expanded="true"]{border-color:#3A3E48;background:#262931}
+.qask{align-self:flex-end;max-width:88%;display:flex;align-items:center;gap:10px;min-height:44px;background:#D63426;border:1px solid transparent;border-radius:18px 18px 4px 18px;padding:9px 14px;color:#fff;font:600 16px/1.35 var(--body);text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.qask::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin:-3px 2px 0 0;transition:transform .2s}
+.qask[aria-expanded="true"]{border-color:#B22A1E;background:#B22A1E}
 .qask[aria-expanded="true"]::after{transform:rotate(-135deg);margin-top:3px}
 .qans{display:none;flex-direction:column;gap:8px}
 .qans.open{display:flex}
 .qans.open>*{animation:rise .3s ease both}
 .qans.open>*:nth-child(2){animation-delay:.25s}.qans.open>*:nth-child(3){animation-delay:.5s}.qans.open>*:nth-child(4){animation-delay:.75s}
-.typing{align-self:flex-start;display:flex;gap:5px;background:#2B1714;border:1px solid #4D2A26;border-radius:18px 18px 18px 4px;padding:14px 16px}
-.typing i{width:7px;height:7px;border-radius:50%;background:#E4B9B3;animation:dot 1s infinite ease-in-out}
+.typing{align-self:flex-start;display:flex;gap:5px;background:var(--raised);border:1px solid transparent;border-radius:18px 18px 18px 4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite ease-in-out}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.qans.open>*{animation:none}}
@@ -272,8 +272,8 @@ body{padding-bottom:76px}
 </header>
 
 <div class="chat" role="img" aria-label="Late-night questions: why can I focus at night but not during 9 to 5? Why do I start 10 things and finish none? Answer: You're not weird. You might just be wired for the night.">
-  <p class="qb" aria-hidden="true">why can I focus at night but not during 9 to 5</p>
-  <p class="qb" aria-hidden="true">why do I start 10 things and finish none</p>
+  <p class="qb" aria-hidden="true">why can I focus at night but not during 9 to 5?</p>
+  <p class="qb" aria-hidden="true">why do I start 10 things and finish none?</p>
   <p class="ab" aria-hidden="true">You're not weird.<br>You might just be<br>wired for the night.</p>
 </div>
 <h1>Answers to the questions <em>you never ask.</em></h1>
@@ -411,9 +411,6 @@ body{padding-bottom:76px}
 
 <section class="s-fears" id="ask">
 <p class="eyebrow">Questions you never ask</p>
-<div class="msgs">
-<p class="ans hot">Ask anything. Nobody sees what you tap.</p>
-</div>
 <div class="qlist">
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-adhd" data-ev="ask-adhd">What is ADHD, actually?</button>
 <div class="qans" id="a-adhd"><p class="ans first">Attention deficit hyperactivity disorder. The name misleads: it’s less a lack of attention than trouble regulating it.</p><p class="ans">One leading explanation involves dopamine, the brain’s signal for interest and reward. It may be why the brain keeps hunting for stimulation and struggles to rest.</p><p class="ans">About 3 in 100 adults have it, up to 7 by wider counts. Many have never been diagnosed. Nobody has counted in Singapore.</p></div></div>
