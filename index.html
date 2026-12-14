@@ -289,6 +289,15 @@ body{padding-bottom:76px}
 .menu .mt{font-size:17px;margin:0 6px 2px 0}
 .choice{font-size:16px;font-weight:400;min-height:44px;gap:10px}
 .choice b{width:26px;height:26px;font-size:13px}
+/* menu: grey question, red list of replies; a pick becomes your reply */
+.ans .gap{display:block;height:8px}
+.redmenu{align-self:flex-end;width:86%;max-width:420px;background:#D63426;color:#fff;border-radius:12px 12px 3px 12px;padding:2px 6px 2px 12px;box-sizing:border-box}
+.redmenu .choices li+li{border-top:1px solid rgba(255,255,255,.22)}
+.redmenu .choice{color:#fff;font-size:16px;font-weight:400;line-height:1.3;min-height:46px;padding:6px 4px 6px 0}
+.redmenu .choice b{background:#fff;color:#D63426;width:24px;height:24px;font-size:13px}
+.redmenu .choice:active{background:rgba(0,0,0,.12)}
+.picked-reply{animation:rise .25s ease both}
+.change{align-self:flex-end;font-size:13px;color:#FF8A80;margin:-1px 2px 4px}
 </style>
 </head>
 <body>
@@ -316,9 +325,8 @@ body{padding-bottom:76px}
 <div class="msgs">
 <p class="ask">why does the night suit me so much?</p>
 <p class="ans hot">Your brain isn’t broken. It keeps different hours.</p>
-<p class="ans">Novelty, urgency, late hours, and a room that answers right now.</p>
-<div class="ans menu" id="menu" style="margin-top:6px">
-<p class="mt">What do you need right now?</p>
+<p class="ans">Novelty, urgency, late hours, and a room that answers right now.<span class="gap"></span><b>What do you need right now?</b></p>
+<div class="redmenu" id="menu">
 <ol class="choices" aria-label="Pick one">
 <li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>5 questions to help me understand my brain</a></li>
 <li><a class="choice" data-open="ask" href="#ask" data-ev="menu-ask"><b>2</b>Answer more of my questions</a></li>
@@ -327,6 +335,7 @@ body{padding-bottom:76px}
 </ol>
 </div>
 <p class="ask picked-reply" id="picked" hidden></p>
+<a class="change" href="#menu" hidden>Change</a>
 </div>
 </section>
 
@@ -367,14 +376,16 @@ body{padding-bottom:76px}
   <p class="note" style="margin-top:6px">Scored on your phone. Now deleted. Never sent.</p>
 </div>
 <div class="msgs" id="after-result" hidden style="margin-top:16px">
-<div class="ans menu">
-<p class="mt">What next?</p>
+<p class="ans"><b>What next?</b></p>
+<div class="redmenu">
 <ol class="choices" aria-label="Pick one">
 <li><a class="choice" data-open="book" href="#next" data-ev="after-book"><b>1</b>Help me book a doctor</a></li>
 <li><a class="choice" data-open="ask" href="#ask" data-ev="after-ask"><b>2</b>Answer more of my questions</a></li>
 <li><a class="choice" data-open="help" href="#help" data-ev="after-help"><b>3</b>I need to talk to someone now</a></li>
 </ol>
 </div>
+<p class="ask picked-reply" hidden></p>
+<a class="change" href="#after-result" hidden>Change</a>
 </div>
 <ul class="trust"><li>Anonymous</li><li>Answers stay on your phone</li><li>Not a diagnosis</li></ul>
 <p class="late below">Had a few? It’ll still be here tomorrow. <button class="linkbtn" id="later" type="button" data-ev="remind-check">Remind me at 2 PM</button><span id="later-status" role="status"></span></p>
@@ -563,7 +574,8 @@ Family history of ADHD or mental health conditions:</div>
       e.preventDefault();
       var box=c.closest(".choices");[].forEach.call(box.querySelectorAll(".choice"),function(o){o.classList.remove("picked");});
       c.classList.add("picked");box.classList.add("done");
-      if(box.closest("#menu")){var r=$("picked");r.textContent=c.textContent.replace(/^(\d)/,"$1. ");r.hidden=false;}
+      var rm_=box.closest(".redmenu"),r=rm_.nextElementSibling,ch=r.nextElementSibling;
+      r.textContent=c.textContent.replace(/^(\d)/,"$1. ");r.hidden=false;ch.hidden=false;rm_.hidden=true;
       var k=c.getAttribute("data-open");var first=document.querySelector('.branch[data-b="'+k+'"]');
       openB(k,"#"+(first.id||c.getAttribute("href").slice(1)));
     });
@@ -573,7 +585,10 @@ Family history of ADHD or mental health conditions:</div>
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.classList.contains("choice"))return;
     var id=a.getAttribute("href").slice(1);if(!id)return;var t=document.getElementById(id);if(!t)return;
     var br=t.closest(".branch");if(br&&br.classList.contains("shut")){e.preventDefault();openB(br.getAttribute("data-b"),"#"+id);}
-    if(id==="menu"){e.preventDefault();var bx=$("menu").querySelector(".choices");bx.classList.remove("done");[].forEach.call(bx.querySelectorAll(".choice"),function(o){o.classList.remove("picked");});$("menu").scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});}
+    if(a.classList.contains("change")||id==="menu"){e.preventDefault();var m=a.classList.contains("change")?a.previousElementSibling.previousElementSibling:$("menu");
+      var bx=m.querySelector(".choices");bx.classList.remove("done");[].forEach.call(bx.querySelectorAll(".choice"),function(o){o.classList.remove("picked");});
+      m.hidden=false;m.nextElementSibling.hidden=true;m.nextElementSibling.nextElementSibling.hidden=true;
+      m.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});}
   });
   // when a result shows, offer the next step in the chat
   if(window.MutationObserver)new MutationObserver(function(){$("after-result").hidden=$("result").hidden;}).observe($("result"),{attributes:true,attributeFilter:["hidden"]});
@@ -716,7 +731,7 @@ Family history of ADHD or mental health conditions:</div>
 </script>
 <a class="sticky" id="sticky" href="#menu" data-ev="sticky-menu"><i aria-hidden="true"></i>What do you need?</a>
 <script>
-(function(){var s=document.getElementById('sticky'),m=document.getElementById('menu');
+(function(){var s=document.getElementById('sticky'),m=document.getElementById('menu');m=m&&m.previousElementSibling;
 if(!s||!m||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(e){var on=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;s.classList.toggle('show',on);s.tabIndex=on?0:-1;}).observe(m);})();
 </script>
