@@ -340,6 +340,8 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 .logo b{letter-spacing:.03em;color:#fff;border-radius:9px 9px 2px 9px;align-self:flex-end;padding:4px 8px 3px}
 .top .logo{font-size:24px}
 .top .logo b{font-size:9px;padding:3px 6px 2px;margin:2px 0 3px;border-radius:7px 7px 2px 7px}
+.endask{margin-top:18px}
+.endask .ans a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* tight gap under your reply; slow chat-paced opening */
 .s-why{padding-bottom:0}
 .change{margin:-4px 0 0}
@@ -387,10 +389,9 @@ html.intro .s-why .msgs>#menu{animation-delay:5.9s}
 <p class="ans"><b>What do you need right now?</b></p>
 <div class="redmenu" id="menu">
 <ol class="choices" aria-label="Pick one">
-<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>11 quick questions to help me understand my brain</a></li>
-<li><a class="choice" data-open="ask" href="#ask" data-ev="menu-ask"><b>2</b>Answer more of my questions</a></li>
-<li><a class="choice" data-open="book" href="#next" data-ev="menu-book"><b>3</b>Help me book a doctor</a></li>
-<li><a class="choice" data-open="help" href="#help" data-ev="menu-help"><b>4</b>I need to talk to someone now</a></li>
+<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>5 questions to help me understand my brain</a></li>
+<li><a class="choice" data-open="book" href="#next" data-ev="menu-book"><b>2</b>Help me book a doctor</a></li>
+<li><a class="choice" data-open="help" href="#help" data-ev="menu-help"><b>3</b>I need to talk to someone now</a></li>
 </ol>
 </div>
 <p class="ask picked-reply" id="picked" hidden></p>
@@ -536,6 +537,7 @@ html.intro .s-why .msgs>#menu{animation-delay:5.9s}
     </div>
   </div>
 </div>
+<div class="msgs endask"><p class="ans">Still got questions? <a href="#ask" data-ev="book-to-ask">Ask me the rest</a>.</p></div>
 </section>
 
 
@@ -602,6 +604,7 @@ Family history of ADHD or mental health conditions:</div>
 <p class="ans hot">Talk to people who get it.</p>
 <p class="ans">Unlocking ADHD runs peer groups for adults in Singapore, with people who live with it too. <a href="https://www.unlockingadhd.org.sg/category/for-adults/" rel="noopener" data-ev="link-unlocking-help">Have a look</a>.</p>
 <p class="ans">Want it checked properly? <a href="#next" data-ev="help-to-book">Here’s how to book</a>.</p>
+<p class="ans">Still got questions? <a href="#ask" data-ev="help-to-ask">Ask me the rest</a>.</p>
 </div>
 </section>
 
@@ -675,7 +678,9 @@ Family history of ADHD or mental health conditions:</div>
     var id=a.getAttribute("href").slice(1);if(!id)return;var t=document.getElementById(id);if(!t)return;
     var br=t.closest(".branch");if(br&&br.classList.contains("shut")){e.preventDefault();openB(br.getAttribute("data-b"),"#"+id);}
     if(a.classList.contains("change")||id==="menu"){e.preventDefault();var m=a.classList.contains("change")?a.previousElementSibling.previousElementSibling:$("menu");
-      var bx=m.querySelector(".choices");bx.classList.remove("done");[].forEach.call(bx.querySelectorAll(".choice"),function(o){o.classList.remove("picked");});
+      var bx=m.querySelector(".choices");var was=bx.querySelector(".choice.picked");
+      if(was){var wk=was.getAttribute("data-open");branches.forEach(function(b){if(b.getAttribute("data-b")===wk)b.classList.add("shut");});markLead();}
+      bx.classList.remove("done");[].forEach.call(bx.querySelectorAll(".choice"),function(o){o.classList.remove("picked");});
       m.hidden=false;m.nextElementSibling.hidden=true;m.nextElementSibling.nextElementSibling.hidden=true;
       m.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});}
   });
