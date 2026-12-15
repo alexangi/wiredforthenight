@@ -362,6 +362,7 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 .dchips button{min-height:44px;padding:8px 14px;border-radius:18px 18px 4px 18px;border:1px solid #D63426;background:transparent;color:#fff;font:400 16px var(--body);cursor:pointer}
 .dchips button:active{background:#D63426}
 #dq-end{margin-top:8px}
+.chat .ab .gap{display:block;height:8px}
 /* tight gap under your reply; slow chat-paced opening */
 .s-why{padding-bottom:0}
 .change{margin:-4px 0 0}
@@ -377,8 +378,8 @@ html.intro .chat .qb:nth-of-type(2){animation-delay:.9s}
 html.intro .chat .qb:nth-of-type(3){animation-delay:2s}
 html.intro .chat .ab{animation-delay:3.2s}
 html.intro .s-why .msgs>.ans.hot{animation-delay:4.4s}
-html.intro .s-why .msgs>.ans:not(.hot){animation-delay:5.3s}
-html.intro .s-why .msgs>#menu{animation-delay:5.9s}
+html.intro .s-why .msgs>.ans:not(.hot){animation-delay:4.4s}
+html.intro .s-why .msgs>#menu{animation-delay:5.1s}
 </style>
 </head>
 <body>
@@ -396,16 +397,15 @@ html.intro .s-why .msgs>#menu{animation-delay:5.9s}
 </header>
 
 <h1><span class="l1">Answers to the questions</span> <em>you never ask.</em></h1>
-<div class="chat" role="img" aria-label="Late-night questions: why can I focus at night but not during 9 to 5? Why do I start 10 things and finish none? Answer: You're not weird, you might just be wired for the night.">
+<div class="chat" role="img" aria-label="Late-night questions: why can I focus at night but not during 9 to 5? Why do I start 10 things and finish none? Answer: You're not weird, you might just be wired for the night. Your brain runs on a different rhythm, it's not broken.">
   <p class="ts" id="hero-ts" aria-hidden="true">Today 00:47</p>
   <p class="qb" aria-hidden="true">why can I focus at night but not during 9 to 5?</p>
   <p class="qb" aria-hidden="true">why do I start 10 things and finish none?</p>
-  <p class="ab" aria-hidden="true">You're not weird, you might just be wired for the night.</p>
+  <p class="ab" aria-hidden="true">You're not weird, you might just be wired for the night.<span class="gap"></span>Your brain runs on a different rhythm, it’s not broken.</p>
 </div>
 
 <section class="s-why">
 <div class="msgs">
-<p class="ans hot">Your brain runs on a different rhythm, it’s not broken.</p>
 <p class="ans"><b>What do you need right now?</b></p>
 <div class="redmenu" id="menu">
 <ol class="choices" aria-label="Pick one">
