@@ -335,6 +335,23 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 .daybefore label{width:100%;font-size:14px;color:#B5AE9E}
 .daybefore input{flex:1;min-width:150px;min-height:44px;border-radius:10px;border:1px solid #4A463D;background:#262420;color:var(--text);font:16px var(--body);padding:0 10px;color-scheme:dark}
 .daybefore .btn{width:auto;flex:none;padding:0 16px;min-height:44px}
+/* tight gap under your reply; slow chat-paced opening */
+.s-why{padding-bottom:0}
+.change{margin:-4px 0 0}
+#picked{scroll-margin-top:14px}
+section.branch.lead{padding-top:10px}
+section.band.branch.lead{margin-top:6px;padding-top:16px}
+#check.lead #quiz{margin-top:2px}
+.s-why .msgs{margin-bottom:0}
+section.branch.lead>.eyebrow.ts{margin-top:0}
+html.intro .chat .ts,html.intro .chat .qb,html.intro .chat .ab,html.intro .s-why .msgs>.ans,html.intro .s-why .msgs>#menu{animation:rise .5s ease both}
+html.intro .chat .ts{animation-delay:.3s}
+html.intro .chat .qb:nth-of-type(2){animation-delay:.9s}
+html.intro .chat .qb:nth-of-type(3){animation-delay:2s}
+html.intro .chat .ab{animation-delay:3.2s}
+html.intro .s-why .msgs>.ans.hot{animation-delay:4.4s}
+html.intro .s-why .msgs>.ans:not(.hot){animation-delay:5.3s}
+html.intro .s-why .msgs>#menu{animation-delay:5.9s}
 </style>
 </head>
 <body>
@@ -613,10 +630,24 @@ Family history of ADHD or mental health conditions:</div>
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ev]");if(t)count(t.getAttribute("data-ev"));});
   // the menu is the hub: each choice opens its part of the chat
   document.documentElement.classList.add("js");
+  // opening plays like messages arriving; any tap, key or scroll shows it all at once
+  if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&!location.hash){
+    var H=document.documentElement;H.classList.add("intro");
+    var skip=function(){H.classList.remove("intro");["pointerdown","keydown","wheel","touchmove"].forEach(function(ev){removeEventListener(ev,skip,true);});};
+    ["pointerdown","keydown","wheel","touchmove"].forEach(function(ev){addEventListener(ev,skip,true);});
+    setTimeout(function(){H.classList.remove("intro");},7000);
+  }
   var branches=[].slice.call(document.querySelectorAll(".branch"));
   branches.forEach(function(b){b.classList.add("shut");});
+  function markLead(){
+    branches.forEach(function(b){b.classList.remove("lead");});
+    var n=document.querySelector(".s-why").nextElementSibling;
+    while(n&&n.classList.contains("shut"))n=n.nextElementSibling;
+    if(n&&n.classList.contains("branch"))n.classList.add("lead");
+  }
   function openB(k,scrollTo){
     branches.forEach(function(b){if(b.getAttribute("data-b")===k)b.classList.remove("shut");});
+    markLead();
     var t=scrollTo&&document.querySelector(scrollTo);
     if(t)setTimeout(function(){t.scrollIntoView({behavior:rm?"auto":"smooth",block:"start"});},30);
   }
@@ -629,7 +660,8 @@ Family history of ADHD or mental health conditions:</div>
       var rm_=box.closest(".redmenu"),r=rm_.nextElementSibling,ch=r.nextElementSibling;
       r.textContent=c.textContent.replace(/^(\d)/,"$1. ");r.hidden=false;ch.hidden=false;rm_.hidden=true;
       var k=c.getAttribute("data-open");var first=document.querySelector('.branch[data-b="'+k+'"]');
-      openB(k,"#"+(first.id||c.getAttribute("href").slice(1)));
+      if(r.id==="picked"){openB(k,null);setTimeout(function(){r.scrollIntoView({behavior:rm?"auto":"smooth",block:"start"});},30);}
+      else openB(k,"#"+(first.id||c.getAttribute("href").slice(1)));
     });
   });
   // any other in-page link to a closed part opens it
