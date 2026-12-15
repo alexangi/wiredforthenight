@@ -356,6 +356,12 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 .calpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .calico{width:18px;height:18px;flex:none;margin-right:8px}
 .calpick .btn{flex:1 1 140px;width:auto;min-height:44px;font-size:15px;padding:10px 12px}
+#deeper .msgs{gap:8px}
+#deeper .ans a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.dchips{align-self:flex-end;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:92%}
+.dchips button{min-height:44px;padding:8px 14px;border-radius:18px 18px 4px 18px;border:1px solid #D63426;background:transparent;color:#fff;font:400 16px var(--body);cursor:pointer}
+.dchips button:active{background:#D63426}
+#dq-end{margin-top:8px}
 /* tight gap under your reply; slow chat-paced opening */
 .s-why{padding-bottom:0}
 .change{margin:-4px 0 0}
@@ -447,8 +453,9 @@ html.intro .s-why .msgs>#menu{animation-delay:5.9s}
   <div class="redmenu">
   <ol class="choices" aria-label="Pick one">
   <li><a class="choice" data-open="book" href="#next" data-ev="after-book"><b>1</b>Help me book a doctor</a></li>
-  <li><a class="choice" data-open="ask" href="#ask" data-ev="after-ask"><b>2</b>Answer more of my questions</a></li>
-  <li><a class="choice" data-open="help" href="#help" data-ev="help-from-result"><b>3</b>Rough night? Text someone now</a></li>
+  <li><a class="choice" data-open="deeper" href="#deeper" data-ev="after-deeper"><b>2</b>5 more questions to go deeper</a></li>
+  <li><a class="choice" data-open="ask" href="#ask" data-ev="after-ask"><b>3</b>Answer more of my questions</a></li>
+  <li><a class="choice" data-open="help" href="#help" data-ev="help-from-result"><b>4</b>Rough night? Text someone now</a></li>
   </ol>
   </div>
   <p class="ask picked-reply" hidden></p>
@@ -466,7 +473,22 @@ html.intro .s-why .msgs>#menu{animation-delay:5.9s}
 <p class="credit" id="asrs-credit" hidden>The six questions are the Adult ADHD Self-Report Scale (ASRS v1.1) Screener, shown word for word. Kessler RC et al., Psychological Medicine 2005; 35(2): 245–256. Copyright © New York University and President and Fellows of Harvard College. All rights reserved. <a href="https://www.hcp.med.harvard.edu/ncs/asrs.php">Official source</a>.</p>
 </section>
 
-
+<section id="deeper" class="branch" data-b="deeper">
+<p class="eyebrow ts">00:59</p>
+<div class="msgs" id="dq">
+<p class="ask">can we go a bit deeper?</p>
+<p class="ans">Sure. Five more. No score this time, just stuff worth knowing before you see a doctor.</p>
+</div>
+<div class="msgs" id="dq-end" hidden>
+<p class="ans hot">Here’s what to tell the doctor.</p>
+<div class="sheet" id="dsheet"></div>
+<button class="btn ghost" id="dcopy" type="button" data-ev="copy-deeper">Copy it</button>
+<p class="note" id="dcopied" role="status"></p>
+<p class="ans" id="d-mood" hidden>Low most days lately? Don’t sit on that till the appointment. <a href="#help" data-ev="help-from-deeper">mindline takes texts any time</a>.</p>
+<p class="ans">Only a doctor can tell what’s what. Want to get it booked? <a href="#next" data-ev="deeper-to-book">Here’s how</a>.</p>
+<p class="ans">Still got questions? <a href="#ask" data-ev="deeper-to-ask">Ask me the rest</a>.</p>
+</div>
+</section>
 
 <section class="band s-onion branch" data-b="ask">
 <p class="eyebrow ts">00:51</p>
@@ -811,6 +833,34 @@ Family history of ADHD or mental health conditions:</div>
     navigator.clipboard.writeText(t).then(function(){$("copied").textContent="Copied. Paste it into your notes app.";},function(){$("copied").textContent="Copy didn’t work here. Press and hold the text to select it.";});
   });
 
+  // deeper: five unscored questions, answers stay on the phone
+  var DQ=[
+    ["Were you like this as a kid, before work and nights?",["Yes, clearly","A bit","Not really","No idea"],function(a){return "As a kid: "+{"Yes, clearly":"yes, clearly like this","A bit":"a bit like this","Not really":"not really like this","No idea":"not sure, need to ask family"}[a]+"."}],
+    ["Where does it get in the way most?",["Work","Home","Both","Not much"],function(a){return "Where it gets in the way: "+a.toLowerCase()+".";}],
+    ["How’s your sleep most weeks?",["Fine","Short","All over the place","Bad"],function(a){return "Sleep most weeks: "+a.toLowerCase()+".";}],
+    ["Drink or use anything to switch off, or to switch on?",["Never","Sometimes","Often","Rather not say"],function(a){return a==="Rather not say"?"":"Drink or other stuff to switch off or on: "+a.toLowerCase()+".";}],
+    ["How’s your mood been the last two weeks?",["Fine","Up and down","Low most days"],function(a){return "Mood, last two weeks: "+a.toLowerCase()+".";}]
+  ],di=0,dlines=[];
+  function dAsk(){
+    var box=$("dq"),q=DQ[di];
+    var b=document.createElement("p");b.className="ans rise";b.textContent=q[0];box.appendChild(b);
+    var c=document.createElement("div");c.className="dchips rise";
+    q[1].forEach(function(o){var k=document.createElement("button");k.type="button";k.textContent=o;k.addEventListener("click",function(){
+      c.remove();var r=document.createElement("p");r.className="ask rise";r.textContent=o;box.appendChild(r);
+      var l=q[2](o);if(l)dlines.push(l);
+      if(di===4)$("d-mood").hidden=(o!=="Low most days");
+      di++;if(di<DQ.length)setTimeout(dAsk,450);else dDone();
+    });c.appendChild(k);});
+    box.appendChild(c);
+  }
+  function dDone(){
+    $("dsheet").textContent="Why I’m here: I’d like to be assessed for adult ADHD.\n"+dlines.join("\n");
+    $("dq-end").hidden=false;count("deeper-finish");
+    setTimeout(function(){$("dq-end").scrollIntoView({behavior:rm?"auto":"smooth",block:"start"});},60);
+  }
+  if($("dq"))dAsk();
+  $("dcopy").addEventListener("click",function(){navigator.clipboard.writeText($("dsheet").textContent).then(function(){$("dcopied").textContent="Copied. Paste it into your notes app.";},function(){$("dcopied").textContent="Copy didn’t work here. Press and hold the text to select it.";});});
+
   // booking helper
   var tabs=document.querySelectorAll(".seg button");
   tabs.forEach(function(t){t.addEventListener("click",function(){
@@ -856,7 +906,7 @@ if(!s||!m||!('IntersectionObserver' in window))return;
 var past=false,busy={};function upd(){var b=false;for(var k in busy)if(busy[k])b=true;var on=past&&!b;s.classList.toggle('show',on);s.tabIndex=on?0:-1;}
 new IntersectionObserver(function(e){past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;upd();}).observe(m);
 var io=new IntersectionObserver(function(es){es.forEach(function(x){busy[x.target.id]=x.isIntersecting;});upd();},{rootMargin:'0px 0px -12% 0px'});
-['quiz','bridge','result','book','help'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
+['quiz','bridge','result','book','help','deeper'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
 </script>
 </body>
 </html>
