@@ -309,7 +309,7 @@ body{padding-bottom:76px}
 .redmenu .choice b{background:#fff;color:#D63426;width:24px;height:24px;font-size:13px}
 .redmenu .choice:active{background:rgba(0,0,0,.12)}
 .picked-reply{animation:rise .25s ease both}
-.change{align-self:flex-end;font-size:13px;color:#FF8A80;margin:-1px 2px 4px}
+.change{align-self:flex-end;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:14px;color:#FF8A80;margin:-8px 0 0}
 /* human pass: no shouty labels, no badges, chat timestamps */
 .eyebrow{text-transform:none;letter-spacing:0;font-size:13px}
 section:not(#check)>.eyebrow.ts{display:block;width:max-content;margin:0 auto 14px;padding:3px 10px;border-radius:8px;background:#1A1C21;color:var(--muted);font-size:12px;font-weight:400}
@@ -320,6 +320,20 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 .trustline{margin:10px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .chat{margin-bottom:0}
 .s-why{padding-top:8px}
+#result .ask,#result .ans{margin:0}
+#result .ans a,.s-help .ans:not(.calls) a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#result .ans.small{font-size:14px;color:var(--muted)}
+#result .hotbtn{margin-top:6px;background:#D63426;color:#fff}
+.share{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.share p{margin:0 0 10px;font-size:15px}
+.again{align-self:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.ans.calls{padding:2px 14px;width:100%;max-width:100%;box-sizing:border-box}
+.ans.calls .line:first-child{border-top:0}
+.s-help .msgs .ts{align-self:center;font-size:13px;color:#C9B9B5;margin:10px 0 2px}
+.daybefore{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.daybefore label{width:100%;font-size:14px;color:#B5AE9E}
+.daybefore input{flex:1;min-width:150px;min-height:44px;border-radius:10px;border:1px solid #4A463D;background:#262420;color:var(--text);font:16px var(--body);padding:0 10px;color-scheme:dark}
+.daybefore .btn{width:auto;flex:none;padding:0 16px;min-height:44px}
 </style>
 </head>
 <body>
@@ -346,12 +360,11 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 
 <section class="s-why">
 <div class="msgs">
-<p class="ask">why does the night suit me so much?</p>
 <p class="ans hot">Your brain isn’t broken. It keeps different hours.</p>
-<p class="ans">When there’s a rush on and a room reacting to you, it finally switches on.<span class="gap"></span><b>What do you need right now?</b></p>
+<p class="ans"><b>What do you need right now?</b></p>
 <div class="redmenu" id="menu">
 <ol class="choices" aria-label="Pick one">
-<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>5 questions to help me understand my brain</a></li>
+<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>11 quick questions to help me understand my brain</a></li>
 <li><a class="choice" data-open="ask" href="#ask" data-ev="menu-ask"><b>2</b>Answer more of my questions</a></li>
 <li><a class="choice" data-open="book" href="#next" data-ev="menu-book"><b>3</b>Help me book a doctor</a></li>
 <li><a class="choice" data-open="help" href="#help" data-ev="menu-help"><b>4</b>I need to talk to someone now</a></li>
@@ -364,7 +377,7 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 
 <section id="check" class="branch" data-b="check">
 <div class="card" id="quiz">
-  <div class="checkhead"><p class="eyebrow" id="check-title">5 quick questions, about 3 minutes</p><span id="step"></span></div>
+  <div class="checkhead"><p class="eyebrow" id="check-title">5 quick questions, then 6 more</p><span id="step"></span></div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <div id="qwrap">
     <p class="q" id="question" aria-live="polite"></p>
@@ -384,18 +397,20 @@ section:not(#check)>.eyebrow.ts::before{display:none}
   <button class="btn" id="go-asrs" type="button">Go to the six questions</button>
 </div>
 
-<div class="card rise" id="result" hidden>
-  <span class="chip">Your result (not a diagnosis)</span>
-  <p class="verdict" id="result-title"></p>
-  <p class="body" id="result-body" style="white-space:pre-line"></p>
-  <p class="clue" id="result-clue" hidden>One clue: were you like this as a kid?</p>
-  <p class="body" id="result-next" style="white-space:pre-line;color:var(--text);font-weight:600"></p>
-  <div class="stackbtn">
-    <a class="btn" href="#next" data-ev="next-steps">See the next steps</a>
-    <button class="btn ghost" id="restart" type="button">Start again</button>
+<div class="msgs rise" id="result" hidden>
+  <p class="ask">so what does that say about me?</p>
+  <p class="ans hot" id="result-title"></p>
+  <p class="ans" id="result-body"></p>
+  <p class="ans" id="result-clue" hidden>One clue: were you like this as a kid?</p>
+  <p class="ans" id="result-next"></p>
+  <p class="ans" id="result-low" hidden>Still having a hard time? Sleep, drink or mood can wear anyone down, ADHD or not. That’s worth talking about too, and <a href="#help" data-ev="help-from-low">mindline takes texts any time</a>.</p>
+  <p class="ans small">Your answers never left your phone.</p>
+  <a class="btn hotbtn" href="#help" data-ev="help-from-result">Rough night? Text someone now</a>
+  <div class="share">
+    <p><b>Know someone like this?</b> Send them the check. They won’t see your answers.</p>
+    <a class="btn ghost" href="https://wa.me/?text=Found%20this%2C%20takes%203%20minutes.%20Kind%20of%20interesting%20https%3A%2F%2Fwiredforthenight.sg%2F%3Fs%3Dwa" data-ev="share-wa" rel="noopener">Send on WhatsApp</a>
   </div>
-  <p class="note">Rough night? <a href="#help" data-ev="help-from-result">Text or call someone now</a>.</p>
-  <p class="note" style="margin-top:6px">Your answers never left your phone.</p>
+  <button class="linkbtn again" id="restart" type="button">Start again</button>
 </div>
 <div class="msgs" id="after-result" hidden style="margin-top:16px">
 <p class="ans"><b>What next?</b></p>
@@ -424,7 +439,7 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 <div class="attach">
 <div class="layer">
   <p class="eyebrow">On top</p>
-  <p>Anxiety. Depression. Drinking to switch off.</p>
+  <p>Wrecked sleep. Anxiety. Depression. Drinking to switch off.</p>
   <div class="layer">
     <p class="eyebrow">Underneath</p>
     <p>Years of masking.</p>
@@ -487,10 +502,15 @@ section:not(#check)>.eyebrow.ts::before{display:none}
     <button class="btn" id="remind" type="button" data-ev="remind-book">Remind me tomorrow, 2 PM</button>
     <p class="note" id="book-status" role="status">Adds a reminder to your own calendar. Nothing is sent to us.</p>
   </div>
-  <div class="booked" id="booked-box" hidden>
-    <p><b>Booked it?</b> Tap here so we know this helps. Nothing about you is sent.</p>
+  <div class="booked">
+    <p><b>Booked it?</b> Put the day before in your calendar, so it doesn’t sneak up on you.</p>
+    <div class="daybefore"><label for="appt">Appointment date</label><input type="date" id="appt"><button class="btn ghost" id="appt-add" type="button" data-ev="remind-appt">Add reminder</button></div>
+    <p class="note" id="appt-status" role="status"></p>
+    <div id="booked-box" hidden>
+    <p style="margin-top:12px">Tap here so we know this helps. Nothing about you is sent.</p>
     <button class="btn ghost" id="booked" type="button" data-ev="booked">I booked it</button>
     <p class="note" id="booked-status" role="status"></p>
+    </div>
   </div>
 </div>
 </section>
@@ -508,9 +528,11 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-pills" data-ev="ask-pills">Will they just put me on pills?</button>
 <div class="qans" id="a-pills"><p class="ans first">No. The first visits are talking and history.</p><p class="ans">Medication is one option among several, and it’s your call.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-meds" data-ev="ask-meds">What does the medication even do?</button>
-<div class="qans" id="a-meds"><p class="ans first">Different medication for different jobs.</p><p class="ans">ADHD medication: most of it raises dopamine and noradrenaline, two brain messengers behind focus and hitting the brakes.</p><p class="ans">Antidepressants: they work on mood and anxiety, which often come along with ADHD.</p><p class="ans">Some people need one, some both, some different ones, some neither. None of it makes you someone else.</p></div></div>
+<div class="qans" id="a-meds"><p class="ans first">Different medication for different jobs.</p><p class="ans">ADHD medication: most of it raises dopamine and noradrenaline, two brain messengers behind focus and hitting the brakes.</p><p class="ans">Antidepressants: they work on mood and anxiety, which often come along with ADHD.</p><p class="ans">Some people need one, some both, some different ones, some neither. None of it makes you someone else.</p><p class="ans">Drink, or use anything else? Tell the doctor straight. Some of it doesn’t mix with ADHD medication.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-life" data-ev="ask-life">Every day? For life?</button>
 <div class="qans" id="a-life"><p class="ans first">Not automatically.</p><p class="ans">Your doctor sets how you take it, and guidelines call for a review at least once a year, including whether you still need it.</p><p class="ans">Starting is finding help now. It isn’t signing up for life.</p></div></div>
+<div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-wait" data-ev="ask-wait">I booked. Now what?</button>
+<div class="qans" id="a-wait"><p class="ans first">Nice one. The wait is where people drift off, so give it a job.</p><p class="ans">For two weeks, jot down when you slept, when you drank, and what went sideways. A line a day in your notes app is plenty.</p><p class="ans">Dig out old school reports, or ask family what you were like as a kid.</p><p class="ans">The night before, fill in the doctor sheet just below.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-doctor" data-ev="ask-doctor">What do I tell the doctor?</button>
 <div class="qans" id="a-doctor"><p class="ans first">Bring this. Fill it in on your phone the night before.</p>
 <div class="attach"><div class="sheet" id="sheet">Why I’m here: I’d like to be assessed for adult ADHD.
@@ -536,7 +558,7 @@ Family history of ADHD or mental health conditions:</div>
 
 <section id="help" class="band s-help branch" data-b="help">
 <p class="eyebrow ts">01:09</p>
-<div class="msgs" style="margin-bottom:16px">
+<div class="msgs">
 <p class="ask">I’m not ok right now.</p>
 <p class="ans hot">Text someone, any time of night.</p>
 <p class="ans">Real people reply, 24/7. Just send hi, they’ll take it from there.</p>
@@ -545,11 +567,18 @@ Family history of ADHD or mental health conditions:</div>
   <a class="btn" href="https://wa.me/6566691771" data-ev="help-mindline-text" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Text mindline on WhatsApp</a>
   <a class="btn" href="https://wa.me/6591511767" data-ev="help-sos-text" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Text Samaritans on WhatsApp</a>
 </div>
-<p class="note">Both answer 24 hours. Rather talk?</p>
-<div class="card help">
+<div class="msgs" style="margin-top:14px">
+<p class="ask">I’d rather talk.</p>
+<div class="ans calls">
   <a class="line" href="tel:1767" data-ev="help-1767"><b>1767</b><span>Samaritans, 24 hours</span></a>
   <a class="line" href="tel:1771" data-ev="help-1771"><b>1771</b><span>mindline, 24 hours</span></a>
   <a class="line" href="tel:995" data-ev="help-995"><b>995</b><span>Someone in danger</span></a>
+</div>
+<p class="ts" aria-hidden="true">01:14</p>
+<p class="ask">I’m ok. I just want to talk to someone about ADHD.</p>
+<p class="ans hot">Talk to people who get it.</p>
+<p class="ans">Unlocking ADHD runs peer groups for adults in Singapore, with people who live with it too. <a href="https://www.unlockingadhd.org.sg/category/for-adults/" rel="noopener" data-ev="link-unlocking-help">Have a look</a>.</p>
+<p class="ans">Want it checked properly? <a href="#next" data-ev="help-to-book">Here’s how to book</a>.</p>
 </div>
 </section>
 
@@ -664,7 +693,7 @@ Family history of ADHD or mental health conditions:</div>
   function toTop(){var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;$("check").scrollIntoView({behavior:r?"auto":"smooth",block:"start"});}
   function render(){
     var list=part===1?scene:asrs, opts=part===1?sceneOpts:asrsOpts, prev=part===1?sceneAns[i]:answers[i];
-    $("check-title").textContent=part===1?"5 quick questions, about 3 minutes":"The 6 questions doctors use";
+    $("check-title").textContent=part===1?"5 quick questions, then 6 more":"Last 6. The ones doctors use";
     $("step").textContent=(i+1)+" of "+list.length;
     $("bar").style.width=(100*(i+(prev!==undefined?1:0))/list.length)+"%";
     $("question").textContent=list[i];
@@ -712,11 +741,11 @@ Family history of ADHD or mental health conditions:</div>
     if(match){
       $("result-title").textContent="Your answers line up with patterns that are common in adults with ADHD.";
       $("result-body").textContent="Not a diagnosis. Short sleep, anxiety, low mood, alcohol and other substances can give the same answers. A doctor can tell which.";
-      $("result-clue").hidden=false;$("result-next").textContent="You’re not broken. If it’s hard, that’s real. There are solutions, and you’re not alone.";
+      $("result-clue").hidden=false;$("result-low").hidden=true;$("result-next").hidden=false;$("result-next").textContent="You’re not broken. If it’s hard, that’s real. There are solutions, and you’re not alone.";
     } else {
       $("result-title").textContent="Your answers don’t strongly match those patterns.";
       $("result-body").textContent="Not a diagnosis either way. These six miss about 3 in 10 people with ADHD. Still sounds like you? Ask anyway. A GP is a good first stop.";
-      $("result-clue").hidden=true;$("result-next").textContent="Stay for the stories.";
+      $("result-clue").hidden=true;$("result-next").hidden=true;$("result-low").hidden=false;
     }
   }
   $("back").addEventListener("click",function(){if(i>0&&!busy){i--;render();}});
@@ -737,8 +766,8 @@ Family history of ADHD or mental health conditions:</div>
     var done=function(ok){var o=b.textContent;b.textContent=ok?"Copied":"Press and hold the text";setTimeout(function(){b.textContent=o;},1600);};
     navigator.clipboard.writeText($(b.dataset.copy).textContent).then(function(){done(true);},function(){done(false);});
   });});
-  function remind(title,hash,status){
-    var d=new Date();if(d.getHours()>=5)d.setDate(d.getDate()+1);d.setHours(14,0,0,0);
+  function remind(title,hash,status,at){
+    var d=at||new Date();if(!at){if(d.getHours()>=5)d.setDate(d.getDate()+1);d.setHours(14,0,0,0);}
     var p=function(n){return (n<10?"0":"")+n;},f=function(x){return x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+"T"+p(x.getHours())+p(x.getMinutes())+"00";};
     var e=new Date(d.getTime()+15*60000);
     var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wiredforthenight.sg//EN","BEGIN:VEVENT","UID:"+d.getTime()+"@wiredforthenight.sg","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(e),"SUMMARY:"+title,"DESCRIPTION:https://wiredforthenight.sg/"+hash,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -747,6 +776,11 @@ Family history of ADHD or mental health conditions:</div>
   }
   $("remind").addEventListener("click",function(){remind("Book the doctor. 5 minutes.","#book",$("book-status"));});
   $("later").addEventListener("click",function(){remind("The 3-minute check. Wired for the Night.","#check",$("later-status"));});
+  $("appt-add").addEventListener("click",function(){
+    var v=$("appt").value;if(!v){$("appt-status").textContent="Pick the date first.";return;}
+    var x=v.split("-"),d=new Date(+x[0],+x[1]-1,+x[2]-1,18,0,0,0);
+    remind("Tomorrow: doctor. Bring the sheet from wiredforthenight.sg","#ask",$("appt-status"),d);
+  });
   $("booked").addEventListener("click",function(){this.disabled=true;$("booked-status").textContent="Counted. That was the hard part.";});
   render();
 })();
@@ -755,7 +789,10 @@ Family history of ADHD or mental health conditions:</div>
 <script>
 (function(){var s=document.getElementById('sticky'),m=document.getElementById('menu');m=m&&m.previousElementSibling;
 if(!s||!m||!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(e){var on=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;s.classList.toggle('show',on);s.tabIndex=on?0:-1;}).observe(m);})();
+var past=false,busy={};function upd(){var b=false;for(var k in busy)if(busy[k])b=true;var on=past&&!b;s.classList.toggle('show',on);s.tabIndex=on?0:-1;}
+new IntersectionObserver(function(e){past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;upd();}).observe(m);
+var io=new IntersectionObserver(function(es){es.forEach(function(x){busy[x.target.id]=x.isIntersecting;});upd();},{rootMargin:'0px 0px -12% 0px'});
+['quiz','bridge','result','book','help'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
 </script>
 </body>
 </html>
