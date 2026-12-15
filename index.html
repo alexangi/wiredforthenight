@@ -44,7 +44,8 @@ html,body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 "Public 
 <p class="logo" aria-label="Wired for the Night"><span>Wired</span><b>FOR THE</b><span>Night</span></p>
 <p class="tag">ADHD awareness for the people who run and live for the night.</p>
 <div class="msgs">
-<p class="ts">Today 00:47</p>
+<p class="ts" id="ts">Today 00:47</p>
+<script>document.getElementById("ts").textContent="Today "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});</script>
 <p class="ask">when’s this thing out?</p>
 <p class="ans hot">Soon.</p>
 <p class="ans">We’re getting every word checked first.</p>

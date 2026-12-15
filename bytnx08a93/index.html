@@ -397,7 +397,7 @@ html.intro .s-why .msgs>#menu{animation-delay:5.9s}
 
 <h1><span class="l1">Answers to the questions</span> <em>you never ask.</em></h1>
 <div class="chat" role="img" aria-label="Late-night questions: why can I focus at night but not during 9 to 5? Why do I start 10 things and finish none? Answer: You're not weird, you might just be wired for the night.">
-  <p class="ts" aria-hidden="true">Today 00:47</p>
+  <p class="ts" id="hero-ts" aria-hidden="true">Today 00:47</p>
   <p class="qb" aria-hidden="true">why can I focus at night but not during 9 to 5?</p>
   <p class="qb" aria-hidden="true">why do I start 10 things and finish none?</p>
   <p class="ab" aria-hidden="true">You're not weird, you might just be wired for the night.</p>
@@ -673,6 +673,9 @@ Family history of ADHD or mental health conditions:</div>
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ev]");if(t)count(t.getAttribute("data-ev"));});
   // the menu is the hub: each choice opens its part of the chat
   document.documentElement.classList.add("js");
+  // chat timestamps show the visitor's own time (worked out on the phone)
+  function hm(){return new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}
+  if($("hero-ts"))$("hero-ts").textContent="Today "+hm();
   // opening plays like messages arriving; any tap, key or scroll shows it all at once
   if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&!location.hash){
     var H=document.documentElement;H.classList.add("intro");
@@ -689,7 +692,7 @@ Family history of ADHD or mental health conditions:</div>
     if(n&&n.classList.contains("branch"))n.classList.add("lead");
   }
   function openB(k,scrollTo){
-    branches.forEach(function(b){if(b.getAttribute("data-b")===k)b.classList.remove("shut");});
+    branches.forEach(function(b){if(b.getAttribute("data-b")===k){if(b.classList.contains("shut"))[].forEach.call(b.querySelectorAll(".ts"),function(t){t.textContent=hm();});b.classList.remove("shut");}});
     markLead();
     var t=scrollTo&&document.querySelector(scrollTo);
     if(t)setTimeout(function(){t.scrollIntoView({behavior:rm?"auto":"smooth",block:"start"});},30);
