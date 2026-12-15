@@ -364,6 +364,12 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 #dq-end{margin-top:8px}
 .chat .ab .gap{display:block;height:8px}
 .waiting{display:none!important}
+.typing.me{align-self:flex-end;background:#D63426;border-radius:18px 18px 4px 18px}
+.typing.me i{background:rgba(255,255,255,.75)}
+footer{font-size:12px;line-height:1.5}
+html.opening footer{visibility:hidden}
+.s-why{min-height:62svh}
+body:has(.branch:not(.shut)) .s-why{min-height:0}
 .qans.open>*:nth-child(2){animation-delay:.6s}.qans.open>*:nth-child(3){animation-delay:1.2s}.qans.open>*:nth-child(4){animation-delay:1.8s}.qans.open>*:nth-child(5){animation-delay:2.4s}
 /* tight gap under your reply; slow chat-paced opening */
 .s-why{padding-bottom:0}
@@ -374,14 +380,6 @@ section.band.branch.lead{margin-top:6px;padding-top:16px}
 #check.lead #quiz{margin-top:2px}
 .s-why .msgs{margin-bottom:0}
 section.branch.lead>.eyebrow.ts{margin-top:0}
-html.intro .chat .ts,html.intro .chat .qb,html.intro .chat .ab,html.intro .s-why .msgs>.ans,html.intro .s-why .msgs>#menu{animation:rise .5s ease both}
-html.intro .chat .ts{animation-delay:.3s}
-html.intro .chat .qb:nth-of-type(2){animation-delay:.9s}
-html.intro .chat .qb:nth-of-type(3){animation-delay:2s}
-html.intro .chat .ab{animation-delay:3.2s}
-html.intro .s-why .msgs>.ans.hot{animation-delay:4.4s}
-html.intro .s-why .msgs>.ans:not(.hot){animation-delay:4.4s}
-html.intro .s-why .msgs>#menu{animation-delay:5.1s}
 </style>
 </head>
 <body>
@@ -678,13 +676,12 @@ Family history of ADHD or mental health conditions:</div>
   // chat timestamps show the visitor's own time (worked out on the phone)
   function hm(){return new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}
   if($("hero-ts"))$("hero-ts").textContent="Today "+hm();
-  // opening plays like messages arriving; any tap, key or scroll shows it all at once
-  if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&!location.hash){
-    var H=document.documentElement;H.classList.add("intro");
-    var skip=function(){H.classList.remove("intro");["pointerdown","keydown","wheel","touchmove"].forEach(function(ev){removeEventListener(ev,skip,true);});};
-    ["pointerdown","keydown","wheel","touchmove"].forEach(function(ev){addEventListener(ev,skip,true);});
-    setTimeout(function(){H.classList.remove("intro");},7000);
-  }
+  // opening plays like someone typing; any tap, key or scroll shows it all at once
+  if(!location.hash)setTimeout(function(){
+    var it=[].slice.call(document.querySelectorAll(".chat .ts,.chat .qb,.chat .ab,.s-why .msgs>.ans,.s-why .msgs>#menu"));
+    document.documentElement.classList.add("opening");
+    drip(null,{items:it,noScroll:true,typeAll:true,start:250,end:function(){document.documentElement.classList.remove("opening");}});
+  },0);
   var branches=[].slice.call(document.querySelectorAll(".branch"));
   branches.forEach(function(b){b.classList.add("shut");});
   function markLead(){
@@ -833,9 +830,9 @@ Family history of ADHD or mental health conditions:</div>
   }
   // messages arrive one by one, with typing dots before each answer; a tap shows the rest
   var dripRun=0;
-  function drip(boxes){
-    var run=++dripRun,items=[];
-    boxes.forEach(function(b){[].forEach.call(b.children,function(c){
+  function drip(boxes,o){
+    o=o||{};var run=++dripRun,items=o.items||[];
+    if(boxes)boxes.forEach(function(b){[].forEach.call(b.children,function(c){
       if(c.hidden)return;
       if(c.id==="after-result"){[].forEach.call(c.children,function(x){if(!x.hidden)items.push(x);});return;}
       items.push(c);});});
@@ -843,18 +840,20 @@ Family history of ADHD or mental health conditions:</div>
     items.forEach(function(x){x.classList.add("waiting");});
     var dots=document.createElement("div");dots.className="typing";dots.innerHTML="<i></i><i></i><i></i>";
     var k=0,done=false;
-    function all(){if(done)return;done=true;dots.remove();items.forEach(function(x){x.classList.remove("waiting");});removeEventListener("pointerdown",all,true);}
-    addEventListener("pointerdown",all,true);
-    function keep(el){var r=el.getBoundingClientRect();if(r.bottom>innerHeight-90)scrollBy({top:r.bottom-innerHeight+110,behavior:"smooth"});}
+    var evs=["pointerdown","keydown","wheel","touchmove"];
+    function all(){if(done)return;done=true;dots.remove();items.forEach(function(x){x.classList.remove("waiting");});evs.forEach(function(e){removeEventListener(e,all,true);});if(o.end)o.end();}
+    evs.forEach(function(e){addEventListener(e,all,true);});
+    function keep(el){if(o.noScroll)return;var r=el.getBoundingClientRect();if(r.bottom>innerHeight-90)scrollBy({top:r.bottom-innerHeight+110,behavior:"smooth"});}
     function next(){
       if(done||run!==dripRun)return;
       if(k>=items.length){all();return;}
-      var x=items[k++],isAns=x.classList.contains("ans")&&!x.classList.contains("small");
-      if(isAns){x.parentNode.insertBefore(dots,x);keep(dots);
-        setTimeout(function(){if(done)return;dots.remove();x.classList.remove("waiting");keep(x);setTimeout(next,350);},Math.min(1500,450+x.textContent.length*9));}
-      else{x.classList.remove("waiting");keep(x);setTimeout(next,450);}
+      var x=items[k++],me=x.classList.contains("qb")||x.classList.contains("ask"),
+        typed=o.typeAll?!x.classList.contains("ts"):(x.classList.contains("ans")&&!x.classList.contains("small"));
+      if(typed){dots.classList.toggle("me",me);x.parentNode.insertBefore(dots,x);keep(dots);
+        setTimeout(function(){if(done)return;dots.remove();x.classList.remove("waiting");keep(x);setTimeout(next,250);},Math.min(1100,350+x.textContent.length*6));}
+      else{x.classList.remove("waiting");keep(x);setTimeout(next,300);}
     }
-    setTimeout(next,600);
+    setTimeout(next,o.start||600);
   }
   $("back").addEventListener("click",function(){if(i>0&&!busy){i--;render();}});
   $("go-asrs").addEventListener("click",function(){part=2;i=0;$("bridge").hidden=true;$("quiz").hidden=false;$("asrs-credit").hidden=false;render();toTop();});
