@@ -352,6 +352,7 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 #bridge .btn{background:#111214;color:#F3F0EA}
 #result .ans.hot{background:#EDE8DC;color:#111214;font-size:20px;font-weight:600;line-height:1.3}
 #result .ans:not(.hot):not(.small){background:#2E3139;color:#fff}
+#after-result{margin:4px 0 6px;display:flex;flex-direction:column;gap:8px}
 /* tight gap under your reply; slow chat-paced opening */
 .s-why{padding-bottom:0}
 .change{margin:-4px 0 0}
@@ -438,25 +439,24 @@ html.intro .s-why .msgs>#menu{animation-delay:5.9s}
   <p class="ans" id="result-clue" hidden>One clue: were you like this as a kid?</p>
   <p class="ans" id="result-next"></p>
   <p class="ans" id="result-low" hidden>Still having a hard time? Sleep, drink or mood can wear anyone down, ADHD or not. That’s worth talking about too, and <a href="#help" data-ev="help-from-low">mindline takes texts any time</a>.</p>
+  <div class="msgs" id="after-result">
+  <p class="ans"><b>What next?</b></p>
+  <div class="redmenu">
+  <ol class="choices" aria-label="Pick one">
+  <li><a class="choice" data-open="book" href="#next" data-ev="after-book"><b>1</b>Help me book a doctor</a></li>
+  <li><a class="choice" data-open="ask" href="#ask" data-ev="after-ask"><b>2</b>Answer more of my questions</a></li>
+  <li><a class="choice" data-open="help" href="#help" data-ev="help-from-result"><b>3</b>Rough night? Text someone now</a></li>
+  </ol>
+  </div>
+  <p class="ask picked-reply" hidden></p>
+  <a class="change" href="#after-result" hidden>Change</a>
+  </div>
   <p class="ans small">Your answers never left your phone.</p>
-  <a class="btn hotbtn" href="#help" data-ev="help-from-result">Rough night? Text someone now</a>
   <div class="share">
     <p><b>Know someone like this?</b> Send them the check. They won’t see your answers.</p>
     <a class="btn ghost" href="https://wa.me/?text=Found%20this%2C%20takes%203%20minutes.%20Kind%20of%20interesting%20https%3A%2F%2Fwiredforthenight.sg%2F%3Fs%3Dwa" data-ev="share-wa" rel="noopener">Send on WhatsApp</a>
   </div>
   <button class="linkbtn again" id="restart" type="button">Start again</button>
-</div>
-<div class="msgs" id="after-result" hidden style="margin-top:16px">
-<p class="ans"><b>What next?</b></p>
-<div class="redmenu">
-<ol class="choices" aria-label="Pick one">
-<li><a class="choice" data-open="book" href="#next" data-ev="after-book"><b>1</b>Help me book a doctor</a></li>
-<li><a class="choice" data-open="ask" href="#ask" data-ev="after-ask"><b>2</b>Answer more of my questions</a></li>
-<li><a class="choice" data-open="help" href="#help" data-ev="after-help"><b>3</b>I need to talk to someone now</a></li>
-</ol>
-</div>
-<p class="ask picked-reply" hidden></p>
-<a class="change" href="#after-result" hidden>Change</a>
 </div>
 <p class="trustline">No sign-up, no name. Your answers stay on your phone. Not a diagnosis.</p>
 <p class="late below">Had a few? It’ll still be here tomorrow. <button class="linkbtn" id="later" type="button" data-ev="remind-check">Remind me at 2 PM</button><span id="later-status" role="status"></span></p>
@@ -695,7 +695,6 @@ Family history of ADHD or mental health conditions:</div>
       m.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});}
   });
   // when a result shows, offer the next step in the chat
-  if(window.MutationObserver)new MutationObserver(function(){$("after-result").hidden=$("result").hidden;}).observe($("result"),{attributes:true,attributeFilter:["hidden"]});
   // questions as a chat: tap a question, its answer opens underneath
   var qs=[].slice.call(document.querySelectorAll(".qask"));
   qs.forEach(function(b){
