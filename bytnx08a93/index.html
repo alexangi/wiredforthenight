@@ -353,6 +353,8 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 #result .ans.hot{background:#EDE8DC;color:#111214;font-size:20px;font-weight:600;line-height:1.3}
 #result .ans:not(.hot):not(.small){background:#2E3139;color:#fff}
 #after-result{margin:4px 0 6px;display:flex;flex-direction:column;gap:8px}
+.calpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.calpick .btn{flex:1 1 140px;width:auto;min-height:44px;font-size:15px;padding:10px 12px}
 /* tight gap under your reply; slow chat-paced opening */
 .s-why{padding-bottom:0}
 .change{margin:-4px 0 0}
@@ -821,12 +823,20 @@ Family history of ADHD or mental health conditions:</div>
   function remind(title,hash,status,at){
     var d=at||new Date();if(!at){if(d.getHours()>=5)d.setDate(d.getDate()+1);d.setHours(14,0,0,0);}
     var p=function(n){return (n<10?"0":"")+n;},f=function(x){return x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+"T"+p(x.getHours())+p(x.getMinutes())+"00";};
-    var e=new Date(d.getTime()+15*60000);
-    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wiredforthenight.sg//EN","BEGIN:VEVENT","UID:"+d.getTime()+"@wiredforthenight.sg","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(e),"SUMMARY:"+title,"DESCRIPTION:https://wiredforthenight.sg/"+hash,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
-    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="wired-reminder.ics";document.body.appendChild(a);a.click();a.remove();
-    status.textContent="Reminder file downloaded. Open it to add it to your calendar.";
+    var u=function(x){return x.getUTCFullYear()+p(x.getUTCMonth()+1)+p(x.getUTCDate())+"T"+p(x.getUTCHours())+p(x.getUTCMinutes())+"00Z";};
+    var e=new Date(d.getTime()+15*60000),link=location.origin+location.pathname+hash;
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wiredforthenight.sg//EN","BEGIN:VEVENT","UID:"+d.getTime()+"@wiredforthenight.sg","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(e),"SUMMARY:"+title,"DESCRIPTION:"+link,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+u(d)+"/"+u(e)+"&details="+encodeURIComponent(link);
+    var apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+    status.textContent="Which calendar? Nothing is sent to us.";
+    var box=document.createElement("span");box.className="calpick";
+    var ga=document.createElement("a");ga.className="btn ghost";ga.href=g;ga.target="_blank";ga.rel="noopener";ga.textContent="Google Calendar";
+    var ia=document.createElement("button");ia.type="button";ia.className="btn ghost";ia.textContent=apple?"iPhone Calendar":"Other calendar";
+    ia.addEventListener("click",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="reminder.ics";document.body.appendChild(a);a.click();a.remove();});
+    if(apple){box.appendChild(ia);box.appendChild(ga);}else{box.appendChild(ga);box.appendChild(ia);}
+    status.appendChild(box);
   }
-  $("remind").addEventListener("click",function(){remind("Book the doctor. 5 minutes.","#book",$("book-status"));});
+  $("remind").addEventListener("click",function(){remind("Book the doctor. 5 minutes.","#next",$("book-status"));});
   $("later").addEventListener("click",function(){remind("The 3-minute check. Wired for the Night.","#check",$("later-status"));});
   $("appt-add").addEventListener("click",function(){
     var v=$("appt").value;if(!v){$("appt-status").textContent="Pick the date first.";return;}
