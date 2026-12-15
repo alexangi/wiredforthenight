@@ -691,7 +691,13 @@ Family history of ADHD or mental health conditions:</div>
     if(n&&n.classList.contains("branch"))n.classList.add("lead");
   }
   function openB(k,scrollTo){
-    branches.forEach(function(b){if(b.getAttribute("data-b")===k){if(b.classList.contains("shut"))[].forEach.call(b.querySelectorAll(".ts"),function(t){t.textContent=hm();});b.classList.remove("shut");}});
+    var fresh=[];
+    branches.forEach(function(b){if(b.getAttribute("data-b")===k){if(b.classList.contains("shut")){[].forEach.call(b.querySelectorAll(".ts"),function(t){t.textContent=hm();});if(b.id!=="check")fresh.push(b);}b.classList.remove("shut");}});
+    if(fresh.length){var it=[];fresh.forEach(function(b){[].forEach.call(b.children,function(c){
+      if(c.hidden||c.tagName==="NOSCRIPT")return;
+      if(c.classList.contains("msgs")||c.classList.contains("qlist")){[].forEach.call(c.children,function(x){if(!x.hidden)it.push(x);});}
+      else it.push(c);});});
+      setTimeout(function(){drip(null,{items:it});},40);}
     markLead();
     var t=scrollTo&&document.querySelector(scrollTo);
     if(t)setTimeout(function(){t.scrollIntoView({behavior:rm?"auto":"smooth",block:"start"});},30);
@@ -838,10 +844,11 @@ Family history of ADHD or mental health conditions:</div>
       items.push(c);});});
     if(rm||!items.length)return;
     items.forEach(function(x){x.classList.add("waiting");});
+    document.documentElement.classList.add("opening");
     var dots=document.createElement("div");dots.className="typing";dots.innerHTML="<i></i><i></i><i></i>";
     var k=0,done=false;
     var evs=["pointerdown","keydown","wheel","touchmove"];
-    function all(){if(done)return;done=true;dots.remove();items.forEach(function(x){x.classList.remove("waiting");});evs.forEach(function(e){removeEventListener(e,all,true);});if(o.end)o.end();}
+    function all(){if(done)return;done=true;dots.remove();items.forEach(function(x){x.classList.remove("waiting");});evs.forEach(function(e){removeEventListener(e,all,true);});document.documentElement.classList.remove("opening");if(o.end)o.end();}
     evs.forEach(function(e){addEventListener(e,all,true);});
     function keep(el){if(o.noScroll)return;var r=el.getBoundingClientRect();if(r.bottom>innerHeight-90)scrollBy({top:r.bottom-innerHeight+110,behavior:"smooth"});}
     function next(){
@@ -850,8 +857,9 @@ Family history of ADHD or mental health conditions:</div>
       var x=items[k++],me=x.classList.contains("qb")||x.classList.contains("ask"),
         typed=o.typeAll?!x.classList.contains("ts"):(x.classList.contains("ans")&&!x.classList.contains("small"));
       if(typed){dots.classList.toggle("me",me);x.parentNode.insertBefore(dots,x);keep(dots);
-        setTimeout(function(){if(done)return;dots.remove();x.classList.remove("waiting");keep(x);setTimeout(next,250);},Math.min(1100,350+x.textContent.length*6));}
-      else{x.classList.remove("waiting");keep(x);setTimeout(next,300);}
+        var fast=o.typeAll;
+        setTimeout(function(){if(done)return;dots.remove();x.classList.remove("waiting");keep(x);setTimeout(next,fast?250:400);},fast?Math.min(1100,350+x.textContent.length*6):Math.min(1600,550+x.textContent.length*9));}
+      else{x.classList.remove("waiting");keep(x);setTimeout(next,o.typeAll?300:550);}
     }
     setTimeout(next,o.start||600);
   }
@@ -933,7 +941,9 @@ Family history of ADHD or mental health conditions:</div>
 <script>
 (function(){var s=document.getElementById('sticky'),m=document.getElementById('menu');m=m&&m.previousElementSibling;
 if(!s||!m||!('IntersectionObserver' in window))return;
-var past=false,busy={};function upd(){var b=false;for(var k in busy)if(busy[k])b=true;var on=past&&!b;s.classList.toggle('show',on);s.tabIndex=on?0:-1;}
+var past=false,busy={},down=false,ly=scrollY;
+addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-ly)>6){down=y>ly;ly=y;upd();}},{passive:true});
+function upd(){var b=false;for(var k in busy)if(busy[k])b=true;var on=past&&!b&&!down;s.classList.toggle('show',on);s.tabIndex=on?0:-1;}
 new IntersectionObserver(function(e){past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;upd();}).observe(m);
 var io=new IntersectionObserver(function(es){es.forEach(function(x){busy[x.target.id]=x.isIntersecting;});upd();},{rootMargin:'0px 0px -12% 0px'});
 ['quiz','bridge','result','book','help','deeper'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
