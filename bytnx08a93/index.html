@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wired for the Night</title>
-<meta name="description" content="ADHD awareness for the people who run and live for the night. A 3-minute anonymous self-check, Singapore. Awareness, not diagnosis.">
+<meta name="description" content="ADHD awareness for the people who run and live for the night. 12 quick questions, no name, nothing scored. Singapore. Awareness, not diagnosis.">
 <meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -417,7 +417,7 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
 <p class="ans"><b>What do you need right now?</b></p>
 <div class="redmenu" id="menu">
 <ol class="choices" aria-label="Pick one">
-<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>5 questions to help me understand my brain</a></li>
+<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>Does this sound like me? 12 quick ones</a></li>
 <li><a class="choice" data-open="book" href="#next" data-ev="menu-book"><b>2</b>Help me book a doctor</a></li>
 <li><a class="choice" data-open="help" href="#help" data-ev="menu-help"><b>3</b>I need to talk to someone now</a></li>
 </ol>
@@ -429,7 +429,7 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
 
 <section id="check" class="branch" data-b="check">
 <div class="card" id="quiz">
-  <div class="checkhead"><p class="eyebrow" id="check-title">5 quick questions, then 6 more</p><span id="step"></span></div>
+  <div class="checkhead"><p class="eyebrow" id="check-title">Sound like you?</p><span id="step"></span></div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <div id="qwrap">
     <p class="q" id="question" aria-live="polite"></p>
@@ -439,23 +439,20 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
 </div>
 
 <div class="card rise" id="bridge" hidden>
-  <p class="eyebrow">Your score</p>
-  <div class="score"><b id="score-digits">5</b><span>of 5 · <span id="score-word"></span></span></div>
-  <div class="dots" id="score-meter" aria-hidden="true"></div>
-  <p class="verdict" id="bridge-title"></p>
-  <p class="body" id="bridge-body"></p>
-  <p class="note" style="margin:0 0 8px;text-align:left">These five are about how your days and nights run.<br>They’re our own questions, not a medical test.<br>Whatever you scored, the next part tells you more.</p>
-  <p style="margin:0 0 16px;font-weight:600">Next: six questions doctors use worldwide.</p>
-  <button class="btn" id="go-asrs" type="button">Go to the six questions</button>
+  <p class="verdict">Six more. These are about getting stuff done.</p>
+  <button class="btn" id="go-two" type="button">Keep going</button>
 </div>
 
 <div class="msgs rise" id="result" hidden>
-  <p class="ask">so what does that say about me?</p>
-  <p class="ans hot" id="result-title"></p>
-  <p class="ans" id="result-body"></p>
-  <p class="ans" id="result-clue" hidden>One clue: were you like this as a kid?</p>
-  <p class="ans" id="result-next"></p>
-  <p class="ans" id="result-low" hidden>Still having a hard time? Sleep, drink or mood can wear anyone down, ADHD or not. That’s worth talking about too, and <a href="#help" data-ev="help-from-low">mindline takes texts any time</a>.</p>
+  <p class="ask">ok. so what now?</p>
+  <p class="ans hot">If you nodded along to a lot of those, you’re far from the only one.</p>
+  <p class="ans">Nobody tells a short-sighted person to just squint harder. Some eyes focus differently. Some brains do too.</p>
+  <p class="ans">Lots of these, for as long as you can remember? It might be ADHD. Might be sleep, stress, mood or drink. A GP can help you work out which.</p>
+  <div class="ans" id="result-said">Here’s what you said. Show it to them, or just keep it.
+  <div class="sheet" id="rsheet"></div>
+  <button class="btn ghost" id="rcopy" type="button" data-ev="copy-answers">Copy it</button>
+  <p class="note" id="rcopied" role="status"></p></div>
+  <p class="ans">Not much of you in there but still having a hard time? <a href="#help" data-ev="help-from-result-low">mindline takes texts any time</a>.</p>
   <div class="msgs" id="after-result">
   <p class="ans"><b>What next?</b></p>
   <div class="redmenu">
@@ -471,14 +468,13 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
   </div>
   <p class="ans small">Your answers never left your phone.</p>
   <div class="share">
-    <p><b>Know someone like this?</b> Send them the check. They won’t see your answers.</p>
+    <p><b>Know someone like this?</b> Send it to them. They won’t see your answers.</p>
     <a class="btn ghost" href="https://wa.me/?text=Found%20this%2C%20takes%203%20minutes.%20Kind%20of%20interesting%20https%3A%2F%2Fwiredforthenight.sg%2F%3Fs%3Dwa" data-ev="share-wa" rel="noopener">Send on WhatsApp</a>
   </div>
   <button class="linkbtn again" id="restart" type="button">Start again</button>
 </div>
 <p class="trustline">No sign-up, no name. Your answers stay on your phone. Not a diagnosis.</p>
 <p class="late below">Had a few? It’ll still be here tomorrow. <button class="linkbtn" id="later" type="button" data-ev="remind-check">Remind me at 2 PM</button><span id="later-status" role="status"></span></p>
-<p class="credit" id="asrs-credit" hidden>The six questions are the Adult ADHD Self-Report Scale (ASRS v1.1) Screener, shown word for word. Kessler RC et al., Psychological Medicine 2005; 35(2): 245–256. Copyright © New York University and President and Fellows of Harvard College. All rights reserved. <a href="https://www.hcp.med.harvard.edu/ncs/asrs.php">Official source</a>.</p>
 </section>
 
 <section id="deeper" class="branch" data-b="deeper">
@@ -654,7 +650,7 @@ Family history of ADHD or mental health conditions:</div>
 <footer>
 <p><b>What this is.</b> An awareness project for the F&amp;B and nightlife peeps. General wellbeing and education only. Not intended for the detection, diagnosis, monitoring, management or treatment of any medical condition. Should not be treated as medical advice. Please consult a physician for any medical advice required. For adults.</p>
 <p><b>Privacy.</b> No name, email or phone asked. Your answers and your result stay on your phone, never stored or sent. No cookies. <span id="priv-count">Nothing loaded from other companies.</span> GitHub Pages hosts it and, like any host, sees your IP address.</p>
-<p><b>Sources.</b> How common ADHD is: <a href="https://doi.org/10.1192/bjp.bp.107.048827" target="_blank" rel="noopener">Simon 2009</a>, <a href="https://doi.org/10.1007/s12402-016-0208-3" target="_blank" rel="noopener">Fayyad 2017 (WHO)</a>, <a href="https://doi.org/10.7189/jogh.11.04009" target="_blank" rel="noopener">Song 2021</a>. The six questions and how many they miss: <a href="https://doi.org/10.1017/S0033291704002892" target="_blank" rel="noopener">Kessler 2005</a>. Yearly medication review: <a href="https://www.nice.org.uk/guidance/ng87" target="_blank" rel="noopener">NICE NG87</a>. Costs and waits: MOH and clinic prices, 2026 estimates.</p> <p><b>Who.</b> Alex Maha, a DJ in Singapore, pushing for a more positive view of ADHD: how to live with it, and how to make the most of it. Independent. No clinic pays to be here. <a href="https://www.instagram.com/wiredforthenight_sg">@wiredforthenight_sg</a></p>
+<p><b>Sources.</b> How common ADHD is: <a href="https://doi.org/10.1192/bjp.bp.107.048827" target="_blank" rel="noopener">Simon 2009</a>, <a href="https://doi.org/10.1007/s12402-016-0208-3" target="_blank" rel="noopener">Fayyad 2017 (WHO)</a>, <a href="https://doi.org/10.7189/jogh.11.04009" target="_blank" rel="noopener">Song 2021</a>. Yearly medication review: <a href="https://www.nice.org.uk/guidance/ng87" target="_blank" rel="noopener">NICE NG87</a>. Costs and waits: MOH and clinic prices, 2026 estimates.</p> <p><b>Who.</b> Alex Maha, a DJ in Singapore, pushing for a more positive view of ADHD: how to live with it, and how to make the most of it. Independent. No clinic pays to be here. <a href="https://www.instagram.com/wiredforthenight_sg">@wiredforthenight_sg</a></p>
 <p><b>Contact.</b> A correction, a takedown, a privacy question: message <a href="https://www.instagram.com/wiredforthenight_sg" data-ev="contact">@wiredforthenight_sg</a> on Instagram. Not watched at night. In a bad place right now? <a href="#help">Text someone here</a>.</p>
 </footer>
 </div>
@@ -760,37 +756,35 @@ Family history of ADHD or mental health conditions:</div>
     $("ampm").textContent=h>=12?"PM":"AM";
   }
   tick();setInterval(tick,15000);
+  // our own questions, two sets of six, nothing scored
   var scene=[
-    "How often do you leave a message unanswered for more than a few days?",
-    "How often do you lose hours to something that interests you, and forget to eat or sleep?",
-    "How often do you drop a project you were obsessed with a few weeks earlier?",
-    "How often do you do your best work after everyone else has gone to sleep?",
-    "How often do you need music, noise or a screen running to get anything done?"
+    "Nothing all day, then after midnight you’re suddenly cleaning the whole flat.",
+    "You read the message, reply in your head, and never actually send it.",
+    "At the table, you’re the one peeling the label off the bottle.",
+    "You find out it was your mate’s birthday from their story.",
+    "When something grabs you, you lose track of time.",
+    "You put on a show you’ve seen ten times so you can actually get stuff done."
   ];
-  var sceneOpts=["Never","Rarely","Sometimes","Often","Very often"];
-  // ASRS v1.1 Screener, verbatim. Do not edit wording, options or scoring.
-  var asrs=[
-    "How often do you have trouble wrapping up the final details of a project, once the challenging parts have been done?",
-    "How often do you have difficulty getting things in order when you have to do a task that requires organization?",
-    "How often do you have problems remembering appointments or obligations?",
-    "When you have a task that requires a lot of thought, how often do you avoid or delay getting started?",
-    "How often do you fidget or squirm with your hands or feet when you have to sit down for a long time?",
-    "How often do you feel overly active and compelled to do things, like you were driven by a motor?"
+  var doing=[
+    "You work better with something playing in the background.",
+    "The form takes ten minutes. You’ve been avoiding it since March.",
+    "Starting things is easy. The last bit drags.",
+    "You sat down to fix one track. Now it’s 6am and the whole set’s different.",
+    "Moving house, there’s always one box labelled “random” that’s half the flat.",
+    "It’s 90% done. It’s been 90% done since June."
   ];
-  var asrsOpts=["Never","Rarely","Sometimes","Often","Very Often"];
-  // Minimum option index that counts for each question: Q1-3 from "Sometimes", Q4-6 from "Often".
-  var threshold=[2,2,2,3,3,3];
-  function score(answers){var n=0;for(var i=0;i<6;i++){if(answers[i]>=threshold[i])n++;}return n;}
+  var opts=["That’s me","Sometimes","Not really"];
 
   var part=1,i=0,sceneAns=[],answers=[],busy=false;
   function toTop(){var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;$("check").scrollIntoView({behavior:r?"auto":"smooth",block:"start"});}
   function render(){
-    var list=part===1?scene:asrs, opts=part===1?sceneOpts:asrsOpts, prev=part===1?sceneAns[i]:answers[i];
-    $("check-title").textContent=part===1?"5 quick questions, then 6 more":"Last 6. The ones doctors use";
-    $("step").textContent=(i+1)+" of "+list.length;
-    $("bar").style.width=(100*(i+(prev!==undefined?1:0))/list.length)+"%";
+    var list=part===1?scene:doing, prev=part===1?sceneAns[i]:answers[i];
+    $("check-title").textContent="Sound like you?";
+    var at=(part===1?0:6)+i;
+    $("step").textContent=(at+1)+" of 12";
+    $("bar").style.width=(100*(at+(prev!==undefined?1:0))/12)+"%";
     $("question").textContent=list[i];
-    $("qnote").textContent=part===1?"Our own five. Nothing medical.":"Think about how you have felt and conducted yourself over the past 6 months.";
+    $("qnote").textContent="No right answers. Nothing gets scored.";
     $("back").hidden=(i===0);
     var box=$("opts");box.innerHTML="";
     opts.forEach(function(label,idx){
@@ -803,43 +797,30 @@ Family history of ADHD or mental health conditions:</div>
   function pick(idx,btn){
     if(busy)return;busy=true;count("check-start");
     var on=$("opts").querySelector(".on");if(on)on.classList.remove("on");btn.classList.add("on");
-    var list=part===1?scene:asrs;
-    $("bar").style.width=(100*(i+1)/list.length)+"%";
+    var list=part===1?scene:doing;
+    $("bar").style.width=(100*((part===1?0:6)+i+1)/12)+"%";
     if(part===1)sceneAns[i]=idx;else answers[i]=idx;
     setTimeout(function(){
       i++;
       if(i<list.length){render();}
-      else if(part===1){showScore();}
+      else if(part===1){showBridge();}
       else{finish();}
     },230);
   }
-  function showScore(){
-    var me=0;for(var k=0;k<5;k++){if(sceneAns[k]>=3)me++;}
-    $("quiz").hidden=true;$("bridge").hidden=false;count("check-part1-done");
-    var tiers=[
-      ["Not really you","Not much of this is you.","Stay anyway. The six doctor questions might still be worth a look."],
-      ["Partly you","Some of this is you.","You know the feeling, even if it doesn’t run your life."],
-      ["Partly you","Some of this is you.","You know the feeling, even if it doesn’t run your life."],
-      ["Mostly you","A lot of this is you.","Plenty of good people in this scene answer the same."],
-      ["Mostly you","A lot of this is you.","Plenty of good people in this scene answer the same."],
-      ["All five","Five out of five.","You’re in good company."]
-    ][me];
-    $("score-digits").textContent=me;$("score-word").textContent=tiers[0];
-    var sm=$("score-meter");sm.innerHTML="";for(var k=0;k<5;k++){var s=document.createElement("i");if(k<me)s.className="on";sm.appendChild(s);}
-    $("bridge-title").textContent=tiers[1];$("bridge-body").textContent=tiers[2];toTop();
+  function showBridge(){
+    $("quiz").hidden=true;$("bridge").hidden=false;count("check-part1-done");toTop();
   }
   function finish(){
-    var match=score(answers)>=4; answers=[];sceneAns=[];count("check-finish");
-    $("quiz").hidden=true;$("asrs-credit").hidden=false;$("result").hidden=false;toTop();
-    if(match){
-      $("result-title").textContent="Your answers to the six doctor questions line up with patterns that are common in adults with ADHD.";
-      $("result-body").textContent="Not a diagnosis. Short sleep, anxiety, low mood, alcohol and other substances can give the same answers. A doctor can tell which.";
-      $("result-clue").hidden=false;$("result-low").hidden=true;$("result-next").hidden=false;$("result-next").textContent="You’re not broken. If it’s hard, that’s real. There are solutions, and you’re not alone.";
-    } else {
-      $("result-title").textContent="Your answers to the six doctor questions don’t strongly match those patterns.";
-      $("result-body").textContent="Not a diagnosis either way. These six miss about 3 in 10 people with ADHD. Still sounds like you? Ask anyway. A GP is a good first stop.";
-      $("result-clue").hidden=true;$("result-next").hidden=true;$("result-low").hidden=false;
-    }
+    var all=scene.concat(doing),pick=sceneAns.concat(answers),me=[],some=[];
+    all.forEach(function(q,k){if(pick[k]===0)me.push("- "+q);else if(pick[k]===1)some.push("- "+q);});
+    var t="";
+    if(me.length)t+="Sounds like me:\n"+me.join("\n")+"\n\n";
+    if(some.length)t+="Sometimes:\n"+some.join("\n")+"\n\n";
+    if(!me.length&&!some.length)t+="None of these really sounded like me.\n\n";
+    t+="Not a diagnosis. Notes to start a chat with a GP.";
+    $("rsheet").textContent=t;$("rcopied").textContent="";
+    answers=[];sceneAns=[];count("check-finish");
+    $("quiz").hidden=true;$("result").hidden=false;toTop();
     drip([$("result")]);
   }
   // messages arrive one by one, with typing dots before each answer; a tap shows the rest
@@ -872,8 +853,12 @@ Family history of ADHD or mental health conditions:</div>
     setTimeout(next,o.start||600);
   }
   $("back").addEventListener("click",function(){if(i>0&&!busy){i--;render();}});
-  $("go-asrs").addEventListener("click",function(){part=2;i=0;$("bridge").hidden=true;$("quiz").hidden=false;$("asrs-credit").hidden=false;render();toTop();});
-  $("restart").addEventListener("click",function(){part=1;i=0;answers=[];sceneAns=[];$("result").hidden=true;$("asrs-credit").hidden=true;$("quiz").hidden=false;render();toTop();});
+  $("go-two").addEventListener("click",function(){part=2;i=0;$("bridge").hidden=true;$("quiz").hidden=false;render();toTop();});
+  $("restart").addEventListener("click",function(){part=1;i=0;answers=[];sceneAns=[];$("result").hidden=true;$("bridge").hidden=true;$("quiz").hidden=false;render();toTop();});
+  $("rcopy").addEventListener("click",function(){
+    var t=$("rsheet").textContent;
+    navigator.clipboard.writeText(t).then(function(){$("rcopied").textContent="Copied. Paste it into your notes app.";},function(){$("rcopied").textContent="Copy didn’t work here. Press and hold the text to select it.";});
+  });
   $("copy").addEventListener("click",function(){
     var t=$("sheet").textContent;
     navigator.clipboard.writeText(t).then(function(){$("copied").textContent="Copied. Paste it into your notes app.";},function(){$("copied").textContent="Copy didn’t work here. Press and hold the text to select it.";});
