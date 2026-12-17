@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wired for the Night</title>
-<meta name="description" content="ADHD awareness for the people who run and live for the night. 12 quick questions, no name, nothing scored. Singapore. Awareness, not diagnosis.">
+<meta name="description" content="ADHD awareness for the people who run and live for the night. 6 quick questions, no name, nothing scored. Singapore. Awareness, not diagnosis.">
 <meta name="theme-color" content="#0D0E11">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -349,6 +349,7 @@ section:not(#check)>.eyebrow.ts::before{display:none}
 #bridge .dots i{background:#CFC8B8}
 #bridge .dots i.on{background:#D63426}
 #bridge .btn{background:#111214;color:#F3F0EA}
+#bridge .linkbtn{color:#3A3833;display:block;margin:14px auto 0}
 #result .ans.hot{background:#EDE8DC;color:#111214;font-size:20px;font-weight:600;line-height:1.3}
 #result .ans:not(.hot):not(.small){background:#2E3139;color:#fff}
 #after-result{margin:4px 0 6px;display:flex;flex-direction:column;gap:8px}
@@ -416,7 +417,7 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
 <p class="ans"><b>What do you need right now?</b></p>
 <div class="redmenu" id="menu">
 <ol class="choices" aria-label="Pick one">
-<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>Does this sound like me? 12 quick ones</a></li>
+<li><a class="choice" data-open="check" href="#check" data-ev="menu-check"><b>1</b>Does this sound like me? 6 quick ones</a></li>
 <li><a class="choice" data-open="book" href="#next" data-ev="menu-book"><b>2</b>Help me book a doctor</a></li>
 <li><a class="choice" data-open="help" href="#help" data-ev="menu-help"><b>3</b>I need to talk to someone now</a></li>
 </ol>
@@ -440,6 +441,7 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
 <div class="card rise" id="bridge" hidden>
   <p class="verdict">Noticing a pattern? Six more.</p>
   <button class="btn" id="go-two" type="button">Keep going</button>
+  <button class="linkbtn again" id="stop-one" type="button">That’s enough, what now?</button>
 </div>
 
 <div class="msgs rise" id="result" hidden>
@@ -780,8 +782,8 @@ Family history of ADHD or mental health conditions:</div>
     var list=part===1?scene:doing, prev=part===1?sceneAns[i]:answers[i];
     $("check-title").textContent="Sound like you?";
     var at=(part===1?0:6)+i;
-    $("step").textContent=(at+1)+" of 12";
-    $("bar").style.width=(100*(at+(prev!==undefined?1:0))/12)+"%";
+    $("step").textContent=(i+1)+" of 6";
+    $("bar").style.width=(100*(i+(prev!==undefined?1:0))/6)+"%";
     $("question").textContent=list[i];
     $("qnote").textContent="No right answers. Nothing gets scored.";
     $("back").hidden=(i===0);
@@ -797,7 +799,7 @@ Family history of ADHD or mental health conditions:</div>
     if(busy)return;busy=true;count("check-start");
     var on=$("opts").querySelector(".on");if(on)on.classList.remove("on");btn.classList.add("on");
     var list=part===1?scene:doing;
-    $("bar").style.width=(100*((part===1?0:6)+i+1)/12)+"%";
+    $("bar").style.width=(100*(i+1)/6)+"%";
     if(part===1)sceneAns[i]=idx;else answers[i]=idx;
     setTimeout(function(){
       i++;
@@ -853,6 +855,7 @@ Family history of ADHD or mental health conditions:</div>
   }
   $("back").addEventListener("click",function(){if(i>0&&!busy){i--;render();}});
   $("go-two").addEventListener("click",function(){part=2;i=0;$("bridge").hidden=true;$("quiz").hidden=false;render();toTop();});
+  $("stop-one").addEventListener("click",function(){$("bridge").hidden=true;count("check-stop-6");finish();});
   $("restart").addEventListener("click",function(){part=1;i=0;answers=[];sceneAns=[];$("result").hidden=true;$("bridge").hidden=true;$("quiz").hidden=false;render();toTop();});
   $("rcopy").addEventListener("click",function(){
     var t=$("rsheet").textContent;
@@ -919,7 +922,7 @@ Family history of ADHD or mental health conditions:</div>
     status.appendChild(box);
   }
   $("remind").addEventListener("click",function(){remind("Book the doctor. 5 minutes.","#next",$("book-status"));});
-  $("later").addEventListener("click",function(){remind("12 quick questions. Wired for the Night.","#check",$("later-status"));});
+  $("later").addEventListener("click",function(){remind("6 quick questions. Wired for the Night.","#check",$("later-status"));});
   $("appt-add").addEventListener("click",function(){
     var v=$("appt").value;if(!v){$("appt-status").textContent="Pick the date first.";return;}
     var x=v.split("-"),d=new Date(+x[0],+x[1]-1,+x[2]-1,18,0,0,0);
