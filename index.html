@@ -446,7 +446,7 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
   <p class="ask">ok. so what now?</p>
   <p class="ans hot">If you nodded along to a lot of those, you’re far from the only one.</p>
   <p class="ans">Nobody tells a short-sighted person to just squint harder. Some eyes focus differently. Some brains do too.</p>
-  <p class="ans">Lots of these, for as long as you can remember? It might be ADHD. Might be sleep, stress, mood or drink. A GP can help you work out which.</p>
+  <p class="ans">It could be sleep, stress, mood or drink. Sometimes it’s ADHD. A GP can help you work out which.</p>
   <div class="ans" id="result-said">Here’s what you said. Show it to them, or just keep it.
   <div class="sheet" id="rsheet"></div>
   <button class="btn ghost" id="rcopy" type="button" data-ev="copy-answers">Copy it</button>
@@ -472,7 +472,7 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
   </div>
   <button class="linkbtn again" id="restart" type="button">Start again</button>
 </div>
-<p class="trustline">No sign-up, no name. Your answers stay on your phone. Not a diagnosis.</p>
+<p class="trustline">No sign-up, no name. Your answers stay on your phone. Not a diagnosis or medical advice.</p>
 <p class="late below">Had a few? It’ll still be here tomorrow. <button class="linkbtn" id="later" type="button" data-ev="remind-check">Remind me at 2 PM</button><span id="later-status" role="status"></span></p>
 </section>
 
@@ -670,7 +670,7 @@ Family history of ADHD or mental health conditions:</div>
   if(GC){
     var src=(location.search.match(/[?&]s=([a-z0-9]{1,12})(&|$)/)||[])[1];
     count(location.pathname.replace(/\/+$/,"")+"/"+(src?"?s="+src:""),true);
-    $("priv-count").textContent="We count taps, not people: page opened, check finished, a booking step tapped. The counter is GoatCounter, open source, run from Europe. It notes country and browser type, and doesn’t keep your IP address.";
+    $("priv-count").textContent="We count taps, not people: page opened, questions finished, a booking step tapped. The counter is GoatCounter, open source, run from Europe. It notes country and browser type, and doesn’t keep your IP address.";
     $("booked-box").hidden=false;
   }
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ev]");if(t)count(t.getAttribute("data-ev"));});
