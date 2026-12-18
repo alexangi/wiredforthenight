@@ -504,8 +504,8 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
     <p class="eyebrow">Underneath</p>
     <p>Years of masking.</p>
     <div class="layer">
-      <p class="eyebrow">Right at the core</p>
-      <p>The wiring. Potentially the ADHD nobody spotted.</p>
+      <p class="eyebrow">Sometimes at the core</p>
+      <p>How you’re built. For some people that’s ADHD nobody spotted. For others it’s something else.</p>
     </div>
   </div>
 </div>
@@ -585,13 +585,13 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
 <p class="eyebrow ts">01:02</p>
 <div class="qlist">
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-adhd" data-ev="ask-adhd">What is ADHD, actually?</button>
-<div class="qans" id="a-adhd"><p class="ans first">Attention deficit hyperactivity disorder. Bad name, honestly. You can pay attention, you just can’t always pick what to.</p><p class="ans">Nobody tells a short-sighted person to just squint harder. Some brains focus differently, that’s all.</p><p class="ans">One leading explanation involves dopamine, the brain’s signal for interest and reward. It may be why the brain keeps hunting for stimulation and struggles to rest.</p><p class="ans">About 3 in 100 adults have it. Up to 7 in 100 have the symptoms. Many have never been diagnosed. Nobody has counted in Singapore.</p></div></div>
+<div class="qans" id="a-adhd"><p class="ans first">Attention deficit hyperactivity disorder. Bad name, honestly. You can pay attention, you just can’t always pick what to.</p><p class="ans">Nobody tells a short-sighted person to just squint harder. Some brains focus differently, that’s all.</p><p class="ans">It runs in families, about as strongly as height does. If a parent or sibling sounds like you, tell the doctor.</p><p class="ans">About 3 in 100 adults have it. Up to 7 in 100 have the symptoms. Many have never been diagnosed. There’s no adult count for Singapore yet.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-who" data-ev="ask-who">Who do I even see?</button>
 <div class="qans" id="a-who"><p class="ans first">A psychiatrist. They can diagnose and prescribe.</p><p class="ans">A GP is the door to the subsidised route.</p><p class="ans">A psychologist can assess and help, but can’t prescribe.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-afford" data-ev="ask-afford">I can’t afford it.</button>
-<div class="qans" id="a-afford"><p class="ans first">The public door costs a fraction of the private one.</p><p class="ans">Private: from a few hundred dollars for a consultation, up to S$3,500 with full testing. Ask what’s included before you book.</p><p class="ans">Ask what follow-up visits cost too.</p><p class="ans">Money tight? Ask the hospital for a medical social worker, they are here to help.</p></div></div>
+<div class="qans" id="a-afford"><p class="ans first">The public door costs a fraction of the private one.</p><p class="ans">Private: from about S$250 a visit, up to S$3,500 with full testing. Ask what’s included before you book.</p><p class="ans">Ask what follow-up visits cost too.</p><p class="ans">Money tight? Ask the hospital for a medical social worker, they are here to help.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-pills" data-ev="ask-pills">Will they just put me on pills?</button>
-<div class="qans" id="a-pills"><p class="ans first">No. The first visits are talking and history.</p><p class="ans">Medication is one option among several. That’s a call for you and a doctor.</p><p class="ans">Nobody judges someone for taking insulin. Same here.</p></div></div>
+<div class="qans" id="a-pills"><p class="ans first">Not straight away, usually. The first visits are talking and history.</p><p class="ans">Medication is one option among several. That’s a call for you and a doctor.</p><p class="ans">Nobody judges someone for taking insulin. Same here.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-meds" data-ev="ask-meds">What does the medication even do?</button>
 <div class="qans" id="a-meds"><p class="ans first">That’s one for the doctor, because it’s different for everyone.</p><p class="ans">Some people end up on ADHD medication, some get help with mood or sleep, some need none of it. None of it makes you someone else.</p><p class="ans">Drink, or use anything else? Tell the doctor straight. Some of it doesn’t mix with medication.</p><p class="ans">It’s prescribed for you and checked by your doctor. Never take someone else’s.</p></div></div>
 <div class="qa"><button class="qask" type="button" aria-expanded="false" aria-controls="a-life" data-ev="ask-life">Every day? For life?</button>
@@ -606,7 +606,8 @@ Examples from the last 6 months:
 What I was like as a child (school reports, what family says):
 Sleep pattern and work hours:
 Mood, anxiety, or anything else going on:
-Alcohol, medication and anything else you use (it changes what the doctor can safely do for you):
+Alcohol and any medication you take (it changes what the doctor can safely do for you):
+Any spells of a few days with little sleep and loads of energy, not from shifts:
 Family history of ADHD or mental health conditions:</div>
 <button class="btn ghost" id="copy" type="button" data-ev="copy-sheet">Copy the sheet</button>
 <p id="copied" role="status"></p></div></div></div>
@@ -767,11 +768,11 @@ Family history of ADHD or mental health conditions:</div>
     "You put on a show you’ve seen ten times so you can actually get stuff done."
   ];
   var doing=[
-    "You work better with something playing in the background.",
+    "Night off, and the quiet feels harder than a full shift.",
     "The form takes ten minutes. You’ve been avoiding it since March.",
     "On shift you juggle six orders fine. At home one bill sits unopened for weeks.",
     "You sat down to fix one track. Now it’s 6am and the whole set’s different.",
-    "You pat your pockets for keys, phone, wallet three times before you leave.",
+    "You hit send, then read what you actually wrote.",
     "It’s 90% done. It’s been 90% done since June."
   ];
   var opts=["That’s me","Sometimes","Not really"];
@@ -866,7 +867,7 @@ Family history of ADHD or mental health conditions:</div>
     ["Were you like this as a kid, before work and nights?",["Yes, clearly","A bit","Not really","No idea"],function(a){return "As a kid: "+{"Yes, clearly":"yes, clearly like this","A bit":"a bit like this","Not really":"not really like this","No idea":"not sure, need to ask family"}[a]+"."}],
     ["Where does it get in the way most?",["Work","Home","Both","Not much"],function(a){return "Where it gets in the way: "+a.toLowerCase()+".";}],
     ["How’s your sleep most weeks?",["Fine","Short","All over the place","Bad"],function(a){return "Sleep most weeks: "+a.toLowerCase()+".";}],
-    ["Drink or use anything to switch off, or to switch on?",["Never","Sometimes","Often","Rather not say"],function(a){return a==="Rather not say"?"":"Drink or other stuff to switch off or on: "+a.toLowerCase()+".";}],
+    ["Drink to switch off after a shift?",["Never","Sometimes","Often","Rather not say"],function(a){return a==="Rather not say"?"":"Drink to switch off: "+a.toLowerCase()+".";}],
     ["How’s your mood been the last two weeks?",["Fine","Up and down","Low most days"],function(a){return "Mood, last two weeks: "+a.toLowerCase()+".";}]
   ],di=0,dlines=[];
   function dAsk(){
