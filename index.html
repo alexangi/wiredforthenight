@@ -153,6 +153,12 @@ section{padding:44px 0 0}
 @keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.qans.open>*{animation:none}}
 .s-fears .sheet{margin-bottom:10px}
+.said summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.said summary::-webkit-details-marker{display:none}
+.said summary::after{content:"Show";text-decoration:underline;text-underline-offset:3px;flex:none}
+.said[open] summary::after{content:"Hide"}
+.said .sheet{font-size:13px;line-height:1.4;padding:10px 12px;margin:10px 0 8px}
+.said .btn{min-height:40px;padding:8px 14px;font-size:15px}
 .s-fears .more{margin-top:28px}
 .s-fears #copied{font-size:14px;color:var(--muted);margin:6px 0 0}
 /* layers */
@@ -457,10 +463,6 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
   <p class="ask picked-reply" hidden></p>
   <a class="change" href="#after-result" hidden>Change</a>
   </div>
-  <div class="ans" id="result-said">Here’s what you said. Show it to the GP, or just keep it.
-  <div class="sheet" id="rsheet"></div>
-  <button class="btn ghost" id="rcopy" type="button" data-ev="copy-answers">Copy it</button>
-  <p class="note" id="rcopied" role="status"></p></div>
   <p class="ans small">Your answers never left your phone.</p>
   <div class="share">
     <p><b>Know someone like this?</b> Send it to them. They won’t see your answers.</p>
@@ -517,6 +519,10 @@ section.branch.lead>.eyebrow.ts{margin-top:0}
 <div class="msgs">
 <p class="ask">ok. how do I actually see someone?</p>
 <p class="ans hot">Honestly, the hardest bit is booking it. So let’s book it now.</p>
+<details class="ans said" id="result-said" hidden><summary>Your answers, to show the GP</summary>
+<div class="sheet" id="rsheet"></div>
+<button class="btn ghost" id="rcopy" type="button" data-ev="copy-answers">Copy it</button>
+<p class="note" id="rcopied" role="status"></p></details>
 <p class="ans">The first visit is mostly talking. Nobody forces pills on you, and you can stop after one visit if it’s not for you.</p>
 <p class="ans">There’s a public way and a private way. Roughly:</p>
 </div>
@@ -810,7 +816,7 @@ Family history of ADHD or mental health conditions:</div>
     if(some.length)t+="Sometimes:\n"+some.join("\n")+"\n\n";
     if(!me.length&&!some.length)t+="None of these really sounded like me.\n\n";
     t+="Not a diagnosis. Notes to start a chat with a GP.";
-    $("rsheet").textContent=t;$("rcopied").textContent="";
+    $("result-said").hidden=false;$("rsheet").textContent=t;$("rcopied").textContent="";
     answers=[];sceneAns=[];count("check-finish");
     $("quiz").hidden=true;$("result").hidden=false;toTop();
     drip([$("result")]);
